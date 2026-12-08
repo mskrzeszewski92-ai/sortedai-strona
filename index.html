@@ -818,6 +818,15 @@ footer .flinks{display:inline-flex;gap:18px}footer .flinks a{color:inherit;text-
 .jh1 b{font-weight:800}
 #brv .inds{padding-top:clamp(40px,6vw,80px)}
 .brh{color:#fff;margin-top:14px;max-width:18ch}.brh b{font-weight:800}
+.zw{margin:8px 0 30px}
+.zw-hd{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:12px}
+.zw-hd .k{font:600 13px "JetBrains Mono",monospace;color:#2DD4BF;letter-spacing:.04em}
+.zw-hd h3{font-size:clamp(22px,2.4vw,30px);color:#fff;margin-top:4px;line-height:1.15}
+.zw-hd p{color:#a9c3dc;max-width:560px;font-size:15.5px}
+.zw-f{display:block;width:100%;height:760px;border:0;background:transparent;color-scheme:dark}
+.zw-tz{margin-top:34px}
+.zw-tz .zw-f{height:640px;border-radius:20px}
+.zw-cta{display:flex;justify-content:center;margin-top:14px}
 .pm{position:relative;height:min(580px,72vh);min-height:460px;margin:6px 0 22px;border:1.5px solid #1f4a75;border-radius:24px;overflow:hidden;background:radial-gradient(110% 80% at 50% 0%,#0d3152 0%,#071b30 60%,#05131f 100%)}
 .pm:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#ffffff06 1px,transparent 1px),linear-gradient(90deg,#ffffff06 1px,transparent 1px);background-size:44px 44px;pointer-events:none}
 .pm .pm-i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
@@ -1348,6 +1357,714 @@ document.fonts?.ready.then(()=>RM.matches&&draw(performance.now()));
 }
 </script>
 <!-- ===== KONIEC SEKCJI „REALIZACJE” ===== -->
+<div class="zw zw-full" id="zw-full" hidden><div class="zw-hd"><div class="k">Handel · jedno zamówienie, 10 widoków</div></div>
+<iframe class="zw-f" data-mode="full" title="Zamówienie w hurtowni w 10 widokach" loading="lazy"></iframe></div>
+<template id="zw-tpl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zamówienie w 10 widokach</title>
+<meta name="claude:search" content="Interaktywny odtwarzacz jednego zamówienia w hurtowni pokazanego z dziesięciu perspektyw: mapa procesu, pulpit komputera, telefon właściciela, tablica zadań, magazyn, skrzynka, dokumenty, liczby, tory i kalendarz. Proces leci jednym zegarem, a kamera sama przełącza widoki jak w reportażu; można też wybrać widok zakładką. Ciemny wygląd marki SortedAI.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&family=Space+Grotesk:wght@600;700&family=Inter:wght@700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE prezentacja dla klientów firmy: konkretnie, z rozmachem, każda scena czytelna bez legendy
+   IDEA jedno prawdziwe zamówienie hurtowni przechodzi przez dziesięć różnych "ekranów" jego świata: mapa, pulpit, telefon, tablica, magazyn, tory, dokumenty, pulpit liczb, poczta, kalendarz
+   PICTURE każda sekcja to żywa scena tego samego czternastokrokowego procesu, z napisem kroku pod spodem
+   COLOUR noc #061a2f z panelami #0c2a49, marka #2DD4BF→#A3E635 dla pracy AI, różowy #ff5c8a tylko dla Twojego OK
+   TYPE Space Grotesk na tytuły, Hanken Grotesk na tekst, Inter 700 w znaku, JetBrains Mono tylko w dzienniku
+   LAYOUT nagłówek z legendą i spisem, potem dziesięć pełnoszerokich sekcji jedna pod drugą; na telefonie sceny przechodzą w układ pionowy */
+:root{color-scheme:dark;--bg:#061a2f;--bg2:#08213a;--card:#0c2a49;--card2:#10345a;--ink:#eaf4ff;--mute:#9fb6cf;--line:#1d4268;--a1:#2DD4BF;--a2:#A3E635;--me:#ff5c8a;--grad:linear-gradient(120deg,#2DD4BF,#A3E635)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;letter-spacing:-.02em;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:2px solid var(--a1);outline-offset:2px}
+svg{display:block}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:radial-gradient(900px 420px at 85% -10%,rgba(45,212,191,.16),transparent 70%),radial-gradient(700px 380px at 0% 0%,rgba(163,230,53,.08),transparent 70%)}
+.logo{display:flex;align-items:center;gap:10px;font:700 24px Inter,sans-serif;letter-spacing:-.04em}
+.logo svg{width:38px;height:38px}
+.logo em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.spin{transform-origin:24px 24px;animation:spin 2.6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:end;margin-top:36px}
+.hero h1{font-size:clamp(34px,5vw,56px);line-height:1.04;text-wrap:balance}
+.hero p{color:var(--mute);font-size:17px;max-width:60ch;margin:14px 0 0}
+.leg{display:grid;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.leg div{display:flex;gap:12px;align-items:center}
+.leg p{margin:0;font-size:15px;color:var(--mute)}
+.leg b{color:var(--ink)}
+.pill{flex:none;display:inline-flex;align-items:center;justify-content:center;height:26px;padding:0 10px;border-radius:99px;font:700 13px "Hanken Grotesk",sans-serif}
+.pill.ai{background:rgba(45,212,191,.14);color:var(--a1);border:1px solid rgba(45,212,191,.5)}
+.pill.me{background:rgba(255,92,138,.16);color:var(--me);border:1px solid rgba(255,92,138,.6)}
+.pill.ex{background:rgba(159,182,207,.12);color:var(--mute);border:1px solid var(--line)}
+.toc{display:flex;gap:8px;overflow-x:auto;margin-top:28px;padding-bottom:6px;scrollbar-width:thin}
+.toc a{flex:none;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--bg2);border-radius:99px;padding:9px 14px;font-size:14px;white-space:nowrap}
+.toc a:hover{border-color:var(--a1)}
+.toc a span{color:var(--a1);font-weight:700;margin-right:6px}
+.v{border-top:1px solid var(--line)}
+.v:nth-of-type(even){background:var(--bg2)}
+.vh{display:flex;gap:18px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;margin-bottom:22px}
+.vh .no{flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font:700 20px "Space Grotesk";background:var(--grad);color:#062a24}
+.vh .tt{flex:1 1 420px;display:flex;gap:16px}
+.vh h2{font-size:clamp(26px,3vw,36px);line-height:1.05}
+.vh p{margin:6px 0 0;color:var(--mute);max-width:70ch}
+.vh .fit{font-size:14px;color:var(--mute);border:1px dashed var(--line);border-radius:10px;padding:8px 12px;max-width:300px}
+.vh .fit b{color:var(--ink);font-weight:600}
+.stage{position:relative;border-radius:20px;background:var(--card);border:1px solid var(--line);overflow:hidden}
+.v:nth-of-type(even) .stage{background:#0b2846}
+.cap{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px 20px;align-items:center;margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.cap .ct{display:grid;gap:6px;justify-items:start;min-width:110px}
+.cap .tm{font:600 15px "Space Grotesk";white-space:nowrap}
+.cap h3{font-size:19px;line-height:1.2}
+.cap p{margin:3px 0 0;color:var(--mute);font-size:15px;line-height:1.45}
+.cb{display:flex;gap:8px}
+.cb button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);display:grid;place-items:center}
+.cb button:hover{border-color:var(--a1)}
+.cb svg{width:18px;height:18px}
+.dots{grid-column:1/-1;display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px}
+.dots button{height:22px;border:0;background:none;padding:9px 0}
+.dots button i{display:block;height:4px;border-radius:4px;background:var(--line);transition:background .3s}
+.dots button.on i{background:var(--a1)}
+.dots button.me.on i{background:var(--me)}
+.dots button.now i{box-shadow:0 0 0 2px rgba(234,244,255,.5)}
+.foot{color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+.foot p{margin:4px 0}
+/* wspólne */
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.doc{background:#f4f8fc;color:#0d2236;border-radius:12px;padding:14px 16px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.doc h4{margin:0 0 8px;font:700 16px "Space Grotesk";display:flex;gap:8px;align-items:center}
+.doc dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;font-size:14px}
+.doc dt{color:#5a7089}
+.doc dd{margin:0;font-weight:600;text-align:right}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 8px;border-radius:6px}
+.tag.ai{background:#d7f7f1;color:#0f766e}
+.tag.me{background:#ffe0ea;color:#c2185b}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(255,92,138,.7)}100%{box-shadow:0 0 0 16px rgba(255,92,138,0)}}
+@keyframes ringa{0%{box-shadow:0 0 0 0 rgba(45,212,191,.7)}100%{box-shadow:0 0 0 16px rgba(45,212,191,0)}}
+/* 1 mapa */
+.mp{display:grid;grid-template-columns:minmax(0,1fr) 300px}
+.mpw{position:relative}
+.mps{position:absolute;inset:0;width:100%;height:100%}
+.mps .base{fill:none;stroke:#1f4a74;stroke-width:6;stroke-linecap:round}
+.mps .prog{fill:none;stroke:url(#gH);stroke-width:6;stroke-linecap:round;filter:drop-shadow(0 0 6px rgba(45,212,191,.6))}
+.stn{position:absolute;z-index:1;width:var(--sw,130px);margin-left:calc(var(--sw,130px)/-2);margin-top:-22px;text-align:center;opacity:.45;transition:opacity .4s}
+.stn i{display:grid;place-items:center;width:44px;height:44px;margin:0 auto 6px;border-radius:50%;background:var(--bg);border:2px solid #2a5682;color:var(--mute);transition:all .4s}
+.stn b{display:block;font-size:14px;line-height:1.2;font-weight:600}
+.stn small{color:var(--mute);font-size:13px}
+.stn.on{opacity:1}
+.stn.on i{border-color:var(--a1);color:var(--a1);background:#0b3a45}
+.stn.me.on i{border-color:var(--me);color:var(--me);background:#3a1630}
+.stn.now i{animation:ringa 1.2s infinite;color:#062a24;background:var(--a1)}
+.stn.me.now i{animation:ring 1.2s infinite;color:#fff;background:var(--me)}
+.stn.side{width:auto;right:12px;margin:0;display:flex;gap:12px;align-items:center;text-align:left;transform:translate(-22px,-22px)}
+.stn.side i{margin:0;flex:none}
+.tok{position:absolute;left:0;top:0;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:#fff;box-shadow:0 0 0 5px rgba(45,212,191,.35),0 0 20px #2DD4BF;transition:transform .9s cubic-bezier(.6,0,.3,1),opacity .3s;opacity:0;pointer-events:none;z-index:0}
+.pane{border-left:1px solid var(--line);padding:20px;display:flex;flex-direction:column;gap:14px;background:rgba(6,26,47,.5)}
+.pane .k{font-size:14px;color:var(--mute)}
+.pane .doc{animation:pop .5s both}
+.pane .note{font-size:14px;color:var(--mute);margin:0}
+/* 2 pulpit */
+.dk{padding:clamp(14px,3vw,36px);background:radial-gradient(600px 300px at 50% 0,rgba(45,212,191,.08),transparent)}
+.mon{max-width:980px;margin:0 auto;background:#020b15;border-radius:18px;padding:12px;border:1px solid #23476e;box-shadow:0 30px 60px rgba(0,0,0,.45)}
+.scr{position:relative;height:clamp(400px,46vw,500px);border-radius:10px;overflow:hidden;background:linear-gradient(160deg,#0d3150,#071a2e 60%,#0a2a28)}
+.stand{width:140px;height:34px;margin:0 auto;background:linear-gradient(#0f2a45,#08182a);clip-path:polygon(25% 0,75% 0,90% 100%,10% 100%)}
+.win{position:absolute;left:4%;right:4%;top:5%;bottom:60px;background:#f4f8fc;color:#0d2236;border-radius:10px;box-shadow:0 24px 50px rgba(0,0,0,.5);display:flex;flex-direction:column;overflow:hidden}
+.win.go{animation:pop .45s both}
+.wt{display:flex;align-items:center;gap:12px;padding:9px 12px;background:#dfe8f2;border-bottom:1px solid #c8d6e5}
+.wd{display:flex;gap:6px}
+.wd i{width:11px;height:11px;border-radius:50%;background:#b9c8d8}
+.wt b{font:700 14px "Space Grotesk"}
+.ai-b{margin-left:auto;font-size:13px;font-weight:700;color:#0f766e;background:#d7f7f1;border-radius:6px;padding:2px 8px;white-space:nowrap}
+.wb{flex:1;padding:16px 18px;display:flex;flex-direction:column;gap:12px;overflow:hidden}
+.wb h4{margin:0;font:700 18px "Space Grotesk"}
+.fg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px}
+.fd label{display:block;font-size:13px;color:#5a7089;margin-bottom:3px}
+.fd div{border:1px solid #c8d6e5;background:#fff;border-radius:7px;padding:7px 10px;font-weight:600;font-size:14px;min-height:36px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fd span{display:inline-block;clip-path:inset(0 100% 0 0);animation:typ .7s steps(18) forwards}
+@keyframes typ{to{clip-path:inset(0 0 0 0)}}
+.wa{margin-top:auto;display:flex;justify-content:flex-end;align-items:center;gap:12px}
+.wa small{color:#5a7089;font-size:13px}
+.wbtn{border:0;border-radius:9px;padding:10px 16px;font-weight:700;background:#0f766e;color:#fff;transition:transform .15s,background .3s}
+.wbtn.me{background:var(--me)}
+.wbtn.press{transform:scale(.93)}
+.wbtn.done{background:#4d7c0f}
+.cur{position:absolute;left:0;top:0;z-index:5;transition:transform 1s cubic-bezier(.5,0,.2,1);pointer-events:none;display:flex;align-items:flex-start}
+.cur svg{width:24px;height:24px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5))}
+.cur span{margin:16px 0 0 -4px;font-size:13px;font-weight:700;padding:1px 7px;border-radius:6px;background:var(--a1);color:#062a24}
+.cur.me span{background:var(--me);color:#fff}
+.bar{position:absolute;left:0;right:0;bottom:0;height:50px;background:rgba(2,11,21,.75);display:flex;justify-content:center;gap:8px;align-items:center;padding:0 10px}
+.bar div{display:flex;align-items:center;gap:6px;padding:6px 10px;border-radius:9px;color:var(--mute);font-size:13px;white-space:nowrap;transition:all .3s}
+.bar div.act{background:rgba(45,212,191,.16);color:var(--ink)}
+/* 3 telefon */
+.phw{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,4vw,56px);padding:clamp(18px,3vw,40px);align-items:center}
+.phone{width:310px;height:620px;border-radius:46px;background:#020b15;padding:12px;border:2px solid #2a4d73;box-shadow:0 30px 60px rgba(0,0,0,.5),inset 0 0 0 2px #0e2238;position:relative}
+.ps{height:100%;border-radius:36px;overflow:hidden;background:linear-gradient(170deg,#12406a,#0a2238 55%,#123a2f);position:relative;padding:18px 12px}
+.notch{position:absolute;left:50%;top:22px;width:96px;height:26px;margin-left:-48px;border-radius:20px;background:#020b15;z-index:3}
+.clk{text-align:center;margin:30px 0 18px}
+.clk b{display:block;font:600 56px/1 "Space Grotesk";letter-spacing:-.03em}
+.clk span{font-size:15px;color:#c9daeb}
+.nl{display:flex;flex-direction:column;gap:8px}
+.nt{background:rgba(234,244,255,.14);backdrop-filter:blur(6px);border-radius:16px;padding:10px 12px;font-size:14px;line-height:1.35}
+.nt.new{animation:pop .5s both}
+.nt header{display:flex;justify-content:space-between;font-size:13px;color:#c9daeb;margin-bottom:2px}
+.nt header b{display:flex;align-items:center;gap:6px;color:var(--ink)}
+.nt header i{width:16px;height:16px;border-radius:5px;background:var(--grad)}
+.nt.me header i{background:var(--me)}
+.nt .bt{display:flex;gap:8px;margin-top:8px}
+.nt .bt span{flex:1;text-align:center;padding:7px;border-radius:10px;background:rgba(234,244,255,.16);font-weight:700;font-size:13px}
+.nt .bt .y{background:var(--me);position:relative}
+.nt.tap .bt .y{animation:ring .8s}
+.nt.ok .bt{display:none}
+.nt .okk{display:none;margin-top:6px;color:#bdf28a;font-weight:700;font-size:13px}
+.nt.ok .okk{display:block}
+.chk{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.chk li{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;align-items:center;padding:7px 10px;border-radius:10px;opacity:.4;transition:all .4s}
+.chk li i{width:26px;height:26px;border-radius:50%;border:2px solid #2a5682;display:grid;place-items:center}
+.chk li i svg{width:14px;height:14px;opacity:0}
+.chk li b{font-weight:600;font-size:15px}
+.chk li small{color:var(--mute);font-size:13px;white-space:nowrap}
+.chk li.on{opacity:1}
+.chk li.on i{background:var(--a1);border-color:var(--a1);color:#062a24}
+.chk li.me.on i{background:var(--me);border-color:var(--me);color:#fff}
+.chk li.on i svg{opacity:1}
+.chk li.now{background:rgba(45,212,191,.1)}
+.chk li.me.now{background:rgba(255,92,138,.12)}
+/* 4 tablica */
+.kb{position:relative;margin:16px}
+.kc{position:absolute;border-radius:14px;background:rgba(6,26,47,.55);border:1px solid var(--line)}
+.kc h4{margin:0;padding:10px 14px;font:700 15px "Space Grotesk";display:flex;justify-content:space-between}
+.kc h4 span{color:var(--mute);font-weight:600}
+.kc.c2{border-color:rgba(255,92,138,.5)}
+.kc.c1 h4{color:var(--a1)}.kc.c2 h4{color:var(--me)}.kc.c3 h4{color:var(--a2)}
+.kd{position:absolute;left:0;top:0;height:78px;border-radius:12px;background:#123a62;border:1px solid #275584;padding:9px 12px;transition:transform .8s cubic-bezier(.6,0,.3,1),opacity .5s,background .5s;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 6px 16px rgba(0,0,0,.25)}
+.kd b{font-size:14px;line-height:1.25;font-weight:600;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.kd div{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--mute)}
+.kd.w1{background:#0f4a52;border-color:var(--a1);box-shadow:0 0 0 3px rgba(45,212,191,.25),0 10px 24px rgba(0,0,0,.35)}
+.kd.w2{background:#4a1a3a;border-color:var(--me);box-shadow:0 0 0 3px rgba(255,92,138,.25),0 10px 24px rgba(0,0,0,.35)}
+.kd.w3{background:#16334f;border-color:#2c5a3a}
+.kd.w3 b{color:#c9daeb}
+.kd .bar2{position:absolute;left:12px;right:12px;bottom:6px;height:3px;border-radius:3px;background:rgba(255,255,255,.1);overflow:hidden;display:none}
+.kd.w1 .bar2{display:block}
+.kd .bar2 i{display:block;height:100%;width:0;background:var(--grad);animation:fill 2s linear forwards}
+@keyframes fill{to{width:100%}}
+/* 5 magazyn */
+.wh svg.scn{width:100%;height:auto;aspect-ratio:1000/420}
+.dch{display:flex;flex-wrap:wrap;gap:8px;padding:14px 16px 0}
+.dch span{display:inline-flex;gap:6px;align-items:center;padding:6px 10px;border-radius:9px;border:1px dashed var(--line);color:var(--mute);font-size:13px;font-weight:600;transition:all .4s}
+.dch span.on{border-style:solid;border-color:var(--a1);color:var(--ink);background:rgba(45,212,191,.1)}
+.dch span.me.on{border-color:var(--me);background:rgba(255,92,138,.12)}
+.dch span.now{animation:ringa 1s}
+.cnt{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--line)}
+.cnt div{padding:14px 16px;border-right:1px solid var(--line)}
+.cnt div:last-child{border:0}
+.cnt small{display:block;color:var(--mute);font-size:13px}
+.cnt b{font:700 clamp(20px,2.4vw,28px) "Space Grotesk";white-space:nowrap}
+.cnt b.chg{color:var(--a2)}
+.tr{transition:transform 1.6s cubic-bezier(.55,0,.25,1)}
+.bx rect{transition:opacity .5s}
+.pal{opacity:0}
+.wh[data-st="6"] .pal{animation:pin 1.8s .2s both}
+.wh[data-st="9"] .pal{animation:pout 1.8s .2s both}
+@keyframes pin{0%{opacity:1;transform:translate(180px,0)}80%{opacity:1;transform:translate(400px,0)}100%{opacity:0;transform:translate(400px,0)}}
+@keyframes pout{0%{opacity:1;transform:translate(420px,0)}80%{opacity:1;transform:translate(760px,0)}100%{opacity:0;transform:translate(760px,0)}}
+.fly{opacity:0}
+.wh[data-st="0"] .env{animation:e0 1.6s both}
+.wh[data-st="3"] .env{animation:e3 1.6s both}
+.wh[data-st="4"] .env{animation:e4 1.6s both}
+.wh[data-st="9"] .env{animation:e3 1.6s .6s both}
+.wh[data-st="10"] .env{animation:e10 1.4s both}
+.wh[data-st="12"] .coin{animation:e0 1.6s both}
+.wh[data-st="13"] .coin{animation:e4 1.6s both}
+@keyframes e0{0%{opacity:0;transform:translate(960px,10px)}20%{opacity:1}90%{opacity:1;transform:translate(500px,110px)}100%{opacity:0;transform:translate(500px,118px)}}
+@keyframes e3{0%{opacity:0;transform:translate(500px,110px)}15%{opacity:1}90%{opacity:1;transform:translate(960px,10px)}100%{opacity:0;transform:translate(980px,0)}}
+@keyframes e4{0%{opacity:0;transform:translate(500px,110px)}15%{opacity:1}90%{opacity:1;transform:translate(40px,10px)}100%{opacity:0;transform:translate(20px,0)}}
+@keyframes e10{0%{opacity:0;transform:translate(500px,110px)}15%{opacity:1}90%{opacity:1;transform:translate(500px,-10px)}100%{opacity:0;transform:translate(500px,-20px)}}
+/* 6 tory */
+.swx{overflow-x:auto}
+.sw{min-width:900px;position:relative}
+.sw svg{width:100%}
+.sw text{font:600 14px "Hanken Grotesk";fill:var(--ink)}
+.sw .ln{fill:none;stroke-width:3;opacity:0;transition:opacity .4s}
+.sw .ln.on{opacity:.55}
+.sw .ln.now{opacity:1;stroke-width:4}
+.sw .nb{opacity:0;transition:opacity .4s}
+.sw .nb.on{opacity:1}
+.sw .lane{transition:fill .4s}
+.swl{display:flex;gap:16px;flex-wrap:wrap;padding:0 18px 16px;font-size:14px;color:var(--mute)}
+.swl span{display:flex;align-items:center;gap:6px}
+.swl i{width:22px;height:4px;border-radius:4px}
+/* 7 dokumenty */
+.dg{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:14px;padding:clamp(14px,2.5vw,26px)}
+@media(min-width:1180px){.dg{grid-template-columns:repeat(7,minmax(0,1fr))}}
+.dc{position:relative;border-radius:12px;border:1.5px dashed #2a5682;min-height:208px;padding:12px;transition:all .5s}
+.dc .hd{display:flex;gap:6px;align-items:center;font:700 14px "Space Grotesk";color:var(--mute)}
+.dc .hd .ic{width:16px;height:16px;flex:none}
+.dc ul{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px;opacity:0}
+.dc li{font-size:13px;line-height:1.3}
+.dc li span{display:block;color:#5a7089}
+.dc{display:flex;flex-direction:column}.dc .tag{position:static;align-self:flex-start;margin-top:auto;opacity:0}.dc ul{margin-bottom:10px!important}
+.dc.on{background:#f4f8fc;border:1.5px solid #f4f8fc;color:#0d2236}
+.dc.on .hd{color:#0d2236}
+.dc.on ul,.dc.on .tag{opacity:1}
+.dc.now{transform:translateY(-6px);box-shadow:0 0 0 3px var(--a1),0 16px 30px rgba(0,0,0,.4)}
+.dc.me.now{box-shadow:0 0 0 3px var(--me),0 16px 30px rgba(0,0,0,.4)}
+.dc.now li{animation:pop .4s both}
+.dc.now li:nth-child(2){animation-delay:.15s}.dc.now li:nth-child(3){animation-delay:.3s}.dc.now li:nth-child(4){animation-delay:.45s}
+.stmp{position:absolute;right:8px;top:44%;border:3px solid var(--me);color:var(--me);font:700 13px "Space Grotesk";padding:3px 8px;border-radius:8px;transform:rotate(-12deg) scale(2);opacity:0;transition:all .35s cubic-bezier(.3,1.6,.6,1) .5s;background:rgba(255,255,255,.85)}
+.dc.on .stmp{opacity:1;transform:rotate(-12deg) scale(1)}
+.dc .ph{position:absolute;inset:auto 12px 12px;color:#3b6590;font-size:13px}
+.dc.on .ph{display:none}
+/* 8 centrum */
+.cc{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;padding:clamp(14px,2.5vw,24px)}
+.kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.kp div{background:rgba(6,26,47,.6);border:1px solid var(--line);border-radius:14px;padding:14px;transition:border-color .4s}
+.kp div.hl{border-color:var(--a1)}
+.kp div.me.hl{border-color:var(--me)}
+.kp small{display:block;color:var(--mute);font-size:13px;line-height:1.3;min-height:2.6em}
+.kp b{display:block;font:700 clamp(22px,2.6vw,32px)/1.1 "Space Grotesk";white-space:nowrap;margin-top:6px;font-variant-numeric:tabular-nums}
+.kp .me b{color:var(--me)}
+.sb{margin-top:16px;background:rgba(6,26,47,.6);border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:14px}
+.sb h4{margin:0;font:700 15px "Space Grotesk"}
+.sr{display:grid;grid-template-columns:70px minmax(0,1fr) 64px;gap:12px;align-items:center;font-size:14px}
+.sr .tk{height:14px;border-radius:7px;background:#0d2b48;position:relative;overflow:hidden}
+.sr .tk i{position:absolute;inset:0 auto 0 0;background:var(--grad);border-radius:7px;transition:width 1.2s cubic-bezier(.5,0,.2,1)}
+.sr .tk u{position:absolute;inset:0 auto 0 0;background:repeating-linear-gradient(45deg,rgba(255,92,138,.55) 0 6px,transparent 6px 12px);border-radius:7px;transition:width 1.2s}
+.sr b{text-align:right;font-variant-numeric:tabular-nums}
+.ks{display:flex;gap:10px;flex-wrap:wrap}
+.ks span{padding:6px 10px;border-radius:9px;border:1px solid var(--line);font-size:13px;color:var(--mute)}
+.ks span.on{border-color:var(--a2);color:var(--ink)}
+.lg{background:#020d18;border:1px solid var(--line);border-radius:14px;padding:14px;font:13px/1.6 "JetBrains Mono",monospace;height:470px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
+.lg div{white-space:pre-wrap}.lg .nw{animation:pop .35s both}
+.lg .t{color:#5f87ad}
+.lg .a{color:var(--a1)}
+.lg .m{color:var(--me)}
+.lg .r{color:#c9daeb}
+/* 9 poczta */
+.mb{display:grid;grid-template-columns:190px minmax(0,1fr) minmax(0,1.15fr);min-height:520px}
+.mf{border-right:1px solid var(--line);padding:16px 12px;display:flex;flex-direction:column;gap:4px}
+.mf div{display:flex;justify-content:space-between;padding:9px 10px;border-radius:9px;font-size:14px;color:var(--mute)}
+.mf div.act{background:rgba(45,212,191,.12);color:var(--ink)}
+.mf b{color:var(--ink);font-variant-numeric:tabular-nums}
+.mf .lb{margin-top:14px;font-size:13px;color:var(--mute);padding:0 10px}
+.mf .lbs{display:flex;flex-wrap:wrap;gap:6px;padding:4px 10px}
+.ml{border-right:1px solid var(--line);overflow:hidden}
+.mi{padding:12px 16px;border-bottom:1px solid var(--line);display:grid;gap:2px}
+.mi.new{animation:pop .5s both;background:rgba(45,212,191,.07)}
+.mi.me.new{background:rgba(255,92,138,.08)}
+.mi header{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--mute)}
+.mi header b{color:var(--ink);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mi p{margin:0;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mi .lab{display:flex;gap:6px;margin-top:4px}
+.lab span,.lbs span{font-size:13px;font-weight:600;padding:1px 8px;border-radius:6px;background:#173f66;color:#cfe3f7}
+.lab .k1,.lbs .k1{background:#134e4a;color:#99f6e4}
+.lab .k2,.lbs .k2{background:#3f4a17;color:#d9f99d}
+.lab .k3,.lbs .k3{background:#4a1a3a;color:#fbcfe8}
+.lab .k4,.lbs .k4{background:#1e3a8a;color:#bfdbfe}
+.mr{padding:20px;display:flex;flex-direction:column;gap:12px}
+.mr .rd{animation:pop .45s both;display:flex;flex-direction:column;gap:12px}
+.mr h4{margin:0;font:700 20px/1.2 "Space Grotesk"}
+.mr .fr{font-size:14px;color:var(--mute)}
+.mr .bd{font-size:15px;line-height:1.5;background:rgba(6,26,47,.6);border:1px solid var(--line);border-radius:12px;padding:14px}
+.mr .att{display:inline-flex;gap:8px;align-items:center;padding:8px 12px;border-radius:10px;background:#f4f8fc;color:#0d2236;font-weight:600;font-size:14px;align-self:flex-start}
+.mr .att i{width:24px;height:28px;border-radius:4px;background:#e11d48;color:#fff;font:700 9px "Space Grotesk";display:grid;place-items:center;font-style:normal}
+.mr .act{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.mr .act span{padding:9px 16px;border-radius:10px;font-weight:700;font-size:14px;background:var(--me);color:#fff}
+.mr .act span.ok{background:#4d7c0f}
+.mr .act span.ai{background:rgba(45,212,191,.16);color:var(--a1)}
+.mr .act small{color:var(--mute);font-size:13px}
+/* 10 kalendarz */
+.cl{padding:clamp(14px,2.5vw,24px)}
+.clh{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:14px}
+.clh h4{margin:0;font:700 20px "Space Grotesk"}
+.clh .sum{display:flex;gap:10px;flex-wrap:wrap}
+.clh .sum span{padding:8px 12px;border-radius:10px;background:rgba(6,26,47,.6);border:1px solid var(--line);font-size:14px;color:var(--mute)}
+.clh .sum b{color:var(--ink);font-variant-numeric:tabular-nums}
+.clh .sum .me b{color:var(--me)}
+.cg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.cd{background:rgba(6,26,47,.55);border:1px solid var(--line);border-radius:14px;padding:10px;min-height:440px;display:flex;flex-direction:column;gap:6px}
+.cd h5{margin:0 0 4px;font:700 15px "Space Grotesk";display:flex;justify-content:space-between}
+.cd h5 span{color:var(--mute);font-weight:600}
+.cd.td{border-color:#2a5682}
+.ev{border-radius:9px;padding:6px 9px;font-size:13px;line-height:1.3;border-left:4px solid var(--a1);background:rgba(45,212,191,.12);display:none}
+.ev b{display:block;font-weight:700;font-size:13px;color:var(--mute)}
+.ev.on{display:block;animation:pop .45s both}
+.ev.me{border-color:var(--me);background:rgba(255,92,138,.14)}
+.ev.me i{font-style:normal;color:var(--me);font-weight:700}
+.ev.ex{border-color:#7c93ab;background:rgba(159,182,207,.1)}
+.ev.sch{display:block;opacity:.6;border-left-style:dotted;border-color:#3b6590;background:transparent;border:1px dashed #2a5682;border-left:4px dotted #3b6590}
+.ev.now{box-shadow:0 0 0 2px var(--a1)}
+.ev.me.now{box-shadow:0 0 0 2px var(--me)}
+.cd .q{margin-top:auto;color:#5f87ad;font-size:13px;text-align:center;padding:6px}
+/* wąsko */
+@media(max-width:1000px){.mp{grid-template-columns:1fr}.pane{border-left:0;border-top:1px solid var(--line)}.cc{grid-template-columns:1fr}.lg{height:300px}.mb{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}.mf{display:none}}
+@media(max-width:860px){.hero{grid-template-columns:1fr}.phw{grid-template-columns:1fr;justify-items:center}.chk{width:100%}}
+@media(max-width:700px){.cg{grid-template-columns:1fr}.cd{min-height:0}.cd .q{display:none}.cnt{grid-template-columns:repeat(2,minmax(0,1fr))}.cnt div{border-bottom:1px solid var(--line)}.kp{grid-template-columns:repeat(2,minmax(0,1fr))}.mb{grid-template-columns:1fr}.ml{border-right:0;max-height:330px}.mr{border-top:1px solid var(--line)}.fg{grid-template-columns:1fr}.fg .fd:nth-child(n+4){display:none}.bar div span{display:none}.ai-b{display:none}}
+@media(max-width:600px){.cap{grid-template-columns:minmax(0,1fr) auto}.cap .cx{grid-column:1/-1;grid-row:2}.cap .ct{display:flex;align-items:center;gap:10px}.phone{width:286px;height:580px}.clk b{font-size:48px}.vh .tt{flex-basis:100%}.dg{grid-template-columns:repeat(2,minmax(0,1fr))}.dc{min-height:196px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.pl{max-width:1240px;margin:0 auto}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:thin}
+.tabs button{flex:none;display:flex;align-items:center;gap:8px;height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);color:var(--mute);font-size:14px;font-weight:600;white-space:nowrap;position:relative;transition:all .3s}
+.tabs button:hover{color:var(--ink);border-color:#2f5f8f}
+.tabs button.act{color:#062a24;background:var(--grad);border-color:transparent}
+.tabs button.seen:not(.act)::after{content:"";position:absolute;right:6px;top:6px;width:6px;height:6px;border-radius:50%;background:var(--a1)}
+.ctl{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:6px 0 14px}
+.ctl .vn{font:700 22px "Space Grotesk";letter-spacing:-.02em;display:flex;align-items:center;gap:10px}
+.ctl .vn small{font:600 14px "Hanken Grotesk";color:var(--mute);letter-spacing:0}
+.dir{display:flex;align-items:center;gap:10px;height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);font-size:14px;font-weight:600}
+.dir i{width:34px;height:20px;border-radius:10px;background:#1d4268;position:relative;transition:background .3s}
+.dir i::after{content:"";position:absolute;left:3px;top:3px;width:14px;height:14px;border-radius:50%;background:#9fb6cf;transition:all .3s}
+.dir.on i{background:var(--a1)}
+.dir.on i::after{left:17px;background:#062a24}
+.live{display:inline-flex;align-items:center;gap:6px;font:700 13px "Hanken Grotesk";color:var(--me);letter-spacing:0}
+.live::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--me);animation:blink 1.2s infinite}
+@keyframes blink{50%{opacity:.25}}
+.views{position:relative;min-height:640px}
+.views>.stage{display:none}
+.views>.stage.act{display:block;animation:cam .55s cubic-bezier(.3,0,.2,1) both}
+@keyframes cam{from{opacity:0;transform:scale(.985);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+.cut{position:absolute;inset:0;z-index:20;pointer-events:none;border-radius:20px;background:linear-gradient(90deg,transparent,rgba(45,212,191,.18),transparent);opacity:0}
+.cut.go{animation:sweep .6s ease-out}
+@keyframes sweep{0%{opacity:1;transform:translateX(-60%)}100%{opacity:0;transform:translateX(60%)}}
+.where{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:8px}
+.where div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.where b{display:block;font:700 16px "Space Grotesk";margin-bottom:4px}
+.where p{margin:0;color:var(--mute);font-size:15px}
+@media(max-width:800px){.where{grid-template-columns:1fr}.views{min-height:0}}
+
+html.zw-full body,html.zw-map body{background:transparent}
+.zw-full header.band.top .logo,.zw-full .pl[style*="margin-top:40px"],.zw-map header.band.top,.zw-map .tabs,.zw-map .ctl,.zw-map .pl[style*="margin-top:40px"],.zw-map footer{display:none!important}
+.zw-map main.band{padding-top:0!important;padding-bottom:0!important}
+</style>
+
+<body>
+<script>window.ZWM=(window.frameElement&&frameElement.dataset.mode)||"full";document.documentElement.classList.add("zw-"+ZWM)</script>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gS" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2DD4BF"/><stop offset="1" stop-color="#A3E635"/></linearGradient><linearGradient id="gH" x1="0" y1="0" x2="1" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#2DD4BF"/><stop offset="1" stop-color="#A3E635"/></linearGradient></defs></svg>
+
+<header class="band top" style="padding-bottom:12px">
+ <div class="wrap">
+  <div class="logo"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 16a8 8 0 1 1 0 16a8 8 0 1 1 0-16z" fill="none" stroke="#eaf4ff" stroke-width="1.5" opacity=".55"/><g class="spin"><path d="M24 6a18 18 0 1 1-15.6 9" fill="none" stroke="url(#gS)" stroke-width="3" stroke-linecap="round"/><circle cx="8.4" cy="15" r="4" fill="url(#gS)"/></g><circle cx="24" cy="24" r="3" fill="url(#gS)"/></svg><span>sorted<em>AI</em></span></div>
+  <div class="hero">
+   <div>
+    <h1>Jedno zamówienie, dziesięć perspektyw</h1>
+    <p>Od maila klienta po przelew do dostawcy. Proces w hurtowni leci jednym zegarem, a kamera sama przełącza widok na to miejsce, gdzie właśnie coś się dzieje. Możesz też wybrać widok sam: zamówienie toczy się dalej.</p>
+   </div>
+   <div class="leg">
+    <div><span class="pill ai">AI</span><p><b>10 kroków robi AI</b>: maile, oferty, program magazynowy, KSeF.</p></div>
+    <div><span class="pill me">Ty</span><p><b>4 momenty zatwierdzasz Ty</b>: oferta, faktura, KSeF, przelew.</p></div>
+   </div>
+  </div>
+ </div>
+</header>
+<main class="band" style="padding-top:20px">
+ <div class="pl" id="pl">
+  <div class="tabs" role="tablist" aria-label="Widoki"><button role="tab" data-v="map" aria-selected="false"><span data-ic="grid"></span>Mapa procesu</button><button role="tab" data-v="desk" aria-selected="false"><span data-ic="store"></span>Pulpit firmy</button><button role="tab" data-v="phone" aria-selected="false"><span data-ic="check"></span>Telefon właściciela</button><button role="tab" data-v="kanban" aria-selected="false"><span data-ic="grid"></span>Tablica zadań</button><button role="tab" data-v="wh" aria-selected="false"><span data-ic="truck"></span>Magazyn</button><button role="tab" data-v="mail" aria-selected="false"><span data-ic="mail"></span>Skrzynka</button><button role="tab" data-v="docs" aria-selected="false"><span data-ic="doc"></span>Dokumenty</button><button role="tab" data-v="dash" aria-selected="false"><span data-ic="cash"></span>Liczby na żywo</button><button role="tab" data-v="lanes" aria-selected="false"><span data-ic="send"></span>Tory procesu</button><button role="tab" data-v="cal" aria-selected="false"><span data-ic="inv"></span>Kalendarz tygodnia</button></div>
+  <div class="ctl"><div class="vn"><span class="vt">Mapa procesu</span><span class="live">na żywo</span></div><button class="dir on" aria-pressed="true"><i></i>Kamera prowadzi sama</button></div>
+  <div class="views"><div class="stage" data-sim="map" role="tabpanel" aria-label="Mapa procesu"></div><div class="stage" data-sim="desk" role="tabpanel" aria-label="Pulpit firmy"></div><div class="stage" data-sim="phone" role="tabpanel" aria-label="Telefon właściciela"></div><div class="stage" data-sim="kanban" role="tabpanel" aria-label="Tablica zadań"></div><div class="stage wh" data-sim="wh" role="tabpanel" aria-label="Magazyn"></div><div class="stage" data-sim="mail" role="tabpanel" aria-label="Skrzynka"></div><div class="stage" data-sim="docs" role="tabpanel" aria-label="Dokumenty"></div><div class="stage" data-sim="dash" role="tabpanel" aria-label="Liczby na żywo"></div><div class="stage" data-sim="lanes" role="tabpanel" aria-label="Tory procesu"></div><div class="stage" data-sim="cal" role="tabpanel" aria-label="Kalendarz tygodnia"></div><div class="cut"></div></div>
+ </div>
+ <div class="pl" style="margin-top:40px">
+  <h2 style="font-size:28px;margin-bottom:14px">Gdzie to stoi na stronie</h2>
+  <div class="where"><div><b>Realizacje, zakładka Handel</b><p>Cały odtwarzacz jako główny pokaz, z zakładkami i kamerą, która prowadzi sama.</p></div><div><b>Strona główna, „Jak to działa”</b><p>Jeden widok jako zajawka, na przykład mapa procesu, z przyciskiem „Zobacz całe zamówienie w 10 widokach”.</p></div><div><b>Sekcje tematyczne</b><p>Pojedyncze widoki tam, gdzie pasują: pulpit przy programie magazynowym, skrzynka przy obsłudze klienta.</p></div></div>
+ </div>
+</main>
+<footer class="band foot"><div class="wrap"><p>Dane przykładowe: klient, dostawca, odmiany, numery dokumentów i kwoty są fikcyjne. Przebieg odpowiada wdrożeniu w hurtowni nasion.</p></div></footer>
+<script>
+{
+const S=[
+{d:'Pon',t:'07:42',w:'ai',a:'Zamówienie z maila',x:'Klient pisze: 40 j. kukurydzy KX-280 i 10 j. słonecznika SL-41. AI rozpoznaje zamówienie i grupę cenową klienta (pośrednik).'},
+{d:'Pon',t:'07:43',w:'ai',a:'Stany i rezerwacja',x:'Na stanie 12 j. KX-280 i 25 j. SL-41. AI dopisuje rezerwację do kolejki w panelu i wylicza brak 32 j. KX-280 (z gratisem 10+1).'},
+{d:'Pon',t:'07:45',w:'ai',a:'Oferta PDF i odpowiedź',x:'Oferta z szablonu: ceny dla pośredników, promocja 10+1 (4 j. gratis), termin dostawy. Odpowiedź czeka jako wersja robocza.'},
+{d:'Pon',t:'07:51',w:'me',a:'Twoje OK: wysyłka oferty',x:'Jedno kliknięcie w telefonie i mail z ofertą idzie do klienta.'},
+{d:'Pon',t:'09:20',w:'ai',a:'Zamówienie u dostawcy',x:'Klient potwierdził. AI składa u producenta zamówienie na 40 j. KX-280 po cenach z umowy i wpisuje dostawę do kalendarza.'},
+{d:'Śr',t:'11:20',w:'ai',a:'Dostawa: faktura zakupu',x:'AI wprowadza FZ 87/2026 do programu magazynowego z partią KX/24/118 i kiełkowaniem 95%.'},
+{d:'Śr',t:'11:24',w:'ai',a:'Przyjęcie na magazyn',x:'Stan KX-280 rośnie z 12 do 52 j. Rejestr partii, panel stanów i plik sezonu aktualizują się od razu.'},
+{d:'Śr',t:'11:26',w:'ai',a:'Faktura sprzedaży',x:'FV 312/12/2026 z partiami i cenami z cennika: 44 j. KX-280 (4 gratis) i 10 j. SL-41. Podsumowanie czeka na akceptację.'},
+{d:'Śr',t:'11:27',w:'me',a:'Twoje OK: zapis faktury',x:'Sprawdzasz podsumowanie i zatwierdzasz. Faktura zapisuje się w programie.'},
+{d:'Śr',t:'11:28',w:'ai',a:'Mail z fakturą i zlecenie wydania',x:'Faktura PDF idzie do klienta, a firma logistyczna dostaje listę do wydania: 44 j. KX-280 i 10 j. SL-41.'},
+{d:'Śr',t:'11:31',w:'me',a:'Twoje OK: wysyłka do KSeF',x:'E-faktura jest gotowa. Wysyłasz ją do KSeF jednym kliknięciem i dostajesz numer KSeF.'},
+{d:'Śr',t:'14:30',w:'ai',a:'Kontrola KSeF',x:'Kontrola dwa razy dziennie: numeracja bez luk, wszystkie faktury w KSeF. Wszystko gra, więc raport nie przychodzi.'},
+{d:'Pt',t:'08:05',w:'ai',a:'Wpłata i rozrachunki',x:'Na koncie 32 616 zł od klienta. AI rozlicza wpłatę, zamyka należność i aktualizuje plik sezonu.'},
+{d:'Pt',t:'08:06',w:'me',a:'Twoje OK: przelew do dostawcy',x:'Przelew 20 736 zł do producenta jest przygotowany. Zatwierdzasz go sam w banku.'}];
+const KL='AgroPunkt Zielone Pole',DS='Hodowla Nasion Północ',LG='TransAgro Logistyka';
+const DOC=[
+{n:'Mail: zamówienie',r:[['Od',KL],['KX-280','40 j.'],['SL-41','10 j.'],['Rozpoznano','zamówienie, pośrednik']]},
+{n:'Panel stanów',r:[['KX-280 na stanie','12 j.'],['Rezerwacja','44 j., 2. w kolejce'],['Brakuje','32 j.'],['SL-41','25 j., rezerwacja 10 j.']]},
+{n:'Oferta 118/2026',r:[['KX-280','40 j. × 620 zł'],['Promocja 10+1','+4 j. gratis'],['SL-41','10 j. × 540 zł'],['Razem netto','30 200 zł']]},
+{n:'Mail z ofertą',r:[['Do',KL],['Załącznik','oferta-118.pdf'],['Status','wysłany'],['Zatwierdził','Ty, 07:51']]},
+{n:'Zamówienie u dostawcy',r:[['Do',DS],['KX-280','40 j. × 480 zł'],['Warunki','z umowy, 7 dni'],['Dostawa','środa']]},
+{n:'FZ 87/2026',r:[['Dostawca',DS],['Partia','KX/24/118'],['Kiełkowanie','95%'],['Brutto','20 736 zł']]},
+{n:'Przyjęcie PZ 87',r:[['KX-280','12 → 52 j.'],['Rejestr partii','KX/24/118 dopisana'],['Panel stanów','zaktualizowany'],['Plik sezonu','zsynchronizowany']]},
+{n:'FV 312/12/2026',r:[['KX-280','44 j. (4 gratis)'],['SL-41','10 j.'],['Netto','30 200 zł'],['Brutto, VAT 8%','32 616 zł']]},
+{n:'Akceptacja faktury',r:[['Podsumowanie','sprawdzone'],['Decyzja','zatwierdź'],['Kto','Ty, 11:27'],['Program','faktura zapisana']]},
+{n:'Mail i zlecenie wydania',r:[['Do klienta','FV 312 w PDF'],['Do logistyki','lista do wydania'],['Wydanie','44 j. KX, 10 j. SL'],['Odbiór','czwartek']]},
+{n:'Wysyłka do KSeF',r:[['Faktura','FV 312/12/2026'],['Wysłał','Ty, 11:31'],['Numer KSeF','nadany'],['Status','przyjęta']]},
+{n:'Kontrola KSeF 14:30',r:[['Numeracja','bez luk'],['Brak w KSeF','0 faktur'],['Alerty','brak'],['Raport','niepotrzebny']]},
+{n:'Wpłata klienta',r:[['Od',KL],['Kwota','32 616 zł'],['Rozrachunek','FV 312 zamknięta'],['Należności','0 zł']]},
+{n:'Przelew do dostawcy',r:[['Do',DS],['Kwota','20 736 zł'],['Tytuł','FZ 87/2026'],['Zatwierdza','Ty, w banku']]}];
+const IP={mail:'M3 6h18v12H3z M3 7l9 6 9-6',grid:'M4 4h7v7H4z M13 4h7v7h-7z M4 13h7v7H4z M13 13h7v7h-7z',doc:'M6 3h9l4 4v14H6z M14 3v5h5 M9 12h7 M9 16h7',check:'M5 12l5 5 9-10',send:'M3 11l18-8-7 18-3-7z M11 13l10-10',truck:'M2 6h12v10H2z M14 9h4l3 4v3h-7 M4 18a2 2 0 1 0 4 0a2 2 0 1 0-4 0 M15 18a2 2 0 1 0 4 0a2 2 0 1 0-4 0',store:'M3 10l9-6 9 6v10H3z M8 20v-6h8v6',inv:'M6 3h12v18l-3-2-3 2-3-2-3 2z M9 8h6 M9 12h6 M9 16h3',shield:'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z M8 12l3 3 5-6',cash:'M3 7h18v10H3z M9.5 12a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0',bank:'M3 10l9-6 9 6 M5 10v8 M10 10v8 M14 10v8 M19 10v8 M3 20h18',play:'M7 5l12 7-12 7z',pause:'M7 5v14 M17 5v14',redo:'M4 12a8 8 0 1 0 2.5-5.8 M4 4v5h5'};
+const SI=['mail','grid','doc','check','send','truck','store','inv','check','mail','check','shield','cash','bank'];
+const ic=(n,c='ic')=>`<svg class="${c}" viewBox="0 0 24 24" aria-hidden="true"><path d="${IP[n]}"/></svg>`;
+const DAY={Pon:'poniedziałek, 7 grudnia','Śr':'środa, 9 grudnia',Pt:'piątek, 11 grudnia'};
+const docCard=i=>`<div class="doc"><h4>${ic(SI[i])}${DOC[i].n}</h4><dl>${DOC[i].r.map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl></div>`;
+const zl=n=>n.toLocaleString('pl-PL').replace(/ /g,' ');
+const VAL={kx:i=>i<6?12:i<9?52:8,sl:i=>i<9?25:15,rez:i=>i<1||i>=9?0:54,nal:i=>i>=8&&i<12?32616:0,zob:i=>i>=5&&i<13?20736:0,dz:i=>S.slice(0,i+1).filter(s=>s.w==='ai').length,kl:i=>S.slice(0,i+1).filter(s=>s.w==='me').length,road:i=>i>=4&&i<5?40:0,out:i=>i>=9?54:0};
+const SIM={};
+
+/* 1 mapa */
+SIM.map=st=>{
+ st.innerHTML='<div class="mp"><div class="mpw"><svg class="mps"></svg><div class="mpn"></div><div class="tok"></div></div><aside class="pane"></aside></div>';
+ const w=st.querySelector('.mpw'),sv=st.querySelector('.mps'),nd=st.querySelector('.mpn'),tok=st.querySelector('.tok'),pane=st.querySelector('.pane');
+ nd.innerHTML=S.map((s,k)=>`<div class="stn ${s.w}" data-s="${k}"><i>${ic(SI[k])}</i><div><b>${s.a}</b><small>${s.d} ${s.t}</small></div></div>`).join('');
+ const els=[...nd.children];let P=[],n=5,W=0,last=-1;
+ const path=m=>{let d=`M${P[0][0]} ${P[0][1]}`;for(let k=1;k<=m;k++){const[x0,y0]=P[k-1],[x1,y1]=P[k];if(y0===y1||n===1)d+=` L${x1} ${y1}`;else{const kx=x0>W/2?x0+100:x0-100;d+=` C${kx} ${y0} ${kx} ${y1} ${x1} ${y1}`}}return d};
+ const lay=()=>{W=w.clientWidth;n=W<560?1:W<760?3:W<980?4:5;const rows=Math.ceil(14/n),rh=n===1?70:150,pad=n===1?36:118;w.style.height=(n===1?rows*rh+20:rows*rh+10)+'px';
+  P=S.map((_,k)=>{const r=k/n|0;let c=k%n;if(r%2)c=n-1-c;return n===1?[pad,40+k*rh]:[pad+c*(W-2*pad)/(n-1),50+r*rh]});
+  const sw=n===1?0:Math.min(114,(W-2*pad)/(n-1)-10);
+  els.forEach((e,k)=>{e.classList.toggle('side',n===1);e.style.left=P[k][0]+'px';e.style.top=P[k][1]+'px';e.style.setProperty('--sw',sw+'px')})};
+ const u=i=>{last=i;if(!P.length)lay();
+  sv.innerHTML=`<path class="base" d="${path(13)}"/>`+(i>0?`<path class="prog" d="${path(i)}"/>`:'');
+  if(i>=0){tok.style.opacity=1;tok.style.transform=`translate(${P[i][0]}px,${P[i][1]}px)`}else{tok.style.opacity=0}
+  pane.innerHTML=i<0?'<p class="k">Czeka na pierwszy mail</p><p class="note">Za chwilę do skrzynki wpadnie zamówienie od klienta. Od tej chwili każdy krok otworzy tu swój dokument.</p>':`<span class="pill ${S[i].w}" style="align-self:flex-start">${S[i].w==='me'?'Ty zatwierdzasz':'AI robi'}</span><div class="k">${DAY[S[i].d]}, ${S[i].t}</div>${docCard(i)}<p class="note">Krok ${i+1} z 14</p>`};
+ return{u,r:()=>{lay();u(last)}};
+};
+
+/* 2 pulpit */
+const APP=['Poczta','Panel stanów','Generator ofert','Poczta','Poczta','Program magazynowy','Program magazynowy','Program magazynowy','Program magazynowy','Poczta','KSeF','KSeF','Program magazynowy','Bank'];
+const BTN=['Rozpoznaj zamówienie','Dodaj rezerwację','Zapisz wersję roboczą','Wyślij ofertę','Wyślij zamówienie','Zapisz FZ','Przyjmij na magazyn','Pokaż podsumowanie','Zatwierdź fakturę','Wyślij oba maile','Wyślij do KSeF','Uruchom kontrolę','Rozlicz wpłatę','Zatwierdź przelew'];
+const APPS=[['Poczta','mail'],['Panel stanów','grid'],['Generator ofert','doc'],['Program magazynowy','store'],['KSeF','shield'],['Bank','bank']];
+SIM.desk=st=>{
+ st.innerHTML=`<div class="dk"><div class="mon"><div class="scr"><div class="win"><div class="wt"><span class="wd"><i></i><i></i><i></i></span><b class="wn"></b><span class="ai-b">AI steruje ekranem</span></div><div class="wb"></div></div><div class="cur"><svg viewBox="0 0 24 24"><path d="M4 2l16 9-7 2-3 7z" fill="#fff" stroke="#062a24" stroke-width="1.5" stroke-linejoin="round"/></svg><span>AI</span></div><div class="bar">${APPS.map(a=>`<div data-a="${a[0]}">${ic(a[1])}<span>${a[0]}</span></div>`).join('')}</div></div></div><div class="stand"></div></div>`;
+ const scr=st.querySelector('.scr'),win=st.querySelector('.win'),wn=st.querySelector('.wn'),wb=st.querySelector('.wb'),cur=st.querySelector('.cur'),bar=[...st.querySelectorAll('.bar div')];let T=[],last=-1;
+ const u=i=>{last=i;T.forEach(clearTimeout);T=[];const a=i<0?'Poczta':APP[i];wn.textContent=a;bar.forEach(b=>b.classList.toggle('act',b.dataset.a===a));
+  win.classList.remove('go');void win.offsetWidth;win.classList.add('go');
+  if(i<0){wb.innerHTML='<h4>Odebrane</h4><div class="fg"><div class="fd"><label>Nowe wiadomości</label><div>sprawdzanie skrzynki…</div></div></div>';cur.style.transform='translate(40px,40px)';return}
+  const me=S[i].w==='me';cur.classList.toggle('me',me);cur.querySelector('span').textContent=me?'Ty':'AI';
+  wb.innerHTML=`<h4>${DOC[i].n}</h4><div class="fg">${DOC[i].r.map((r,k)=>`<div class="fd"><label>${r[0]}</label><div><span style="animation-delay:${.25+k*.28}s">${r[1]}</span></div></div>`).join('')}</div><div class="wa"><small>${me?'Czeka na Twoje OK':'AI wypełnia pola'}</small><button class="wbtn ${me?'me':''}" tabindex="-1">${BTN[i]}</button></div>`;
+  const b=wb.querySelector('.wbtn');
+  T.push(setTimeout(()=>{const r=b.getBoundingClientRect(),s=scr.getBoundingClientRect();cur.style.transform=`translate(${r.left-s.left+r.width*.6}px,${r.top-s.top+r.height*.4}px)`},me?900:1300));
+  T.push(setTimeout(()=>b.classList.add('press'),me?1900:2000));
+  T.push(setTimeout(()=>{b.classList.remove('press');b.classList.add('done');b.textContent='Zrobione ✓'},me?2150:2150))};
+ return{u,r:()=>{}};
+};
+
+/* 3 telefon */
+const NT=['Nowe zamówienie: 40 j. KX-280 i 10 j. SL-41 od '+KL,'Rezerwacja dodana. Brakuje 32 j. KX-280, zamówię u dostawcy.','Oferta 118/2026 gotowa: 30 200 zł netto, 4 j. gratis.','Wysłać ofertę do klienta?','Klient potwierdził. Zamówienie na 40 j. poszło do producenta.','Dostawa przyjęta: FZ 87/2026, partia KX/24/118.','Stan KX-280: 52 j. Panel i plik sezonu zaktualizowane.','Faktura 312/12/2026 gotowa: 32 616 zł brutto.','Zapisać fakturę 312/12/2026?','Faktura wysłana do klienta, zlecenie wydania do logistyki.','Wysłać fakturę 312/12/2026 do KSeF?','Kontrola KSeF 14:30: bez uwag.','Wpłata 32 616 zł rozliczona, należność zamknięta.','Przelew 20 736 zł do dostawcy czeka w banku.'];
+SIM.phone=st=>{
+ st.innerHTML=`<div class="phw"><div class="phone"><div class="notch"></div><div class="ps"><div class="clk"><b class="pt">07:40</b><span class="pd">poniedziałek, 7 grudnia</span></div><div class="nl"></div></div></div><ol class="chk">${S.map((s,k)=>`<li class="${s.w}" data-s="${k}"><i>${ic('check')}</i><b>${s.a}</b><small>${s.d} ${s.t}</small></li>`).join('')}</ol></div>`;
+ const pt=st.querySelector('.pt'),pd=st.querySelector('.pd'),nl=st.querySelector('.nl');let T=[];
+ const u=i=>{T.forEach(clearTimeout);T=[];pt.textContent=i<0?'07:40':S[i].t;pd.textContent=i<0?DAY.Pon:DAY[S[i].d];
+  const ks=[];for(let k=i;k>=0&&ks.length<4;k--)ks.push(k);
+  nl.innerHTML=ks.map(k=>{const me=S[k].w==='me';return`<div class="nt ${me?'me':''} ${k===i?'new':'ok'}"><header><b><i></i>${me?'Do zatwierdzenia':'SortedAI'}</b><span>${k===i?'teraz':S[k].t}</span></header>${NT[k]}${me?'<div class="bt"><span>Podgląd</span><span class="y">Zatwierdź</span></div><div class="okk">Zatwierdzone ✓</div>':''}</div>`}).join('');
+  if(i>=0&&S[i].w==='me'){const n=nl.firstElementChild;T.push(setTimeout(()=>n.classList.add('tap'),1300));T.push(setTimeout(()=>n.classList.add('ok'),2000))}};
+ return{u};
+};
+
+/* 4 tablica */
+SIM.kanban=st=>{
+ const C=['Wpłynęło','AI pracuje','Czeka na Ciebie','Załatwione'];
+ st.innerHTML=`<div class="kb">${C.map((c,k)=>`<div class="kc c${k}"><h4>${c}<span></span></h4></div>`).join('')}${S.map((s,k)=>`<div class="kd"><b>${s.a}</b><div><span>${s.d} ${s.t}</span><span class="pill ${s.w}">${s.w==='me'?'Ty':'AI'}</span></div><span class="bar2"><i></i></span></div>`).join('')}</div>`;
+ const kb=st.querySelector('.kb'),cols=[...st.querySelectorAll('.kc')],cards=[...st.querySelectorAll('.kd')];let last=-1;
+ const u=i=>{last=i;const W=kb.clientWidth,two=W<640,g=12,cw=two?(W-g)/2:(W-3*g)/4,ch=78,hd=44,slots=two?3:5,colH=hd+slots*(ch+10)+6;
+  kb.style.height=(two?colH*2+g:colH)+'px';
+  const pos=c=>two?[(c%2)*(cw+g),(c/2|0)*(colH+g)]:[c*(cw+g),0];
+  cols.forEach((e,c)=>{const[x,y]=pos(c);Object.assign(e.style,{left:x+'px',top:y+'px',width:cw+'px',height:colH+'px'})});
+  const cnt=[0,0,0,0];
+  cards.forEach((e,k)=>{let c,sl,vis=true;
+   if(k>i){c=0;sl=k-i-1;vis=sl<slots;cnt[0]++}else if(k===i){c=S[k].w==='me'?2:1;sl=0;cnt[c]++}else{c=3;sl=i-1-k;vis=sl<slots;cnt[3]++}
+   if(sl>=slots)sl=slots-1;const[x,y]=pos(c);e.style.width=(cw-20)+'px';e.style.transform=`translate(${x+10}px,${y+hd+sl*(ch+10)}px)`;e.style.opacity=vis?1:0;e.style.zIndex=vis?2:1;
+   e.className='kd '+(k===i?(c===2?'w2':'w1'):c===3?'w3':'')});
+  cols.forEach((e,c)=>e.querySelector('span').textContent=cnt[c])};
+ return{u,r:()=>u(last)};
+};
+
+/* 5 magazyn */
+SIM.wh=st=>{
+ const truck=(c1,c2)=>`<rect x="0" y="250" width="180" height="100" rx="6" fill="${c1}"/><rect x="0" y="250" width="180" height="14" rx="6" fill="#fff" opacity=".18"/><path d="M180 278h38l26 30v42h-64z" fill="${c2}"/><path d="M188 286h26l18 22h-44z" fill="#9fd4ff" opacity=".8"/><rect x="-6" y="340" width="256" height="10" fill="#0a1a2c"/><circle cx="44" cy="356" r="17" fill="#0a1a2c"/><circle cx="44" cy="356" r="7" fill="#5f87ad"/><circle cx="206" cy="356" r="17" fill="#0a1a2c"/><circle cx="206" cy="356" r="7" fill="#5f87ad"/>`;
+ st.innerHTML=`<div class="dch">${[['FZ 87/2026',5,'ai'],['PZ przyjęcie',6,'ai'],['FV 312/12/2026',7,'ai'],['OK faktury',8,'me'],['Zlecenie wydania',9,'ai'],['KSeF',10,'me'],['Wpłata',12,'ai'],['Przelew',13,'me']].map(d=>`<span class="${d[2]}" data-s="${d[1]}">${d[0]}</span>`).join('')}</div>
+ <svg class="scn" viewBox="0 0 1000 420" aria-label="Magazyn hurtowni z dostawą i wydaniem towaru">
+ <defs><linearGradient id="sky5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b2a48"/><stop offset="1" stop-color="#103a5c"/></linearGradient><linearGradient id="wall5" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#16456f"/><stop offset="1" stop-color="#0f3354"/></linearGradient></defs>
+ <rect width="1000" height="420" fill="url(#sky5)"/>
+ <g fill="#0d3050" opacity=".8"><path d="M0 300 Q120 230 260 290 T560 270 T1000 280 V360 H0z"/></g>
+ <rect y="360" width="1000" height="60" fill="#08203a"/><path d="M0 392h1000" stroke="#2a5682" stroke-width="3" stroke-dasharray="30 22"/>
+ <polygon points="300,150 500,78 700,150" fill="#1c4f7c"/><polygon points="300,150 500,78 500,92 316,152" fill="#2a6596" opacity=".6"/>
+ <rect x="320" y="150" width="360" height="210" fill="url(#wall5)"/>
+ <rect x="340" y="172" width="320" height="188" fill="#081d33"/>
+ <g stroke="#3b6590" stroke-width="4"><path d="M362 186v174M488 186v174M512 186v174M638 186v174"/><path d="M362 232h126M362 278h126M362 324h126M512 232h126M512 278h126M512 324h126"/></g>
+ <g class="bx bxk"></g><g class="bx bxs"></g>
+ <rect x="320" y="150" width="360" height="210" fill="none" stroke="#2a6596" stroke-width="3"/>
+ <g transform="translate(500 118)"><circle r="24" fill="#061a2f" stroke="#2DD4BF" stroke-width="2"/><g class="spin" style="transform-origin:0 0"><path d="M0 -15a15 15 0 1 1 -13 7.5" fill="none" stroke="url(#gS)" stroke-width="3.5" stroke-linecap="round"/></g><circle r="4" fill="url(#gS)"/></g>
+ <g class="tr tin" transform="translate(-300 0)"><g transform="translate(250 0) scale(-1 1)">${truck('#2a6596','#1c4f7c')}</g></g>
+ <g class="tr tout" transform="translate(1100 0)">${truck('#6a8f22','#4d7c0f')}</g>
+ <g class="pal"><rect x="-10" y="306" width="74" height="44" rx="4" fill="#A3E635"/><rect x="-10" y="306" width="74" height="10" fill="#fff" opacity=".3"/><rect x="-14" y="350" width="82" height="6" fill="#7a5a2f"/></g>
+ <g class="fly env"><rect x="-22" y="-15" width="44" height="30" rx="4" fill="#f4f8fc"/><path d="M-22 -13l22 15 22-15" fill="none" stroke="#0f766e" stroke-width="3"/></g>
+ <g class="fly coin"><rect x="-24" y="-15" width="48" height="30" rx="5" fill="#A3E635"/><circle r="8" fill="none" stroke="#3f6212" stroke-width="3"/></g>
+ </svg>
+ <div class="cnt"><div><small>Stan KX-280</small><b class="c0"></b></div><div><small>Stan SL-41</small><b class="c1"></b></div><div><small>Rezerwacje</small><b class="c2"></b></div><div><small>W drodze od dostawcy</small><b class="c3"></b></div><div><small>Wydane do logistyki</small><b class="c4"></b></div></div>`;
+ const q=s=>st.querySelector(s),tin=q('.tin'),tout=q('.tout'),bk=q('.bxk'),bs=q('.bxs'),cs=[0,1,2,3,4].map(k=>q('.c'+k));let pv=[];
+ const boxes=(g,n,x0)=>{let h='';for(let k=0;k<16;k++){const r=k/4|0,c=k%4,x=x0+6+c*30,y=324-r*46+18;h+=`<rect x="${x}" y="${y}" width="26" height="24" rx="3" fill="${x0<500?'#2DD4BF':'#A3E635'}" opacity="${k<n?1:0}"/>`}g.innerHTML=h};
+ boxes(bk,0,362);boxes(bs,0,512);
+ const u=i=>{st.dataset.st=i;const kx=VAL.kx(Math.max(i,0)),sl=VAL.sl(Math.max(i,0));
+  [...bk.children].forEach((r,k)=>r.setAttribute('opacity',k<Math.ceil(kx/4)?1:0));[...bs.children].forEach((r,k)=>r.setAttribute('opacity',k<Math.ceil(sl/4)?1:0));
+  tin.setAttribute('transform',`translate(${i===5||i===6?60:-320} 0)`);
+  tout.setAttribute('transform',`translate(${i===9||i===10?690:i>10?1150:1100} 0)`);
+  const v=i<0?[12,25,0,0,0]:[kx,sl,VAL.rez(i),VAL.road(i),VAL.out(i)];
+  cs.forEach((c,k)=>{const t=v[k]+' j.';if(pv[k]!==undefined&&pv[k]!==t){c.classList.add('chg');setTimeout(()=>c.classList.remove('chg'),1400)}c.textContent=t;pv[k]=t})};
+ return{u};
+};
+
+/* 6 tory */
+const LN=['Klient','AI','Ty','Dostawca','Magazyn i logistyka','KSeF i bank'];
+const AR=[[0,0,1],[1,1,4],[2,1,2],[3,2,0],[4,1,3],[5,3,1],[6,1,4],[7,1,2],[8,2,1],[9,1,0],[9,1,4],[10,2,5],[11,5,1],[12,5,1],[13,2,5]];
+const ARL=['zamówienie','stany','oferta','wyślij','zamów.','FZ','PZ','FV','OK','FV','wydanie','KSeF','kontrola','wpłata','przelew'];
+SIM.lanes=st=>{
+ st.innerHTML='<div class="swx"><div class="sw"><svg></svg></div></div><div class="swl"><span><i style="background:#2DD4BF"></i>wysyła AI</span><span><i style="background:#ff5c8a"></i>decyzja właściciela</span><span><i style="background:#9fb6cf"></i>klient, dostawca, KSeF, bank</span></div>';
+ const sv=st.querySelector('svg');let last=-1;
+ const r=()=>{const W=Math.max(st.querySelector('.sw').clientWidth,900),L=150,top=44,lh=58,H=top+LN.length*lh+16,cw=(W-L-20)/14;
+  sv.setAttribute('viewBox',`0 0 ${W} ${H}`);sv.style.height=H+'px';
+  const y=l=>top+l*lh+lh/2,x=s=>L+cw*(s+.5);
+  let h=LN.map((n,l)=>`<rect class="lane" data-l="${l}" x="0" y="${top+l*lh+3}" width="${W}" height="${lh-6}" rx="10" fill="${l===1?'rgba(45,212,191,.08)':l===2?'rgba(255,92,138,.08)':'rgba(234,244,255,.03)'}"/><text x="14" y="${y(l)+5}" ${l===1?'fill="#2DD4BF"':l===2?'fill="#ff5c8a"':''}>${n}</text>`).join('');
+  [['Poniedziałek',0],['Środa',5],['Piątek',12]].forEach(([d,s])=>{h+=`<text x="${x(s)-cw/2+4}" y="24" style="fill:#9fb6cf">${d}</text><path d="M${x(s)-cw/2} 32V${H-8}" stroke="#2a5682" stroke-dasharray="4 5"/>`});
+  AR.forEach(([s,a,b],k)=>{const off=s===9?(b===0?-10:10):0,X=x(s)+off,col=a===2?'#ff5c8a':a===1?'#2DD4BF':'#9fb6cf';
+   if(a===b){h+=`<g class="ln" data-s="${s}"><circle cx="${X}" cy="${y(a)}" r="10" fill="none" stroke="${col}" stroke-width="3"/></g>`}else{const y1=y(a),y2=y(b),dir=y2>y1?1:-1;
+   h+=`<g class="ln" data-s="${s}" stroke="${col}"><path d="M${X} ${y1}V${y2-dir*12}"/><path d="M${X-7} ${y2-dir*14}L${X} ${y2-dir*3}L${X+7} ${y2-dir*14}" stroke-linejoin="round" stroke-linecap="round" fill="none"/></g>`}
+   h+=`<g class="nb" data-s="${s}"><circle cx="${X}" cy="${y(a)}" r="${a===b?6:7}" fill="${col}"/></g>`;
+   const ly=a===b?y(a)-18:(y(a)+y(b))/2;h+=`<g class="nb" data-s="${s}"><text x="${X}" y="${ly+4}" text-anchor="middle" style="font-size:13px;paint-order:stroke;stroke:#0c2a49;stroke-width:5px;fill:#eaf4ff">${ARL[k]}</text></g>`});
+  sv.innerHTML=h;u(last)};
+ const u=i=>{last=i;sv.querySelectorAll('[data-s]').forEach(e=>{const s=+e.dataset.s;e.classList.toggle('on',s<=i);e.classList.toggle('now',s===i)});
+  const act=new Set(AR.filter(a=>a[0]===i).flatMap(a=>[a[1],a[2]]));sv.querySelectorAll('.lane').forEach(e=>e.style.stroke=act.has(+e.dataset.l)?'#2DD4BF':'none')};
+ setTimeout(r,0);return{u,r};
+};
+
+/* 7 dokumenty */
+SIM.docs=st=>{
+ st.innerHTML=`<div class="dg">${S.map((s,k)=>`<div class="dc ${s.w}" data-s="${k}"><div class="hd">${ic(SI[k])}${DOC[k].n}</div><ul>${DOC[k].r.slice(0,3).map(r=>`<li><span>${r[0]}</span>${r[1]}</li>`).join('')}</ul>${s.w==='me'?'<span class="stmp">Zatwierdzone</span>':'<span class="tag ai">AI przygotowało</span>'}<span class="ph">${s.d} ${s.t}</span></div>`).join('')}</div>`;
+ return{u:()=>{}};
+};
+
+/* 8 centrum */
+const LOGX=['poczta: nowy mail, rozpoznano zamówienie','panel: rezerwacja 44 j. KX-280, 10 j. SL-41','generator: oferta-118.pdf, wersja robocza maila','OK właściciela: oferta wysłana','poczta: zamówienie 40 j. do producenta','program: FZ 87/2026, partia KX/24/118','program: PZ, stan KX-280 12 → 52','program: FV 312/12/2026 przygotowana','OK właściciela: faktura zapisana','poczta: FV do klienta, zlecenie wydania','OK właściciela: e-faktura w KSeF','KSeF: kontrola, numeracja bez luk','bank: wpłata 32 616 zł, FV 312 rozliczona','OK właściciela: przelew 20 736 zł'];
+SIM.dash=st=>{
+ const K=[['Stan KX-280 (j.)','kx'],['Rezerwacje (j.)','rez'],['Należności od klienta (zł)','nal'],['Do zapłaty dostawcy (zł)','zob'],['Kroki wykonane przez AI','dz'],['Twoje kliknięcia','kl']];
+ st.innerHTML=`<div class="cc"><div><div class="kp">${K.map((k,j)=>`<div class="${j===5?'me':''}" data-k="${k[1]}"><small>${k[0]}</small><b>0</b></div>`).join('')}</div>
+ <div class="sb"><h4>Stany magazynowe i rezerwacje</h4><div class="sr"><span>KX-280</span><span class="tk"><i class="bk"></i><u class="rk"></u></span><b class="vk"></b></div><div class="sr"><span>SL-41</span><span class="tk"><i class="bs"></i><u class="rs"></u></span><b class="vs"></b></div>
+ <h4>Kontrola faktur</h4><div class="ks"><span data-s="5">FZ w rejestrze</span><span data-s="7">FV przygotowana</span><span data-s="10">FV w KSeF</span><span data-s="11">Numeracja bez luk</span><span data-s="12">Rozrachunek zamknięty</span></div></div></div>
+ <div class="lg" aria-live="off"></div></div>`;
+ const q=s=>st.querySelector(s),kp=[...st.querySelectorAll('.kp div')],lg=q('.lg');let cur=K.map(()=>0),raf=0;
+ const tw=(to)=>{cancelAnimationFrame(raf);const from=cur.slice(),t0=performance.now();const f=t=>{const p=Math.min(1,(t-t0)/900),e=1-(1-p)**3;kp.forEach((d,j)=>{const v=Math.round(from[j]+(to[j]-from[j])*e);d.querySelector('b').textContent=zl(v)});if(p<1)raf=requestAnimationFrame(f);else cur=to};raf=requestAnimationFrame(f)};
+ const u=i=>{const j=Math.max(i,0),to=K.map(k=>i<0?(k[1]==='kx'?12:0):VAL[k[1]](i));kp.forEach((d,n)=>d.classList.toggle('hl',to[n]!==cur[n]));tw(to);
+  const kx=i<0?12:VAL.kx(i),rez=i<0?0:(i>=1&&i<9?44:0);q('.bk').style.width=kx/60*100+'%';q('.rk').style.width=Math.min(rez,60)/60*100+'%';q('.vk').textContent=kx+' j.';
+  const sl=i<0?25:VAL.sl(i),rs=i>=1&&i<9?10:0;q('.bs').style.width=sl/60*100+'%';q('.rs').style.width=rs/60*100+'%';q('.vs').textContent=sl+' j.';
+  if(i<0){lg.innerHTML='<div><span class="t">07:40</span> <span class="r">dziennik gotowy, czekam na zdarzenia</span></div>';return}
+  let h='';for(let k=0;k<=i;k++){const me=S[k].w==='me',c=k===i?'nw':'';h+=`<div class="${c}"><span class="t">${S[k].d} ${S[k].t}</span> <span class="${me?'m':'a'}">${me?'[Ty]':'[AI]'}</span> <span class="r">${LOGX[k]}</span></div>`;
+  h+=DOC[k].r.map(r=>`<div class="${c}"><span class="t">          </span><span class="r">  ${r[0]}: ${r[1]}</span></div>`).join('')}
+  lg.innerHTML=h};
+ return{u};
+};
+
+/* 9 poczta */
+const ML=[
+{s:0,b:'in',f:KL,j:'Zamówienie na sezon',p:'Dzień dobry, prosimy o 40 j. KX-280 i 10 j. SL-41…',l:[['Zamówienie','k1'],['Pośrednik','']]},
+{s:2,b:'dr',f:'Wersja robocza',j:'Re: Zamówienie na sezon',p:'Dziękujemy za zamówienie. W załączeniu oferta 118/2026…',l:[['Oferta','k2']],att:'oferta-118.pdf'},
+{s:4,b:'in',f:KL,j:'Re: Zamówienie na sezon',p:'Potwierdzamy, prosimy o realizację.',l:[['Potwierdzenie','k1']]},
+{s:4,b:'se',f:'Do: '+DS,j:'Zamówienie 40 j. KX-280',p:'Zamawiamy 40 j. KX-280 zgodnie z umową, dostawa w środę.',l:[['Dostawca','k4']]},
+{s:5,b:'in',f:DS,j:'Faktura FZ 87/2026 i awizacja',p:'W załączeniu faktura i świadectwo partii KX/24/118.',l:[['Dostawca','k4'],['Faktura','k2']],att:'FZ-87-2026.pdf'},
+{s:7,b:'ai',f:'SortedAI',j:'Podsumowanie FV 312/12/2026',p:'44 j. KX-280 (4 gratis), 10 j. SL-41, 32 616 zł brutto.',l:[['Do akceptacji','k3']]},
+{s:9,b:'se',f:'Do: '+KL,j:'Faktura 312/12/2026',p:'W załączeniu faktura. Towar wydajemy w czwartek.',l:[['Faktura','k2']],att:'FV-312-12-2026.pdf'},
+{s:9,b:'se',f:'Do: '+LG,j:'Zlecenie wydania 312',p:'Do wydania: 44 j. KX-280 (KX/24/118), 10 j. SL-41.',l:[['Logistyka','']]},
+{s:10,b:'in',f:'KSeF',j:'Faktura przyjęta w KSeF',p:'FV 312/12/2026 otrzymała numer KSeF.',l:[['KSeF','k4']]},
+{s:12,b:'in',f:'Bank',j:'Wpływ na rachunek: 32 616 zł',p:'Tytuł: FV 312/12/2026, '+KL+'.',l:[['Wpłata','k2']]},
+{s:13,b:'ai',f:'SortedAI',j:'Przelew do dostawcy gotowy',p:'20 736 zł za FZ 87/2026 czeka na zatwierdzenie w banku.',l:[['Do akceptacji','k3']]}];
+SIM.mail=st=>{
+ st.innerHTML=`<div class="mb"><div class="mf"><div class="act" data-b="in">Odebrane <b>0</b></div><div data-b="dr">Wersje robocze <b>0</b></div><div data-b="se">Wysłane <b>0</b></div><div data-b="ai">Do akceptacji <b>0</b></div><span class="lb">Etykiety nadane przez AI</span><div class="lbs" style="display:flex"><span class="k1">Zamówienie</span><span class="k2">Faktura</span><span class="k4">Dostawca</span><span class="k3">Do akceptacji</span></div></div><div class="ml"></div><div class="mr"></div></div>`;
+ const ml=st.querySelector('.ml'),mr=st.querySelector('.mr'),fs=[...st.querySelectorAll('.mf [data-b]')];let T=[];
+ const u=i=>{T.forEach(clearTimeout);T=[];const vis=ML.filter(m=>m.s<=i).reverse();
+  fs.forEach(f=>f.querySelector('b').textContent=vis.filter(m=>m.b===f.dataset.b).length);
+  ml.innerHTML=vis.length?vis.slice(0,7).map(m=>`<div class="mi ${m.s===i?'new':''} ${m.b==='ai'?'me':''}"><header><b>${m.f}</b><span>${S[m.s].d} ${S[m.s].t}</span></header><p><strong>${m.j}</strong></p><p style="color:var(--mute)">${m.p}</p><div class="lab">${m.l.map(l=>`<span class="${l[1]}">${l[0]}</span>`).join('')}</div></div>`).join(''):'<div class="mi"><p style="color:var(--mute)">Skrzynka pusta. Za chwilę wpadnie zamówienie.</p></div>';
+  if(i<0){mr.innerHTML='';return}
+  const m=ML.filter(m=>m.s===i).pop(),me=S[i].w==='me';
+  let h;
+  if(m){h=`<h4>${m.j}</h4><div class="fr">${m.f} · ${S[i].d} ${S[i].t}</div><div class="bd">${m.p}</div>${m.att?`<span class="att"><i>PDF</i>${m.att}</span>`:''}`}
+  else{h=`<h4>${S[i].a}</h4><div class="fr">bez maila, ${S[i].d} ${S[i].t}</div><div class="bd">${S[i].x}</div>`}
+  if(i===2)h+='<div class="act"><span class="ai">Wersja robocza gotowa</span><small>czeka na Twoje OK</small></div>';
+  else if(me)h+=`<div class="act"><span class="go">${i===3?'Wyślij':i===8?'Zatwierdź fakturę':i===10?'Wyślij do KSeF':'Otwórz bank'}</span><small>Twoja decyzja</small></div>`;
+  else h+='<div class="act"><span class="ai">AI: zrobione</span><small>zapisane w dzienniku</small></div>';
+  mr.innerHTML=`<div class="rd">${h}</div>`;
+  if(me){const b=mr.querySelector('.go');T.push(setTimeout(()=>{b.style.animation='ring .8s'},1100));T.push(setTimeout(()=>{b.classList.add('ok');b.textContent='Zatwierdzone ✓'},1800))}};
+ return{u};
+};
+
+/* 10 kalendarz */
+SIM.cal=st=>{
+ const D=[['Pon','7.12'],['Wt','8.12'],['Śr','9.12'],['Czw','10.12'],['Pt','11.12']];
+ const sch=t=>`<div class="ev sch"><b>${t}</b>${t==='07:30'?'Kontrola KSeF':'Kontrola KSeF'}</div>`;
+ const extra={Wt:[['ex',4,'cały dzień','Dostawa w drodze, AI pilnuje terminu']],Czw:[['ex',9,'09:00','Odbiór towaru przez logistykę'],['ex',9,'09:40','Klient: towar wydany, partie w dokumentach']]};
+ st.innerHTML=`<div class="cl"><div class="clh"><h4>Tydzień 7–11 grudnia</h4><div class="sum"><span>Kroki AI: <b class="sa">0</b></span><span class="me">Twoje kliknięcia: <b class="sm">0</b></span><span>Dokumenty: <b class="sd">0</b></span></div></div><div class="cg">${D.map(([d,dt])=>{
+  let h=`<div class="cd"><h5>${d}<span>${dt}</span></h5>`+sch('07:30');
+  S.forEach((s,k)=>{if(s.d===d)h+=`<div class="ev ${s.w}" data-s="${k}"><b>${s.t}</b>${s.a}${s.w==='me'?' <i>· 1 klik</i>':''}</div>`});
+  (extra[d]||[]).forEach(e=>{h+=`<div class="ev ${e[0]}" data-s="${e[1]}"><b>${e[2]}</b>${e[3]}</div>`});
+  return h+sch('14:30')+`<div class="q">${d==='Wt'||d==='Czw'?'bez Twojego udziału':''}</div></div>`}).join('')}</div></div>`;
+ const q=s=>st.querySelector(s);
+ return{u:i=>{q('.sa').textContent=i<0?0:VAL.dz(i);q('.sm').textContent=i<0?0:VAL.kl(i);q('.sd').textContent=i+1}};
+};
+
+/* odtwarzacz */
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const mark=(root,i)=>root.querySelectorAll('[data-s]').forEach(e=>{const s=+e.dataset.s;e.classList.toggle('on',s<=i);e.classList.toggle('now',s===i)});
+document.querySelectorAll('[data-ic]').forEach(e=>e.outerHTML=ic(e.dataset.ic));
+const pl=document.getElementById('pl'),tabs=[...pl.querySelectorAll('.tabs button')],stages=[...pl.querySelectorAll('.views>.stage')],vt=pl.querySelector('.vt'),dirB=pl.querySelector('.dir'),cutE=pl.querySelector('.cut');
+const sims={};stages.forEach(st=>{st.classList.add('act');sims[st.dataset.sim]=SIM[st.dataset.sim](st);st.classList.remove('act')});
+const CAM=['map','dash','mail','phone','lanes','desk','wh','docs','phone','wh','desk','kanban','dash','cal'];
+const cap=document.createElement('div');cap.className='cap';
+cap.innerHTML=`<div class="ct"><span class="pill ex">Start</span><b class="tm"></b></div><div class="cx"><h3></h3><p></p></div><div class="cb"><button class="rs" aria-label="Od nowa">${ic('redo')}</button><button class="pp" aria-label="Pauza">${ic('pause')}</button></div><div class="dots">${S.map((s,k)=>`<button class="${s.w}" aria-label="Krok ${k+1}: ${s.a}"><i></i></button>`).join('')}</div>`;
+pl.querySelector('.views').after(cap);
+const pll=cap.querySelector('.pill'),tm=cap.querySelector('.tm'),h3=cap.querySelector('h3'),pp=cap.querySelector('.pp'),cp=cap.querySelector('.cx p'),dots=[...cap.querySelectorAll('.dots button')];
+let cur=-1,play=!RM,vis=false,t=0,auto=true,view='';
+const show=(v,replay)=>{if(v===view&&!replay)return;view=v;
+ stages.forEach(s=>s.classList.toggle('act',s.dataset.sim===v));tabs.forEach(b=>{const a=b.dataset.v===v;b.classList.toggle('act',a);b.setAttribute('aria-selected',a);if(a)b.classList.add('seen')});
+ vt.textContent=tabs.find(b=>b.dataset.v===v).textContent;
+ const st=stages.find(s=>s.dataset.sim===v),sm=sims[v];if(sm.r)sm.r();sm.u(cur);mark(st,cur);
+ cutE.classList.remove('go');void cutE.offsetWidth;cutE.classList.add('go');
+ const ab=tabs.find(b=>b.dataset.v===v);ab.parentElement.scrollTo({left:ab.offsetLeft-ab.parentElement.clientWidth/2+ab.offsetWidth/2,behavior:'smooth'})};
+const set=i=>{cur=i;
+ if(auto)show(i<0?'map':CAM[i]);
+ stages.forEach(st=>{const v=st.dataset.sim;if(v===view||!['desk','phone','mail'].includes(v)){sims[v].u(i);mark(st,i)}else{mark(st,i)}});
+ if(i<0){pll.className='pill ex';pll.textContent='Start';tm.textContent='Pon 07:40';h3.textContent='Nowe zamówienie w drodze';cp.textContent='Za chwilę do skrzynki wpadnie mail od klienta. Dalej wszystko dzieje się samo.'}
+ else{const s=S[i];pll.className='pill '+s.w;pll.textContent=s.w==='me'?'Ty':'AI';tm.textContent=s.d+' '+s.t;h3.textContent=s.a;cp.textContent=s.x}
+ dots.forEach((d,k)=>{d.classList.toggle('on',k<=i);d.classList.toggle('now',k===i)})};
+const go=()=>{clearTimeout(t);if(!play||!vis)return;const d=cur<0?1400:cur>=13?5200:S[cur].w==='me'?3400:3000;t=setTimeout(()=>{set(cur>=13?-1:cur+1);go()},d)};
+const pi=()=>{pp.innerHTML=ic(play?'pause':'play');pp.setAttribute('aria-label',play?'Pauza':'Odtwórz')};
+const sa=a=>{auto=a;dirB.classList.toggle('on',a);dirB.setAttribute('aria-pressed',a)};
+pp.onclick=()=>{play=!play;pi();go()};
+cap.querySelector('.rs').onclick=()=>{set(-1);play=true;pi();go()};
+dots.forEach((d,k)=>d.onclick=()=>{set(k);go()});
+tabs.forEach(b=>b.onclick=()=>{sa(false);show(b.dataset.v,true)});
+dirB.onclick=()=>{sa(!auto);if(auto)show(cur<0?'map':CAM[cur])};
+const io=new IntersectionObserver(e=>{vis=e[0].isIntersecting;go()},{threshold:.2});io.observe(pl.querySelector('.views'));
+let w0=0;const ro=new ResizeObserver(()=>{const w=pl.clientWidth;if(w!==w0){w0=w;const sm=sims[view];if(sm&&sm.r){sm.r();mark(stages.find(s=>s.dataset.sim===view),cur)}}});ro.observe(pl);
+show('map');set(RM?13:-1);pi();if(window.ZWM==='map'){sa(false);show('map',true)}
+}
+</script>
+</body>
+</template>
+<script>
+(function(){const zwInit=()=>{
+const tp=document.getElementById('zw-tpl');if(!tp)return;
+const SRC='<!DOCTYPE html><html lang="pl"><head>'+tp.innerHTML+'</html>';
+const fit=f=>{try{const b=f.contentDocument&&f.contentDocument.body;if(!b||!b.scrollHeight)return;f.style.height=Math.ceil(b.scrollHeight+2)+'px'}catch(e){}};
+document.querySelectorAll('iframe.zw-f').forEach(f=>{let ro=null;const hook=()=>{try{const b=f.contentDocument&&f.contentDocument.body;if(b&&b.childElementCount&&!ro){ro=new ResizeObserver(()=>fit(f));ro.observe(b)}}catch(e){}fit(f)};f.addEventListener('load',hook);f.srcdoc=SRC;let n=0;const iv=setInterval(()=>{hook();if(++n>40||ro)clearInterval(iv)},300)});
+const full=document.getElementById('zw-full'),tabs=document.getElementById('rz-tabs');
+if(full&&tabs){tabs.after(full);
+ const sync=()=>{const h=tabs.querySelector('[data-k="handel"]');full.hidden=!(h&&h.getAttribute('aria-selected')==='true');if(!full.hidden){const f=full.querySelector('iframe');setTimeout(()=>fit(f),50)}};
+ new MutationObserver(sync).observe(tabs,{subtree:true,attributes:true,attributeFilter:['aria-selected']});sync()}
+document.querySelectorAll('[data-zw-go]').forEach(a=>a.addEventListener('click',()=>{const k=a.dataset.zwGo;setTimeout(()=>{const b=document.querySelector('#rz-tabs [data-k="'+k+'"]');if(b)b.click();const z=document.getElementById('zw-full');if(z)setTimeout(()=>z.scrollIntoView({behavior:'smooth',block:'start'}),120)},80)}));
+};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',zwInit);else zwInit();})();
+</script>
+
 
 </main>
 
@@ -1431,6 +2148,9 @@ document.fonts?.ready.then(()=>RM.matches&&draw(performance.now()));
       </div>
     </div>
   </div>
+  <div class="zw zw-tz"><div class="zw-hd"><div><div class="k">przykład z wdrożenia · hurtownia</div><h3>Jedno zamówienie od maila do przelewu</h3></div><p>Mapa pokazuje, którędy idzie prawdziwe zamówienie: co robi AI, a co zatwierdzasz Ty.</p></div>
+  <iframe class="zw-f" data-mode="map" title="Mapa procesu jednego zamówienia w hurtowni" loading="lazy"></iframe>
+  <div class="zw-cta"><a class="btn pri" href="#realizacje" data-zw-go="handel">Zobacz całe zamówienie w 10 widokach</a></div></div>
 </div></section>
 
 <section class="band dark hero" id="podglad"><div class="in">
