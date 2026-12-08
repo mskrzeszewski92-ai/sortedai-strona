@@ -1012,9 +1012,7 @@ section.dz .audit b{color:#fff}
 section.dz .audit p{color:#a9c3dc}
 section.dz .note{color:#86a3c0}
 /* Górny pasek: półprzezroczysty, linie z tła widoczne pod spodem */
-nav{background:rgba(6,26,47,.32);background-image:none;-webkit-backdrop-filter:blur(1.5px) saturate(1.2);backdrop-filter:blur(1.5px) saturate(1.2);border-bottom-color:rgba(45,212,191,.18)}
-nav>.in{position:relative;z-index:1}
-#navflow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+nav{background:rgba(6,26,47,.28);background-image:none;-webkit-backdrop-filter:none;backdrop-filter:none;border-bottom-color:rgba(45,212,191,.18)}
 main#brv,main#rzv,main#stv{margin-top:calc(-1 * var(--navh,62px));padding-top:var(--navh,62px);background:#061a2f}
 #home>#top{margin-top:calc(-1 * var(--navh,62px));padding-top:calc(var(--navh,62px) + clamp(44px,6vw,92px))}
 </style>
@@ -1024,7 +1022,7 @@ main#brv,main#rzv,main#stv{margin-top:calc(-1 * var(--navh,62px));padding-top:va
 <div id="ldscr" aria-hidden="true"><div><svg class="lgm lgload" viewBox="0 0 48 48" style="filter:drop-shadow(0 0 14px #2DD4BF66)"><path d="M24 16a8 8 0 1 1 0 16a8 8 0 1 1 0-16z" fill="none" stroke="currentColor" stroke-opacity=".55" stroke-width="1.5"/><g class="la"><circle class="lc" cx="24" cy="24" r="18" fill="none" stroke="url(#srtG)" stroke-width="3" stroke-linecap="round" transform="rotate(-90 24 24)" stroke-dasharray="94.2 200"/><circle class="ld" cx="8.4" cy="15" r="4" fill="url(#srtG)"/></g><circle class="lm" cx="24" cy="24" r="3" fill="url(#srtG)"/><path class="lk" d="M19.5 24.3l3.2 3.2 6-6.5" fill="none" stroke="url(#srtG)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="wm">sorted<span>AI</span></span></div></div>
 <script>(function(){const l=document.getElementById("ldscr");if(matchMedia("(prefers-reduced-motion: reduce)").matches){l.remove();return}const t0=performance.now(),hide=()=>{l.classList.add("out");setTimeout(()=>l.remove(),600)};addEventListener("load",()=>setTimeout(hide,Math.max(0,1100-(performance.now()-t0))));setTimeout(hide,2500)})()</script>
 
-<nav><canvas id="navflow" aria-hidden="true"></canvas><div class="in">
+<nav><div class="in">
   <a class="logo" href="#top" aria-label="SortedAI, start">
     <span class="lgr"><svg width="38" height="38" viewBox="0 0 48 48" aria-hidden="true" class="lgm lgspin" style="filter:drop-shadow(0 0 10px #2DD4BF66)"><path d="M24 16a8 8 0 1 1 0 16a8 8 0 1 1 0-16z" fill="none" stroke="currentColor" stroke-opacity=".55" stroke-width="1.5"/><g class="la"><path d="M24 6a18 18 0 1 1-15.6 9" fill="none" stroke="url(#srtG)" stroke-width="3" stroke-linecap="round"/><circle cx="8.4" cy="15" r="4" fill="url(#srtG)"/></g><circle cx="24" cy="24" r="3" fill="url(#srtG)"/></svg></span>
     <span class="wm">sorted<span>AI</span></span>
@@ -3423,7 +3421,7 @@ const fit=()=>{const r=h1.getBoundingClientRect(),d=Math.min(devicePixelRatio||1
  if(c2){c2.style.height=E+'px';c2.width=Math.round(W*d);c2.height=Math.round(E*d);x2.setTransform(d,0,0,d,0,0)}
  ps=Array.from({length:Math.round(Math.min(W,1600)/(W<700?2.6:1.8))},()=>{const p={};spawn(p);p.a=Math.random()*12;return p})};
 const ro=new ResizeObserver(fit);ro.observe(h1);if(h2)ro.observe(h2);fit();
-const io=new IntersectionObserver(es=>{vis=es.some(e=>e.isIntersecting)||false});io.observe(h1);if(h2)io.observe(h2);
+const VS=new Map();const io=new IntersectionObserver(es=>{es.forEach(e=>VS.set(e.target,e.isIntersecting));vis=[...VS.values()].some(Boolean)},{rootMargin:'120px'});io.observe(h1);if(h2)io.observe(h2);
 const fade=y=>y<H1*.85?1:Math.max(.33,1-.67*(y-H1*.85)/(TOT-H1*.85));
 function seg(ctx,oy,p,nx,ny,a){ctx.strokeStyle=rgba(mix(T,L,p.x/W),a);ctx.beginPath();ctx.moveTo(p.x,p.y-oy);ctx.lineTo(nx,ny-oy);ctx.stroke()}
 function step(now){const dt=Math.min(.05,(now-last)/1000)*(RM?.25:1);last=now;
@@ -3465,28 +3463,6 @@ if(c3&&c2){const x3=c3.getContext('2d');let VW=0,VH=0,q=[],lastSY=scrollY;
 (()=>{const nav=document.querySelector('nav');const setH=()=>document.documentElement.style.setProperty('--navh',nav.offsetHeight+'px');if(nav){setH();new ResizeObserver(setH).observe(nav)}
 const fill=r=>r.style.setProperty('--p',((r.value-r.min)/(r.max-r.min)*100)+'%');
 document.querySelectorAll('#kalkulator input[type=range]').forEach(r=>{fill(r);r.addEventListener('input',()=>fill(r))})})();
-</script>
-<script id="navflow-js">
-(()=>{const cv=document.getElementById('navflow');if(!cv)return;const x=cv.getContext('2d'),nav=cv.parentElement;
-const T=[45,212,191],L=[163,230,53];
-const P=new Uint8Array(512);{const p=[...Array(256).keys()];for(let i=255;i>0;i--){const j=Math.random()*(i+1)|0;[p[i],p[j]]=[p[j],p[i]]}for(let i=0;i<512;i++)P[i]=p[i&255]}
-const fd=t=>t*t*t*(t*(t*6-15)+10),lp=(a,b,t)=>a+(b-a)*t,hs=(x,y,z)=>P[P[P[x&255]+(y&255)]+(z&255)]/255;
-function noise(x,y,z){const X=Math.floor(x),Y=Math.floor(y),Z=Math.floor(z),u=fd(x-X),v=fd(y-Y),w=fd(z-Z);
- return lp(lp(lp(hs(X,Y,Z),hs(X+1,Y,Z),u),lp(hs(X,Y+1,Z),hs(X+1,Y+1,Z),u),v),lp(lp(hs(X,Y,Z+1),hs(X+1,Y,Z+1),u),lp(hs(X,Y+1,Z+1),hs(X+1,Y+1,Z+1),u),v),w)}
-
-
-const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;let W=0,H=0,ps=[],last=performance.now(),t=0;
-const fit=()=>{const d=Math.min(devicePixelRatio||1,1.5);W=nav.clientWidth;H=nav.clientHeight;cv.width=Math.round(W*d);cv.height=Math.round(H*d);x.setTransform(d,0,0,d,0,0);
- ps=Array.from({length:Math.round(W/9)},()=>({x:Math.random()*W,y:Math.random()*H,a:Math.random()*8}))};
-new ResizeObserver(fit).observe(nav);fit();
-function step(now){const dt=Math.min(.05,(now-last)/1000)*(RM?.25:1);last=now;
- if(!document.hidden&&W){t+=dt;x.globalCompositeOperation='destination-out';x.fillStyle='rgba(0,0,0,.06)';x.fillRect(0,0,W,H);x.globalCompositeOperation='source-over';x.lineWidth=1.2;
-  for(const p of ps){const an=noise(p.x*.0025,(p.y+scrollY*.3)*.0025,t*.08)*Math.PI*4,nx=p.x+Math.cos(an)*70*dt,ny=p.y+Math.sin(an)*70*dt;
-   const c=[T[0]+(L[0]-T[0])*p.x/W|0,T[1]+(L[1]-T[1])*p.x/W|0,T[2]+(L[2]-T[2])*p.x/W|0];
-   x.strokeStyle=`rgba(${c[0]},${c[1]},${c[2]},.5)`;x.beginPath();x.moveTo(p.x,p.y);x.lineTo(nx,ny);x.stroke();p.x=nx;p.y=ny;p.a+=dt;
-   if(p.x<0||p.x>W||p.y<0||p.y>H||p.a>8){p.x=Math.random()*W;p.y=Math.random()*H;p.a=0}}}
- requestAnimationFrame(step)}
-requestAnimationFrame(step)})();
 </script>
 </body>
 </html>
