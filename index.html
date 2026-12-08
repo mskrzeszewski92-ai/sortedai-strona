@@ -905,6 +905,11 @@ html{scrollbar-color:#24527e #061829;scrollbar-width:thin}
 @media(max-width:900px){.bday .trk{grid-template-columns:1fr;padding-top:0;padding-left:28px;gap:10px}.bday .ln{top:0;bottom:0;left:8px;right:auto;width:2px;height:auto}.bday .ln i{width:2px!important;height:var(--h,0);transition:height .9s}.bday .ev:before{top:14px;left:-28px}}
 @media(prefers-reduced-motion:reduce){.bday .ev{opacity:1}}
 </style>
+<style id="hflow-css">
+#top{position:relative;overflow:hidden;isolation:isolate}
+#top>.in{position:relative;z-index:1}
+#hflow{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;-webkit-mask-image:linear-gradient(100deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.8) 45%,#000 75%);mask-image:linear-gradient(100deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.8) 45%,#000 75%)}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="srtG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2DD4BF"/><stop offset="1" stop-color="#A3E635"/></linearGradient><linearGradient id="srtGL" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0F766E"/><stop offset="1" stop-color="#4D7C0F"/></linearGradient></defs></svg>
@@ -2117,7 +2122,7 @@ document.querySelectorAll('[data-zw-go]').forEach(a=>a.addEventListener('click',
 
 <div id="home">
 
-<header class="band dark hero" id="top"><div class="in">
+<header class="band dark hero" id="top"><canvas id="hflow" aria-hidden="true"></canvas><div class="in">
   <div class="htop">
     <div>
       <h1>Ty prowadzisz firmę. <b>Resztę robi AI.</b></h1>
@@ -2998,6 +3003,29 @@ addEventListener('hashchange',route);route();
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const h=a.getAttribute('href');if(h.length<2)return;e.preventDefault();try{history.pushState(null,'',h)}catch(_){}route_(h,true)});
 document.getElementById('burger').addEventListener('click',()=>{const o=nav.classList.toggle('open');document.getElementById('burger').setAttribute('aria-expanded',o)});
 }
+</script>
+<script id="hflow-js">
+(()=>{const cv=document.getElementById('hflow');if(!cv)return;const x=cv.getContext('2d'),host=cv.parentElement;
+const T=[45,212,191],L=[163,230,53],rgba=(c,a)=>`rgba(${c[0]},${c[1]},${c[2]},${a})`,mix=(a,b,t)=>[a[0]+(b[0]-a[0])*t|0,a[1]+(b[1]-a[1])*t|0,a[2]+(b[2]-a[2])*t|0];
+const P=new Uint8Array(512);{const p=[...Array(256).keys()];for(let i=255;i>0;i--){const j=Math.random()*(i+1)|0;[p[i],p[j]]=[p[j],p[i]]}for(let i=0;i<512;i++)P[i]=p[i&255]}
+const fd=t=>t*t*t*(t*(t*6-15)+10),lp=(a,b,t)=>a+(b-a)*t,hs=(x,y,z)=>P[P[P[x&255]+(y&255)]+(z&255)]/255;
+function noise(x,y,z){const X=Math.floor(x),Y=Math.floor(y),Z=Math.floor(z),u=fd(x-X),v=fd(y-Y),w=fd(z-Z);
+ return lp(lp(lp(hs(X,Y,Z),hs(X+1,Y,Z),u),lp(hs(X,Y+1,Z),hs(X+1,Y+1,Z),u),v),lp(lp(hs(X,Y,Z+1),hs(X+1,Y,Z+1),u),lp(hs(X,Y+1,Z+1),hs(X+1,Y+1,Z+1),u),v),w)}
+
+
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;let W=0,H=0,ps=[],vis=true,last=performance.now(),t=0;
+const fit=()=>{const r=host.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,1.5);if(Math.abs(r.width-W)<2&&Math.abs(r.height-H)<2)return;W=r.width;H=r.height;cv.width=Math.round(W*d);cv.height=Math.round(H*d);x.setTransform(d,0,0,d,0,0);
+ ps=Array.from({length:Math.round(Math.min(W,1600)/(W<700?3.2:2.2))},()=>({x:Math.random()*W,y:Math.random()*H,a:Math.random()*12}))};
+new ResizeObserver(fit).observe(host);fit();
+new IntersectionObserver(e=>{vis=e[0].isIntersecting}).observe(host);
+function step(now){const dt=Math.min(.05,(now-last)/1000)*(RM?.25:1);last=now;
+ if(vis&&!document.hidden&&W>0&&host.offsetParent!==null){t+=dt;
+  x.globalCompositeOperation='destination-out';x.fillStyle='rgba(0,0,0,.05)';x.fillRect(0,0,W,H);x.globalCompositeOperation='source-over';x.lineWidth=1.3;
+  for(const p of ps){const an=noise(p.x*.0025,p.y*.0025,t*.08)*Math.PI*4,nx=p.x+Math.cos(an)*70*dt,ny=p.y+Math.sin(an)*70*dt;
+   x.strokeStyle=rgba(mix(T,L,p.x/W),.55);x.beginPath();x.moveTo(p.x,p.y);x.lineTo(nx,ny);x.stroke();p.x=nx;p.y=ny;p.a+=dt;
+   if(p.x<0||p.x>W||p.y<0||p.y>H||p.a>12){p.x=Math.random()*W;p.y=Math.random()*H;p.a=0}}}
+ requestAnimationFrame(step)}
+requestAnimationFrame(step)})();
 </script>
 </body>
 </html>
