@@ -1013,6 +1013,7 @@ section.dz .audit p{color:#a9c3dc}
 section.dz .note{color:#86a3c0}
 /* Górny pasek: półprzezroczysty, linie z tła widoczne pod spodem */
 nav{background:rgba(6,26,47,.5);background-image:none;-webkit-backdrop-filter:blur(5px) saturate(1.3);backdrop-filter:blur(5px) saturate(1.3);border-bottom-color:rgba(45,212,191,.16)}
+main#brv,main#rzv,main#stv{margin-top:calc(-1 * var(--navh,62px));padding-top:var(--navh,62px);background:#061a2f}
 #home>#top{margin-top:calc(-1 * var(--navh,62px));padding-top:calc(var(--navh,62px) + clamp(44px,6vw,92px))}
 </style>
 </head>
@@ -1130,12 +1131,12 @@ nav{background:rgba(6,26,47,.5);background-image:none;-webkit-backdrop-filter:bl
 .rz-cta a{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:14px;background:linear-gradient(90deg,var(--rz-g1),var(--rz-g2));color:#04121f;font-weight:800;text-decoration:none}
 @media(max-width:800px){.rz-sum{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:700px){.rz-steps{grid-template-columns:minmax(0,1fr)}.rz-ar{transform:rotate(90deg);height:18px}.rz-day div{grid-template-columns:minmax(0,1fr);gap:4px}}
-@media(max-width:600px){.rz-fig{height:400px}}
+@media(max-width:600px){.rz-fig{height:400px}.rz-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1 * max(5vw,16px));padding-inline:max(5vw,16px);scroll-snap-type:x proximity}.rz-tabs::-webkit-scrollbar{display:none}.rz-tab{flex:none;scroll-snap-align:start}}
 </style>
 
 <section class="rz" id="realizacje" aria-labelledby="rz-h">
  <div class="rz-in">
-  <h2 id="rz-h">Realizacje: <span class="rz-grad">AI, które już pracuje w firmie</span></h2>
+  <h2 id="rz-h">Realizacje: <span class="rz-grad">AI, które pracuje w Twojej branży</span></h2>
   <p class="rz-lead" id="rz-lead"></p>
   <div class="rz-tabs" role="tablist" id="rz-tabs"></div>
   <p class="rz-client" id="rz-client"></p>
@@ -1201,7 +1202,14 @@ const IC={
  st:"M12 3l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9z",
  pm:"M3 4h18v12H3zM8 20h8M12 16v4",
  ph:"M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2",
- bd:"M3 18V7M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5M7 11.5a1.5 1.5 0 1 0 0-.1"
+ bd:"M3 18V7M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5M7 11.5a1.5 1.5 0 1 0 0-.1",
+ calc:"M6 3h12v18H6zM9 7h6M9 11h.01M12 11h.01M15 11h.01M9 14.5h.01M12 14.5h.01M15 14.5h.01M9 18h6",
+ med:"M5 5h14v14H5zM12 8.5v7M8.5 12h7",
+ wr:"M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z",
+ fa:"M3 21V10l6 4V10l6 4V6l6 4v11zM7 17h2M12 17h2M17 17h2",
+ bu:"M4 21V8l8-5 8 5v13M9 21v-6h6v6M4 21h16",
+ tr:"M3 6h11v10H3zM14 9h4l3 3v4h-7M7 18.5a1.5 1.5 0 1 0 0 .1M17 18.5a1.5 1.5 0 1 0 0 .1",
+ cash:"M3 7h18v10H3zM12 9.5a2.5 2.5 0 1 0 0 5a2.5 2.5 0 1 0 0-5zM6 10v4M18 10v4"
 };
 const RZ=[{
  key:'gastronomia',tab:'Gastronomia',ic:'k',
@@ -1230,6 +1238,8 @@ const RZ=[{
   {n:3,t:'Remanent ze zdjęcia',a:'Załoga spisuje stany na formularzu i robi mu zdjęcie',b:'Wycenia pozycje według bazy cen zbudowanej z faktur',c:'Gotowy spis z natury z wyceną',to:-1},
   {n:2,t:'Opinia w Google',a:'Nowa opinia gościa w Profilu Firmy w Google',b:'Rozpoznaje, czy opinia jest pozytywna, czy krytyczna',c:'Na pozytywną odpowiada od razu, odpowiedź na krytyczną daje Ci do akceptacji',to:0},
   {n:7,t:'Karta sezonowa',a:'Nowe dania na sezon zamiast ręcznego składania w Wordzie',b:'Składa kartę w kreatorze menu',c:'Projekt gotowy do druku na czarno-białej drukarce lokalu',to:-1},
+  {n:1,t:'Voucher na prezent',a:'Gość pyta mailem o voucher na kolację dla dwojga',b:'Przygotowuje voucher PDF według wzoru lokalu z numerem i terminem ważności',c:'Voucher i odpowiedź czekają na Twoje OK',to:0},
+  {n:3,t:'Dostawca podnosi ceny',a:'Przychodzi faktura z wyższą ceną mozzarelli',b:'Porównuje ją z bazą cen z poprzednich faktur i liczy wpływ na food cost dań',c:'Alert z listą dań do przejrzenia cen',to:0},
   {n:5,t:'Oświadczenie do koncesji',a:'Raz w roku: oświadczenie o sprzedaży alkoholu',b:'Dzieli sprzedaż według zawartości alkoholu, koktajle rozkłada na składniki z receptur',c:'Gotowe zestawienie do Twojego sprawdzenia',to:0}],
  cards:[
   [1,['Odpowiada na maile gości według zasad lokalu: sala, przyjęcia, komunie, vouchery, wynos','Przed odpowiedzią sprawdza obłożenie w kalendarzu','Małe rezerwacje potwierdza sam, duże i w szczycie przekazuje właścicielowi']],
@@ -1272,6 +1282,8 @@ const RZ=[{
   {n:2,t:'Zlecenie dla logistyki',a:'Towar po zatwierdzonej fakturze jest gotowy do wydania',b:'Składa listę do wydania z rejestru partii',c:'Mail do firmy logistycznej czeka jako wersja robocza',to:0},
   {n:6,t:'Post do grup rolniczych',a:'Startuje promocja sezonowa',b:'Pisze post w jednym brzmieniu promocji, zgodnie z zasadami komunikacji',c:'Post na Facebooka i Instagram czeka na Twoją akceptację',to:0},
   {n:7,t:'Kopie zapasowe',a:'Każdej nocy, automatycznie',b:'O 2:00 archiwizuje bazę programu, o 3:00 robi pełną kopię komputera',c:'Dane firmy na dysku zewnętrznym i w chmurze',to:-1},
+  {n:2,t:'Strażnik stanów',a:'Stan popularnej odmiany spada poniżej progu w środku sezonu',b:'Sprawdza rezerwacje w kolejce i sprzedaż z poprzednich sezonów',c:'Lista do domówienia u dostawcy do Twojej decyzji',to:0},
+  {n:4,t:'Paczka dla księgowej',a:'Koniec miesiąca',b:'Zbiera faktury z KSeF, faktury spoza KSeF i rejestr w jedną paczkę',c:'Paczka idzie do księgowej po Twoim OK',to:0},
   {n:1,t:'Prowizje pośredników',a:'Rozliczenie okresu z pośrednikami',b:'Zbiera sprzedaż klientów każdego pośrednika według jego cen',c:'Rozliczenie prowizji w Excelu do Twojego sprawdzenia',to:0}],
  cards:[
   [1,['Odpowiedzi na maile o produktach, cenach, dostawie i promocjach, w tonie firmy','Cennik według grup klientów, promocje i stawki VAT','Oferty PDF z szablonu, obsługa pośredników i prowizji']],
@@ -1289,8 +1301,8 @@ const RZ=[{
  rules:['AI przygotowuje, człowiek zatwierdza.','Maile wychodzą jako wersje robocze, a dokumenty księgowe zapisują się dopiero po OK właściciela.','Płatności i wysyłkę do KSeF zawsze robi człowiek.','Każda zmiana jest zapisywana w dzienniku.','AI nie wpisuje haseł ani danych płatniczych, logowanie robi właściciel.']
 },{
  key:'hotel',tab:'Hotel',ic:'bd',live:false,ownerTo:'managera',titles:['Wyzwanie','Co obejmuje wdrożenie','Co zyskuje hotel'],
- client:'Przykładowy zakres dla hotelu: butiku, resortu, hotelu biznesowego albo pensjonatu. Obszary dobieramy do Twojego obiektu i programów.',
- aria:'Schemat przykładowego wdrożenia w hotelu: asystent AI w środku, wokół siedem obszarów pracy hotelu, z przodu manager, który zatwierdza wiadomości, ceny i anulacje.',
+ client:'Dla hoteli butikowych, resortów, hoteli biznesowych i pensjonatów. Obszary dobieramy do Twojego obiektu i programów.',
+ aria:'Schemat wdrożenia w hotelu: asystent AI w środku, wokół siedem obszarów pracy hotelu, z przodu manager, który zatwierdza wiadomości, ceny i anulacje.',
  challenge:'Recepcja obsługuje maile w kilku językach, panele OTA, system PMS i opinie, a te miejsca nie łączą się ze sobą. Właściciel nie ma jednego obrazu obłożenia, cen, kanałów sprzedaży i prowizji.',
  done:'Asystent AI z dostępem do poczty, kalendarza, dysku, paneli online i komputera hotelu. Tam, gdzie nie ma integracji, obsługuje PMS, channel manager i program księgowy myszką i klawiaturą, jak pracownik.',
  cta:'Prowadzisz hotel albo pensjonat? Pokażemy, które obszary warto oddać asystentowi w pierwszej kolejności.',
@@ -1314,6 +1326,8 @@ const RZ=[{
   {n:5,t:'Lista dla housekeepingu',a:'Jutro dużo wyjazdów i przyjazdów',b:'Układa listę pokoi do przygotowania na podstawie PMS',c:'Lista zadań gotowa dla housekeepingu',to:-1},
   {n:1,t:'Wiadomość przed przyjazdem',a:'Gość przyjeżdża za kilka dni',b:'Przygotowuje informację o dojeździe, parkingu i check-in z propozycją śniadania lub spa',c:'Wysyłka po akceptacji albo automatycznie, jeśli tak ustalono',to:0},
   {n:6,t:'Pakiet walentynkowy',a:'Zbliżają się walentynki',b:'Pisze opis pakietu z kalkulacją i posty na Facebooka i Instagram',c:'Pakiet i posty czekają na Twoją akceptację',to:0},
+  {n:3,t:'Lista gości grupy',a:'Organizator wycieczki przysyła listę uczestników w Excelu',b:'Wprowadza gości do PMS i proponuje przydział pokoi',c:'Rezerwacja grupy do sprawdzenia przez recepcję',to:0},
+  {n:4,t:'Prowizje OTA',a:'Koniec miesiąca',b:'Zestawia rezerwacje i prowizje według kanałów sprzedaży',c:'Raport z rekomendacjami, jak zwiększyć rezerwacje bezpośrednie',to:0},
   {n:3,t:'Wpłaty a rezerwacje',a:'Koniec tygodnia',b:'Porównuje wpłaty z rezerwacjami w programie księgowym',c:'Lista zaległości i zaliczek od grup do sprawdzenia',to:0}],
  cards:[
   [1,['Klasyfikacja maili: rezerwacja, grupa, event, reklamacja','Szkice odpowiedzi w języku gościa, z cenami z cennika','Oferty dla grup, firm i wesel w PDF, wiadomości przed przyjazdem i po wyjeździe']],
@@ -1330,6 +1344,280 @@ const RZ=[{
   ['Co tydzień i co miesiąc','Raport cen konkurencji z rekomendacjami, raport opinii, a raz w miesiącu raport finansowy i zestawienie prowizji OTA.']],
  effects:['Recepcja ma więcej czasu dla gości, bo maile, PMS i panele są przygotowane.','Szybsza odpowiedź na zapytania, w języku gościa i z poprawnymi cenami.','Jeden obraz biznesu: obłożenie, ceny, kanały sprzedaży i prowizje.','Telefon i czat poza godzinami recepcji kierują do rezerwacji bezpośredniej.'],
  rules:['Wysłanie wiadomości do gościa, zmiana ceny, anulacja i usunięcie danych wymagają akceptacji człowieka, chyba że ustalono inaczej dla danej kategorii.','AI nie wpisuje haseł, numerów kart ani danych płatniczych i nie wykonuje płatności.','Dane gości są traktowane zgodnie z RODO i nie wychodzą poza systemy hotelu bez potrzeby.','Gdy czegoś nie wie, pyta recepcję. Nie zgaduje.','Każde zadanie kończy się podsumowaniem: co zrobione, co czeka na decyzję.']
+},{
+ key:'ecom',tab:'E-commerce',ic:'sh',live:false,titles:['Wyzwanie','Co wdrażamy','Co zyskuje sklep'],
+ client:'Dla sklepów internetowych i sprzedawców na marketplace: od małego sklepu na Shoperze czy WooCommerce po sprzedaż na Allegro i Amazonie.',
+ aria:'Schemat wdrożenia w sklepie internetowym: asystent AI w środku, wokół siedem obszarów sklepu, z przodu właściciel, który zatwierdza zwroty, ceny i kampanie.',
+ challenge:'Zamówienia z kilku kanałów, setki pytań klientów o status paczki, zwroty, opisy produktów, ceny konkurencji i reklamy. Właściciel spędza dzień w panelach zamiast rozwijać ofertę.',
+ done:'Asystent AI z dostępem do poczty, panelu sklepu, konta marketplace, kuriera i programu do faktur. Odpowiada klientom, pilnuje zamówień i stanów, przygotowuje treści i raporty, a decyzje o pieniądzach zostawia właścicielowi.',
+ cta:'Prowadzisz sklep internetowy albo sprzedajesz na Allegro? Pokażemy, co asystent może przejąć od pierwszego tygodnia.',
+ nodes:[
+  {ic:'o',l:'Właściciel',s:'Ty',sub:'zatwierdza i decyduje'},
+  {ic:'ml',l:'Obsługa klienta',s:'Klienci'},
+  {ic:'bx',l:'Zamówienia i wysyłki',s:'Wysyłki'},
+  {ic:'wh',l:'Stany i dostawy',s:'Stany'},
+  {ic:'d',l:'Karty produktów',s:'Produkty'},
+  {ic:'s',l:'Ceny i raporty',s:'Ceny'},
+  {ic:'mk',l:'Reklamy i marketing',s:'Marketing'},
+  {ic:'kf',l:'Faktury i KSeF',s:'Faktury'}],
+ sc:[
+  {n:1,t:'Gdzie jest moja paczka?',a:'Klient pyta mailem i na czacie o status zamówienia',b:'Sprawdza zamówienie w panelu i numer przesyłki u kuriera',c:'Klient dostaje odpowiedź z linkiem do śledzenia w kilka minut',to:-1},
+  {n:1,t:'Zwrot towaru',a:'Klient zgłasza zwrot w ustawowym terminie',b:'Sprawdza zamówienie, termin i regulamin, przygotowuje etykietę zwrotną',c:'Zwrot pieniędzy czeka na Twoją akceptację',to:0},
+  {n:2,t:'Poranna wysyłka',a:'Rano w panelu jest 40 nowych zamówień',b:'Sprawdza płatności, grupuje paczki i przygotowuje etykiety u kuriera',c:'Lista do spakowania gotowa dla magazynu',to:-1},
+  {n:3,t:'Kończy się bestseller',a:'Stan popularnego produktu spada poniżej progu',b:'Liczy tempo sprzedaży i czas dostawy od dostawcy',c:'Propozycja zamówienia u dostawcy do Twojej decyzji',to:0},
+  {n:4,t:'Nowa dostawa produktów',a:'Przychodzi 30 nowych produktów z arkuszem od producenta',b:'Pisze opisy pod SEO, uzupełnia parametry, warianty i zdjęcia według wzoru sklepu',c:'Karty produktów czekają na publikację po Twoim przejrzeniu',to:0},
+  {n:5,t:'Ceny konkurencji',a:'Co tydzień, automatycznie',b:'Porównuje ceny kluczowych produktów z konkurencją i marżą',c:'Lista proponowanych zmian cen do Twojej decyzji',to:0},
+  {n:6,t:'Kampania przed świętami',a:'Zbliża się sezon świąteczny',b:'Przygotowuje newsletter, posty i zestaw produktów do promocji',c:'Plan kampanii czeka na Twoje OK',to:0},
+  {n:7,t:'Faktury do zamówień',a:'Klienci firmowi proszą o fakturę',b:'Wystawia faktury z danymi z zamówienia i pilnuje wysyłki do KSeF',c:'Faktury gotowe, wysyłka do KSeF po Twoim zatwierdzeniu',to:0},
+  {n:5,t:'Raport tygodnia',a:'Poniedziałek rano',b:'Zbiera sprzedaż, marżę, zwroty i wyniki reklam ze wszystkich kanałów',c:'Jeden raport w skrzynce zamiast pięciu paneli',to:0}],
+ cards:[
+  [1,['Odpowiedzi na pytania o status, dostawę, rozmiary i dostępność','Obsługa zwrotów i reklamacji według regulaminu','Wiadomości z marketplace i czatu w jednym miejscu']],
+  [2,['Sprawdzanie płatności i statusów zamówień','Etykiety kurierskie i listy do spakowania','Powiadomienia dla klientów o wysyłce i opóźnieniach']],
+  [3,['Stany pilnowane na bieżąco we wszystkich kanałach','Propozycje zamówień u dostawców','Przyjęcie dostawy i aktualizacja stanów']],
+  [4,['Opisy produktów pod SEO w stylu sklepu','Parametry, warianty i kategorie według wzoru','Tłumaczenia opisów na rynki zagraniczne']],
+  [5,['Monitoring cen konkurencji','Propozycje zmian cen do zatwierdzenia','Raporty sprzedaży, marży i zwrotów']],
+  [6,['Newslettery i posty do akceptacji','Przegląd kampanii Google i Meta z rekomendacjami','Feed produktowy i Merchant Center w porządku']],
+  [7,['Faktury do zamówień i obsługa KSeF','Zestawienie sprzedaży dla księgowej','Rozliczenia z marketplace i operatorem płatności']]],
+ day:[
+  ['Rano','Raport z nocy: nowe zamówienia, płatności, zwroty i produkty, które się kończą. Etykiety są przygotowane, a magazyn ma listę do spakowania.'],
+  ['W ciągu dnia','Pytania klientów dostają odpowiedź w kilka minut, a zwroty i reklamacje czekają na decyzję z kompletem informacji. Nowe produkty pojawiają się z opisami gotowymi do publikacji.'],
+  ['Co tydzień','Raport sprzedaży i reklam ze wszystkich kanałów oraz propozycje zmian cen i zamówień u dostawców.']],
+ effects:['Klienci dostają odpowiedź szybko, także wieczorem i w weekend.','Mniej ręcznej pracy przy wysyłce, zwrotach i fakturach.','Nowe produkty w sklepie szybciej, z opisami, które pomagają w Google.','Jeden obraz sprzedaży, marży i reklam zamiast wielu paneli.'],
+ rules:['Zwroty pieniędzy, zmiany cen i budżety reklam zatwierdza właściciel.','AI nie wpisuje haseł ani danych płatniczych.','Wiadomości do klientów według ustalonych zasad i tonu marki.','Każda zmiana w sklepie zapisana w dzienniku.']
+},{
+ key:'biuro-rachunkowe',tab:'Biuro rachunkowe',ic:'calc',live:false,ownerTo:'księgowej',titles:['Wyzwanie','Co wdrażamy','Co zyskuje biuro'],
+ client:'Dla biur rachunkowych i działów księgowości: od jednoosobowego biura po zespół obsługujący kilkuset klientów.',
+ aria:'Schemat wdrożenia w biurze rachunkowym: asystent AI w środku, wokół siedem obszarów pracy biura, z przodu księgowa, która zatwierdza dekretację i deklaracje.',
+ challenge:'Od 2026 roku faktury idą przez KSeF, a klienci dalej przysyłają paragony, wyciągi i pytania w ostatniej chwili. Zespół traci dni na zbieranie dokumentów, przypominanie i przepisywanie zamiast na doradztwo.',
+ done:'Asystent AI z dostępem do poczty biura, KSeF, programu księgowego i dysku z dokumentami klientów. Zbiera, opisuje i wstępnie dekretuje dokumenty, pilnuje terminów i komunikacji z klientami. Księgowa sprawdza i zatwierdza.',
+ cta:'Prowadzisz biuro rachunkowe? Pokażemy, jak odzyskać czas zespołu w gorących dniach miesiąca.',
+ nodes:[
+  {ic:'o',l:'Księgowa',s:'Ty',sub:'sprawdza i zatwierdza'},
+  {ic:'kf',l:'KSeF i faktury',s:'KSeF'},
+  {ic:'d',l:'Dokumenty od klientów',s:'Dokumenty'},
+  {ic:'cash',l:'Bank i rozrachunki',s:'Bank'},
+  {ic:'p',l:'Kadry i płace',s:'Kadry'},
+  {ic:'g',l:'Terminy i deklaracje',s:'Terminy'},
+  {ic:'ml',l:'Komunikacja z klientami',s:'Klienci'},
+  {ic:'s',l:'Raporty dla klientów',s:'Raporty'}],
+ sc:[
+  {n:1,t:'Faktury z KSeF',a:'Codziennie rano dla wszystkich klientów biura',b:'Pobiera faktury z KSeF i przypisuje je do właściwych firm',c:'Faktury w folderach klientów, braki od razu na liście',to:-1},
+  {n:2,t:'Paragony ze zdjęć',a:'Klient wrzuca zdjęcia paragonów i biletów na dysk',b:'Odczytuje dane, opisuje dokumenty i proponuje dekretację',c:'Dokumenty czekają na sprawdzenie przez księgową',to:0},
+  {n:3,t:'Wyciąg bankowy',a:'Klient przesyła wyciąg za miesiąc',b:'Dopasowuje wpłaty i wydatki do faktur, wskazuje niewyjaśnione pozycje',c:'Rozrachunki do zatwierdzenia i lista pytań do klienta',to:0},
+  {n:6,t:'Brakujące dokumenty',a:'Jest 5. dzień miesiąca, a część klientów nie przysłała dokumentów',b:'Sprawdza, czego brakuje u każdego klienta',c:'Uprzejme przypomnienia z listą braków wychodzą do klientów',to:-1},
+  {n:5,t:'Kalendarz terminów',a:'Zbliża się termin JPK, ZUS i zaliczek',b:'Zestawia terminy dla każdego klienta i stan przygotowania',c:'Lista na ten tydzień: co gotowe, co czeka, co zagrożone',to:0},
+  {n:4,t:'Lista płac',a:'Klient przesyła czas pracy i nieobecności zespołu',b:'Przygotowuje dane do listy płac i sprawdza je z umowami',c:'Lista płac do zatwierdzenia przez kadrową',to:0},
+  {n:6,t:'Pytanie klienta',a:'Klient pyta, czy może odliczyć VAT od zakupu auta',b:'Szuka w procedurach biura i historii klienta, przygotowuje szkic odpowiedzi',c:'Odpowiedź czeka na sprawdzenie przez księgową',to:0},
+  {n:7,t:'Raport miesięczny dla klienta',a:'Po zamknięciu miesiąca',b:'Zestawia przychody, koszty, podatki do zapłaty i terminy',c:'Czytelny raport dla klienta do Twojej akceptacji',to:0}],
+ cards:[
+  [1,['Pobieranie faktur z KSeF dla wszystkich klientów','Kontrola kompletności i duplikatów','Faktury spoza KSeF z maili i dysku']],
+  [2,['Odczyt paragonów, biletów i umów ze zdjęć i PDF','Opis dokumentów i propozycja dekretacji','Porządek w folderach klientów']],
+  [3,['Dopasowanie wyciągów do faktur','Lista niewyjaśnionych pozycji','Przypomnienia o zaległościach klientów biura']],
+  [4,['Dane do list płac z czasu pracy i nieobecności','Kontrola z umowami i przepisami','Dokumenty kadrowe z wzorów biura']],
+  [5,['Kalendarz terminów dla każdego klienta','Stan przygotowania deklaracji','Alerty przed terminem']],
+  [6,['Przypomnienia o dokumentach','Szkice odpowiedzi na pytania klientów','Jedno miejsce na całą korespondencję']],
+  [7,['Miesięczny raport dla klienta','Podatki i składki do zapłaty z terminami','Porównanie z poprzednimi miesiącami']]],
+ day:[
+  ['Rano','Faktury z KSeF są pobrane i przypisane do klientów, a lista braków gotowa. Księgowa widzi, kto jest gotowy do zamknięcia miesiąca.'],
+  ['W ciągu dnia','Dokumenty od klientów są opisane i wstępnie zadekretowane, wyciągi dopasowane do faktur, a pytania klientów mają szkice odpowiedzi.'],
+  ['Przed terminami','Przypomnienia do klientów wychodzą same, a zespół ma listę, co trzeba domknąć w tym tygodniu.']],
+ effects:['Mniej przepisywania i szukania dokumentów, więcej czasu na doradztwo.','Spokojniejsze dni przed terminami dzięki przypomnieniom i liście braków.','Klienci dostają szybkie odpowiedzi i czytelne raporty.','Biuro może obsłużyć więcej klientów tym samym zespołem.'],
+ rules:['Dekretację, deklaracje i wysyłkę do urzędów zawsze zatwierdza księgowa.','Dane klientów biura zostają w systemach biura, zgodnie z RODO i tajemnicą zawodową.','AI nie wpisuje haseł ani podpisów kwalifikowanych.','Każda czynność zapisana w dzienniku.']
+},{
+ key:'gabinety',tab:'Gabinety i salony',ic:'med',live:false,ownerTo:'właściciela',titles:['Wyzwanie','Co wdrażamy','Co zyskuje gabinet'],
+ client:'Dla gabinetów stomatologicznych, fizjoterapii, weterynarii, salonów beauty i fryzjerskich, czyli wszędzie tam, gdzie pracuje się z kalendarzem wizyt.',
+ aria:'Schemat wdrożenia w gabinecie: asystent AI w środku, wokół siedem obszarów pracy, z przodu właściciel, który zatwierdza ceny, zwroty i odpowiedzi na krytykę.',
+ challenge:'Telefon dzwoni w trakcie zabiegów, pacjenci i klienci nie przychodzą na wizyty, a wieczorem trzeba odpisać na maile, opinie i ułożyć grafik. Recepcja albo sam właściciel nie nadąża.',
+ done:'Asystent AI z dostępem do kalendarza wizyt, poczty, SMS, profilu w Google i programu do faktur. Umawia, przypomina, odpowiada i pilnuje terminów. Nie zagląda do dokumentacji medycznej bez potrzeby i bez zgody.',
+ cta:'Prowadzisz gabinet albo salon? Pokażemy, jak odzyskać wieczory i ograniczyć puste godziny w kalendarzu.',
+ nodes:[
+  {ic:'o',l:'Właściciel',s:'Ty',sub:'zatwierdza i decyduje'},
+  {ic:'g',l:'Kalendarz wizyt',s:'Wizyty'},
+  {ic:'ph',l:'Telefon i czat 24/7',s:'24/7'},
+  {ic:'ml',l:'Przypomnienia i wiadomości',s:'Wiadomości'},
+  {ic:'st',l:'Opinie online',s:'Opinie'},
+  {ic:'bx',l:'Materiały i zamówienia',s:'Materiały'},
+  {ic:'kf',l:'Faktury i rozliczenia',s:'Faktury'},
+  {ic:'mk',l:'Marketing',s:'Marketing'}],
+ sc:[
+  {n:2,t:'Telefon w trakcie zabiegu',a:'Pacjent dzwoni, gdy wszyscy są zajęci',b:'Agent głosowy sprawdza wolne terminy i umawia wizytę według zasad gabinetu',c:'Wizyta w kalendarzu, a pacjent dostaje SMS z potwierdzeniem',to:-1},
+  {n:3,t:'Przypomnienie o wizycie',a:'Dzień przed wizytą',b:'Wysyła przypomnienie z prośbą o potwierdzenie',c:'Odwołane terminy wracają do kalendarza i trafiają do osób z listy oczekujących',to:-1},
+  {n:1,t:'Wolne okienko',a:'Ktoś odwołał wizytę na jutro rano',b:'Sprawdza listę oczekujących i proponuje termin kolejnym osobom',c:'Okienko zajęte, kalendarz bez dziur',to:-1},
+  {n:3,t:'Pytanie o cenę zabiegu',a:'Mail z pytaniem o cenę i przygotowanie do zabiegu',b:'Odpowiada według cennika i instrukcji gabinetu, proponuje termin',c:'Odpowiedź wysłana, nietypowe pytania czekają na Ciebie',to:0},
+  {n:4,t:'Nowa opinia w Google',a:'Pacjent zostawia opinię',b:'Rozpoznaje ton opinii i przygotowuje odpowiedź',c:'Na pozytywną odpowiada od razu, krytyczna czeka na Twoją akceptację',to:0},
+  {n:5,t:'Kończą się materiały',a:'Spis materiałów po tygodniu pracy',b:'Porównuje zużycie z zapasem i cenami u dostawców',c:'Zamówienie do Twojego zatwierdzenia',to:0},
+  {n:6,t:'Rozliczenie miesiąca',a:'Koniec miesiąca',b:'Zestawia wizyty, faktury i płatności, przygotowuje paczkę dla księgowej',c:'Paczka czeka na Twoje OK przed wysyłką',to:0},
+  {n:7,t:'Powrót po pół roku',a:'Pacjenci, którzy dawno nie byli na kontroli',b:'Przygotowuje przypomnienie o kontroli z linkiem do zapisu',c:'Kampania przypomnień do Twojej akceptacji',to:0}],
+ cards:[
+  [1,['Zapisy, przesunięcia i odwołania według zasad gabinetu','Lista oczekujących na wolne terminy','Grafik zespołu ułożony pod obłożenie']],
+  [2,['Agent głosowy odbiera, gdy recepcja jest zajęta','Czat na stronie z cennikiem i wolnymi terminami','Zgłoszenia nietypowe przekazywane recepcji']],
+  [3,['Przypomnienia SMS i mailowe przed wizytą','Instrukcje przed zabiegiem i zalecenia po nim','Wiadomości urodzinowe i przypomnienia o kontrolach']],
+  [4,['Odpowiedzi na opinie w Google i portalach','Krytyczne opinie do akceptacji','Tygodniowe podsumowanie opinii']],
+  [5,['Kontrola zużycia materiałów','Porównanie cen u dostawców','Zamówienia do zatwierdzenia']],
+  [6,['Faktury i paragony do wizyt','Kontrola płatności','Paczka dla księgowej co miesiąc']],
+  [7,['Posty z efektami zabiegów za zgodą klientów','Newslettery i promocje sezonowe','Treści na stronę i do wizytówki Google']]],
+ day:[
+  ['Rano','Kalendarz potwierdzony, odwołane wizyty zastąpione osobami z listy oczekujących. W skrzynce czekają tylko sprawy, które wymagają Twojej decyzji.'],
+  ['W ciągu dnia','Telefony w trakcie zabiegów odbiera agent głosowy i umawia wizyty. Pytania o ceny i przygotowanie dostają odpowiedź od razu.'],
+  ['Wieczorem','Przypomnienia na jutro wysłane, opinie z dnia obsłużone, a materiały do zamówienia zebrane na jednej liście.']],
+ effects:['Mniej nieodebranych telefonów i straconych pacjentów.','Mniej pustych okienek dzięki przypomnieniom i liście oczekujących.','Wieczory bez maili i grafików.','Lepsza widoczność w Google dzięki odpowiedziom na opinie.'],
+ rules:['Dokumentacja medyczna zostaje w systemie gabinetu, a AI korzysta tylko z danych potrzebnych do umówienia wizyty.','Zgody pacjentów i RODO są zawsze przestrzegane.','Ceny, rabaty i zwroty zatwierdza właściciel.','AI nie udziela porad medycznych, tylko informacji organizacyjnych.']
+},{
+ key:'warsztat',tab:'Warsztat i serwis',ic:'wr',live:false,titles:['Wyzwanie','Co wdrażamy','Co zyskuje warsztat'],
+ client:'Dla warsztatów samochodowych, serwisów maszyn, serwisów AGD i RTV oraz firm instalacyjnych.',
+ aria:'Schemat wdrożenia w warsztacie: asystent AI w środku, wokół siedem obszarów pracy, z przodu właściciel, który zatwierdza wyceny i zamówienia części.',
+ challenge:'Mechanik ma brudne ręce, a telefon dzwoni co chwilę: kiedy auto będzie gotowe, ile to kosztuje, czy część już jest. Wyceny, zamówienia części i faktury robi się po godzinach.',
+ done:'Asystent AI z dostępem do telefonu, poczty, kalendarza stanowisk, katalogów części i programu do faktur. Przyjmuje zgłoszenia, informuje klientów, szuka części i przygotowuje wyceny do akceptacji.',
+ cta:'Prowadzisz warsztat albo serwis? Pokażemy, jak zdjąć telefon i papiery z głowy mechaników.',
+ nodes:[
+  {ic:'o',l:'Właściciel',s:'Ty',sub:'zatwierdza i decyduje'},
+  {ic:'ph',l:'Telefon i zgłoszenia',s:'Zgłoszenia'},
+  {ic:'g',l:'Kalendarz stanowisk',s:'Terminy'},
+  {ic:'d',l:'Wyceny i kosztorysy',s:'Wyceny'},
+  {ic:'bx',l:'Części i dostawcy',s:'Części'},
+  {ic:'ml',l:'Informacje dla klientów',s:'Klienci'},
+  {ic:'kf',l:'Faktury i płatności',s:'Faktury'},
+  {ic:'st',l:'Opinie i przypomnienia',s:'Opinie'}],
+ sc:[
+  {n:1,t:'Zgłoszenie usterki',a:'Klient dzwoni: auto szarpie przy ruszaniu',b:'Zbiera dane auta, opis objawów i proponuje wolny termin',c:'Zlecenie w kalendarzu z kompletem informacji dla mechanika',to:-1},
+  {n:4,t:'Szukanie części',a:'Mechanik dyktuje do telefonu, jakiej części potrzebuje',b:'Sprawdza dostępność i ceny u kilku hurtowni',c:'Zestawienie ofert i zamówienie do Twojego OK',to:0},
+  {n:3,t:'Wycena naprawy',a:'Diagnoza gotowa',b:'Składa kosztorys: części, roboczogodziny, termin',c:'Wycena do Twojej akceptacji przed wysłaniem klientowi',to:0},
+  {n:5,t:'Kiedy auto będzie gotowe?',a:'Klient pyta SMS-em o postęp',b:'Sprawdza status zlecenia i dostawę części',c:'Klient dostaje odpowiedź bez odrywania mechanika',to:-1},
+  {n:6,t:'Faktura po naprawie',a:'Naprawa zakończona',b:'Wystawia fakturę ze zlecenia i pilnuje wysyłki do KSeF',c:'Faktura i informacja o odbiorze czekają na Twoje OK',to:0},
+  {n:7,t:'Przegląd za rok',a:'Mija rok od ostatniego przeglądu klienta',b:'Przygotowuje przypomnienie z propozycją terminu',c:'Przypomnienia wysyłane według ustalonych zasad',to:-1},
+  {n:7,t:'Opinia po wizycie',a:'Klient odebrał auto',b:'Wysyła podziękowanie z prośbą o opinię w Google',c:'Odpowiedzi na opinie: krytyczne do Twojej akceptacji',to:0},
+  {n:2,t:'Plan na jutro',a:'Koniec dnia',b:'Układa zlecenia na stanowiskach według części, które już dojechały',c:'Plan pracy na jutro gotowy dla zespołu',to:0}],
+ cards:[
+  [1,['Agent głosowy przyjmuje zgłoszenia i umawia terminy','Formularz zgłoszenia na stronie','Komplet informacji dla mechanika przed wizytą']],
+  [2,['Kalendarz stanowisk i mechaników','Plan dnia według dostępnych części','Przesunięcia z informacją dla klienta']],
+  [3,['Kosztorysy z części i roboczogodzin','Warianty naprawy do wyboru','Wyceny do akceptacji']],
+  [4,['Porównanie cen i dostępności w hurtowniach','Zamówienia do zatwierdzenia','Kontrola dostaw i zwrotów części']],
+  [5,['Statusy napraw SMS-em i mailem','Odpowiedzi na pytania bez odrywania mechanika','Informacja o odbiorze']],
+  [6,['Faktury ze zleceń i KSeF','Kontrola płatności','Zestawienie dla księgowej']],
+  [7,['Przypomnienia o przeglądach i wymianie opon','Prośby o opinie po wizycie','Odpowiedzi na opinie']]],
+ day:[
+  ['Rano','Plan stanowisk gotowy, części na dziś sprawdzone, a klienci wiedzą, kiedy przyjechać.'],
+  ['W ciągu dnia','Telefony odbiera asystent: przyjmuje zgłoszenia i odpowiada o statusach. Mechanik dyktuje potrzebne części, a zestawienie ofert czeka na Twoje OK.'],
+  ['Po pracy','Faktury za zakończone naprawy przygotowane, przypomnienia o przeglądach wysłane, plan na jutro ułożony.']],
+ effects:['Mechanicy pracują przy autach, a nie przy telefonie.','Szybsze wyceny i zamówienia części.','Klienci wiedzą, co się dzieje z ich autem, bez dzwonienia.','Stali klienci wracają dzięki przypomnieniom.'],
+ rules:['Wyceny, rabaty i zamówienia części zatwierdza właściciel.','Klient dostaje wycenę przed rozpoczęciem dodatkowych prac.','AI nie wpisuje haseł ani danych płatniczych.','Każde zlecenie ma pełną historię w dzienniku.']
+},{
+ key:'produkcja',tab:'Produkcja',ic:'fa',live:false,titles:['Wyzwanie','Co wdrażamy','Co zyskuje zakład'],
+ client:'Dla małych i średnich zakładów produkcyjnych: stolarnie, zakłady metalowe, piekarnie, drukarnie, producenci żywności i opakowań.',
+ aria:'Schemat wdrożenia w zakładzie produkcyjnym: asystent AI w środku, wokół siedem obszarów zakładu, z przodu właściciel, który zatwierdza oferty, terminy i zakupy.',
+ challenge:'Zapytania ofertowe czekają na wycenę, plan produkcji żyje w Excelu i w głowie kierownika, a materiały kończą się w najgorszym momencie. Dokumentacja jakości i dostaw zjada godziny.',
+ done:'Asystent AI z dostępem do poczty, programu ERP lub Excela, dysku z rysunkami i recepturami oraz programu do faktur. Liczy oferty z kalkulacji, pilnuje materiałów i terminów, przygotowuje dokumenty.',
+ cta:'Prowadzisz zakład produkcyjny? Pokażemy, jak przyspieszyć oferty i uporządkować plan produkcji.',
+ nodes:[
+  {ic:'o',l:'Właściciel',s:'Ty',sub:'zatwierdza i decyduje'},
+  {ic:'ml',l:'Zapytania i oferty',s:'Oferty'},
+  {ic:'g',l:'Plan produkcji',s:'Plan'},
+  {ic:'bx',l:'Materiały i zakupy',s:'Zakupy'},
+  {ic:'ad',l:'Jakość i dokumentacja',s:'Jakość'},
+  {ic:'tr',l:'Wysyłki i logistyka',s:'Wysyłki'},
+  {ic:'kf',l:'Faktury i KSeF',s:'Faktury'},
+  {ic:'s',l:'Koszty i raporty',s:'Koszty'}],
+ sc:[
+  {n:1,t:'Zapytanie z rysunkiem',a:'Klient przysyła rysunek i pyta o cenę 500 sztuk',b:'Liczy materiał, czas maszyn i robociznę według Twojej kalkulacji',c:'Oferta PDF z terminem realizacji do Twojej akceptacji',to:0},
+  {n:2,t:'Nowe zlecenie do planu',a:'Klient zatwierdził ofertę',b:'Sprawdza obłożenie maszyn i dostępność materiałów',c:'Propozycja miejsca w planie i realnego terminu do Twojej decyzji',to:0},
+  {n:3,t:'Brakuje materiału',a:'Plan na przyszły tydzień wymaga więcej blachy niż jest',b:'Liczy zapotrzebowanie i porównuje oferty dostawców',c:'Zamówienie do Twojego zatwierdzenia',to:0},
+  {n:4,t:'Dokumenty jakości',a:'Partia gotowa do wysyłki',b:'Składa świadectwo, protokół kontroli i deklarację z danych partii',c:'Komplet dokumentów do sprawdzenia przez kierownika',to:0},
+  {n:5,t:'Wysyłka do klienta',a:'Towar spakowany',b:'Zamawia transport, przygotowuje WZ i list przewozowy',c:'Klient dostaje informację o wysyłce',to:-1},
+  {n:6,t:'Faktura za partię',a:'Towar wydany',b:'Wystawia fakturę na podstawie WZ i zamówienia',c:'Faktura czeka na Twoje OK przed wysyłką do KSeF',to:0},
+  {n:7,t:'Koszt zlecenia',a:'Zlecenie zakończone',b:'Porównuje rzeczywisty koszt materiału i czasu z kalkulacją',c:'Raport opłacalności zlecenia do Twojego wglądu',to:0},
+  {n:2,t:'Odprawa poranna',a:'Codziennie rano',b:'Zbiera stan zleceń, opóźnienia i braki',c:'Krótki brief dla kierownika produkcji',to:0}],
+ cards:[
+  [1,['Wyceny z rysunków i zapytań według kalkulacji zakładu','Oferty PDF z terminem','Przypomnienia o ofertach bez odpowiedzi']],
+  [2,['Plan produkcji z obłożeniem maszyn','Realne terminy dla klientów','Poranny brief dla kierownika']],
+  [3,['Zapotrzebowanie materiałowe z planu','Porównanie ofert dostawców','Zamówienia do zatwierdzenia']],
+  [4,['Świadectwa, protokoły i deklaracje','Rejestr partii i reklamacji','Instrukcje stanowiskowe w kilku językach']],
+  [5,['Zamawianie transportu','WZ, listy przewozowe i CMR','Informacje dla klientów o wysyłce']],
+  [6,['Faktury z WZ i KSeF','Kontrola płatności i należności','Zestawienie dla księgowej']],
+  [7,['Rzeczywisty koszt zlecenia vs kalkulacja','Marża na klientach i produktach','Raport miesięczny dla właściciela']]],
+ day:[
+  ['Rano','Kierownik dostaje brief: zlecenia na dziś, opóźnienia, braki materiałów. Zapytania z nocy mają już wstępne wyceny.'],
+  ['W ciągu dnia','Oferty wychodzą po Twojej akceptacji, zamówienia materiałów czekają na OK, a gotowe partie mają komplet dokumentów.'],
+  ['Na koniec miesiąca','Raport opłacalności zleceń i klientów oraz paczka dokumentów dla księgowej.']],
+ effects:['Szybsze odpowiedzi na zapytania ofertowe.','Mniej przestojów przez brak materiału.','Dokumentacja jakości i wysyłek bez ręcznego składania.','Wiesz, które zlecenia i którzy klienci naprawdę zarabiają.'],
+ rules:['Ceny, terminy dla klientów i zakupy zatwierdza właściciel.','Rysunki i receptury zostają w systemach zakładu.','AI nie zmienia ustawień maszyn.','Każda zmiana w planie zapisana w dzienniku.']
+},{
+ key:'budowa',tab:'Budownictwo',ic:'bu',live:false,titles:['Wyzwanie','Co wdrażamy','Co zyskuje firma'],
+ client:'Dla firm budowlanych, remontowych, wykończeniowych i instalacyjnych, od ekipy kilkuosobowej po generalnego wykonawcę.',
+ aria:'Schemat wdrożenia w firmie budowlanej: asystent AI w środku, wokół siedem obszarów pracy, z przodu właściciel, który zatwierdza kosztorysy, zakupy i rozliczenia.',
+ challenge:'Właściciel jest na budowie, a biuro tonie w zapytaniach, kosztorysach, zamówieniach materiałów, protokołach i fakturach podwykonawców. Terminy i zaliczki łatwo przeoczyć.',
+ done:'Asystent AI z dostępem do poczty, telefonu, dysku z projektami, arkuszy kosztorysowych i programu do faktur. Przygotowuje kosztorysy i oferty, pilnuje harmonogramów, zamówień i rozliczeń.',
+ cta:'Prowadzisz firmę budowlaną albo remontową? Pokażemy, jak odciążyć biuro i nie przegapić żadnego terminu.',
+ nodes:[
+  {ic:'o',l:'Właściciel',s:'Ty',sub:'zatwierdza i decyduje'},
+  {ic:'ml',l:'Zapytania i oferty',s:'Oferty'},
+  {ic:'d',l:'Kosztorysy',s:'Kosztorysy'},
+  {ic:'g',l:'Harmonogram budów',s:'Harmonogram'},
+  {ic:'bx',l:'Materiały i dostawy',s:'Materiały'},
+  {ic:'p',l:'Ekipy i podwykonawcy',s:'Ekipy'},
+  {ic:'kf',l:'Faktury i rozliczenia',s:'Rozliczenia'},
+  {ic:'ad',l:'Dokumenty i protokoły',s:'Protokoły'}],
+ sc:[
+  {n:1,t:'Zapytanie o remont',a:'Klient przysyła zdjęcia i opis łazienki do remontu',b:'Zbiera brakujące wymiary i ustala termin oględzin',c:'Oględziny w kalendarzu z kompletem informacji',to:-1},
+  {n:2,t:'Kosztorys z przedmiaru',a:'Przedmiar gotowy po oględzinach',b:'Wycenia robociznę i materiały według Twoich stawek i cen dostawców',c:'Kosztorys i oferta do Twojej akceptacji',to:0},
+  {n:4,t:'Materiały na budowę',a:'Za tydzień startują tynki',b:'Liczy ilości z kosztorysu i porównuje ceny w hurtowniach',c:'Zamówienie z dostawą na budowę do Twojego OK',to:0},
+  {n:3,t:'Przesunięcie terminu',a:'Klient opóźnia przygotowanie lokalu',b:'Przelicza harmonogram ekip na innych budowach',c:'Nowy plan ekip i wiadomość do klienta do akceptacji',to:0},
+  {n:5,t:'Faktura podwykonawcy',a:'Podwykonawca przysyła fakturę za etap',b:'Sprawdza ją z umową i protokołem odbioru',c:'Faktura do zapłaty po Twoim zatwierdzeniu',to:0},
+  {n:7,t:'Protokół odbioru',a:'Etap zakończony',b:'Przygotowuje protokół ze zdjęciami i listą prac',c:'Protokół gotowy do podpisu z klientem',to:0},
+  {n:6,t:'Zaliczka od klienta',a:'Zbliża się termin płatności za etap',b:'Wystawia fakturę zaliczkową i sprawdza wpłatę',c:'Przypomnienie dla klienta wychodzi tylko po Twoim OK',to:0},
+  {n:3,t:'Poranna odprawa',a:'Codziennie o 6:30',b:'Zbiera plan ekip, dostawy i pogodę',c:'Brief dla brygadzistów na telefon',to:-1}],
+ cards:[
+  [1,['Przyjmowanie zapytań i umawianie oględzin','Oferty z kosztorysu','Przypomnienia o ofertach bez odpowiedzi']],
+  [2,['Kosztorysy z przedmiaru według stawek firmy','Ceny materiałów z hurtowni','Warianty wykonania do wyboru']],
+  [3,['Harmonogram ekip na wszystkich budowach','Przeliczanie przy opóźnieniach','Poranny brief dla brygadzistów']],
+  [4,['Zapotrzebowanie z kosztorysu','Porównanie cen i terminów dostaw','Zamówienia do zatwierdzenia']],
+  [5,['Umowy z podwykonawcami z wzorów','Kontrola faktur z umową i protokołem','Grafik ekip i godziny pracy']],
+  [6,['Faktury zaliczkowe i końcowe','Kontrola wpłat od klientów','Rozliczenie budowy: plan i wykonanie']],
+  [7,['Protokoły odbioru ze zdjęciami','Dziennik prac i dokumentacja','Gwarancje i terminy przeglądów']]],
+ day:[
+  ['6:30','Brygadziści dostają plan dnia, dostawy i uwagi. Właściciel widzi, co dzieje się na każdej budowie.'],
+  ['W ciągu dnia','Zapytania mają umówione oględziny, kosztorysy czekają na akceptację, materiały są zamówione na czas.'],
+  ['Na koniec etapu','Protokół odbioru, faktura i rozliczenie z podwykonawcami przygotowane do podpisu i zatwierdzenia.']],
+ effects:['Szybsze kosztorysy i oferty, więc więcej wygranych zleceń.','Materiały i ekipy na czas, mniej przestojów na budowie.','Rozliczenia z klientami i podwykonawcami pod kontrolą.','Biuro nie jest wąskim gardłem firmy.'],
+ rules:['Kosztorysy, zakupy i płatności zatwierdza właściciel.','Umowy i protokoły podpisują ludzie.','AI nie wpisuje haseł ani danych płatniczych.','Każda zmiana w harmonogramie zapisana w dzienniku.']
+},{
+ key:'transport',tab:'Transport i spedycja',ic:'tr',live:false,titles:['Wyzwanie','Co wdrażamy','Co zyskuje firma'],
+ client:'Dla firm transportowych, spedycji i kurierów regionalnych, od kilku aut po flotę obsługiwaną przez dział spedycji.',
+ aria:'Schemat wdrożenia w firmie transportowej: asystent AI w środku, wokół siedem obszarów pracy, z przodu właściciel, który zatwierdza stawki i płatności.',
+ challenge:'Zlecenia przychodzą mailem, z giełd i telefonicznie, a dokumenty CMR i faktury krążą na zdjęciach. Spedytor przepisuje dane, goni kierowców o statusy i płatności od klientów.',
+ done:'Asystent AI z dostępem do poczty, giełd transportowych, systemu GPS, dysku z dokumentami i programu do faktur. Przepisuje zlecenia, pilnuje dokumentów i terminów płatności, informuje klientów.',
+ cta:'Prowadzisz firmę transportową albo spedycję? Pokażemy, jak skrócić drogę od zlecenia do zapłaconej faktury.',
+ nodes:[
+  {ic:'o',l:'Właściciel',s:'Ty',sub:'zatwierdza i decyduje'},
+  {ic:'ml',l:'Zlecenia i giełdy',s:'Zlecenia'},
+  {ic:'g',l:'Planowanie tras',s:'Trasy'},
+  {ic:'p',l:'Kierowcy i floty',s:'Kierowcy'},
+  {ic:'d',l:'CMR i dokumenty',s:'CMR'},
+  {ic:'ml',l:'Statusy dla klientów',s:'Statusy'},
+  {ic:'kf',l:'Faktury i KSeF',s:'Faktury'},
+  {ic:'cash',l:'Płatności i windykacja',s:'Płatności'}],
+ sc:[
+  {n:1,t:'Zlecenie z maila',a:'Klient przysyła zlecenie w PDF',b:'Odczytuje załadunek, rozładunek, terminy i stawkę',c:'Zlecenie w systemie do potwierdzenia przez spedytora',to:0},
+  {n:2,t:'Dopasowanie auta',a:'Nowe zlecenie na jutro',b:'Sprawdza wolne auta, czas pracy kierowców i powroty',c:'Propozycja auta i trasy do Twojej decyzji',to:0},
+  {n:5,t:'Gdzie jest towar?',a:'Klient pyta o status dostawy',b:'Sprawdza pozycję auta w GPS i szacowany czas',c:'Klient dostaje odpowiedź bez telefonu do kierowcy',to:-1},
+  {n:4,t:'CMR ze zdjęcia',a:'Kierowca wysyła zdjęcie podpisanego CMR',b:'Odczytuje dokument i sprawdza podpisy i uwagi',c:'CMR podpięty do zlecenia, braki zgłoszone od razu',to:-1},
+  {n:6,t:'Faktura za transport',a:'Komplet dokumentów jest',b:'Wystawia fakturę ze zlecenia z dokumentami w załączniku',c:'Faktura czeka na Twoje OK przed wysyłką do KSeF',to:0},
+  {n:7,t:'Płatność po terminie',a:'Klient nie zapłacił w terminie',b:'Sprawdza historię i przygotowuje przypomnienie, a potem wezwanie',c:'Wezwanie z odsetkami do Twojej decyzji',to:0},
+  {n:3,t:'Terminy kierowców i aut',a:'Za miesiąc kończy się przegląd auta i badania kierowcy',b:'Pilnuje kalendarza terminów floty',c:'Przypomnienie z propozycją terminu',to:0},
+  {n:1,t:'Oferta z giełdy',a:'Na giełdzie pojawia się ładunek na trasie powrotnej',b:'Liczy opłacalność z kosztami trasy',c:'Propozycja przyjęcia ładunku do Twojej decyzji',to:0}],
+ cards:[
+  [1,['Odczyt zleceń z maili i PDF','Przeszukiwanie giełd pod trasy powrotne','Potwierdzenia dla klientów']],
+  [2,['Propozycje aut i tras','Czas pracy kierowców','Planowanie powrotów']],
+  [3,['Terminy przeglądów, ubezpieczeń i badań','Rozliczenia delegacji kierowców','Komunikaty dla kierowców w ich języku']],
+  [4,['CMR i dokumenty ze zdjęć','Kontrola kompletności','Archiwum dokumentów do zlecenia']],
+  [5,['Statusy dostaw z GPS','Informacja o opóźnieniach','Potwierdzenie dostawy dla klienta']],
+  [6,['Faktury ze zleceń z dokumentami','Obsługa KSeF','Zestawienie dla księgowej']],
+  [7,['Kontrola terminów płatności','Przypomnienia i wezwania z odsetkami','Ocena wiarygodności nowych klientów']]],
+ day:[
+  ['Rano','Nowe zlecenia odczytane i czekają na potwierdzenie, a plan aut na dziś jest gotowy.'],
+  ['W ciągu dnia','Klienci dostają statusy bez telefonów do kierowców, a zdjęcia CMR od razu trafiają do zleceń.'],
+  ['Po rozładunku','Faktura z kompletem dokumentów czeka na Twoje OK, a terminy płatności są pod kontrolą.']],
+ effects:['Szybsza droga od zlecenia do faktury, więc szybsze pieniądze.','Spedytor obsługuje więcej zleceń bez przepisywania.','Klienci wiedzą, gdzie jest ich towar.','Mniej zaległych płatności dzięki pilnowaniu terminów.'],
+ rules:['Stawki, przyjęcie zleceń i płatności zatwierdza właściciel lub spedytor.','AI nie wpisuje haseł ani danych płatniczych.','Dane kierowców przetwarzane zgodnie z RODO.','Każde zlecenie ma pełną historię w dzienniku.']
 }];
 
 const $=id=>document.getElementById(id);
@@ -1443,7 +1731,7 @@ function go(i,now=performance.now()){sc=(i+SC.length)%SC.length;t0=now;if(paused
 function branch(b){
  B=b;N=b.nodes;SC=b.sc;sc=0;shown=-1;t0=performance.now();
  cv.setAttribute('aria-label',b.aria);$('rz-client').textContent=b.client;$('rz-ch').textContent=b.challenge;$('rz-wd').textContent=b.done;$('rz-ctap').textContent=b.cta;const live=b.live!==false;
- $('rz-lead').textContent=live?'To nie makieta. Tak wygląda działające wdrożenie: jeden asystent, kilka obszarów pracy firmy i jasne zasady, co robi sam, a co zostawia właścicielowi. Kliknij obszar albo przewijaj przykłady.':'Przykładowy zakres wdrożenia. Tak będzie pracował asystent w Twojej firmie: jeden asystent, kilka obszarów pracy i jasne zasady, co robi sam, a co zostawia człowiekowi. Kliknij obszar albo przewijaj przykłady.';
+ $('rz-lead').textContent=live?'To nie makieta. Tak wygląda działające wdrożenie: jeden asystent, kilka obszarów pracy firmy i jasne zasady, co robi sam, a co zostawia właścicielowi. Kliknij obszar albo przewijaj przykłady.':'Tak pracuje asystent AI w tej branży: jeden asystent, siedem obszarów pracy i jasne zasady, co robi sam, a co zostawia człowiekowi. Kliknij obszar albo przewijaj przykłady.';
  const T=b.titles||['Wyzwanie','Co wdrożyliśmy','Efekty'];$('rz-t1').textContent=T[0];$('rz-t2').textContent=T[1];$('rz-t3').textContent=T[2];$('rz-mt').textContent=live?'Zobacz całe case study':'Zobacz cały zakres';
  $('rz-ef').innerHTML=b.effects.map(x=>`<li>${chk}<span>${x}</span></li>`).join('');
  $('rz-rules').innerHTML=b.rules.map(x=>`<li>${chk}<span>${x}</span></li>`).join('');
@@ -2197,15 +2485,15 @@ document.querySelectorAll('[data-zw-go]').forEach(a=>a.addEventListener('click',
   <div class="st-in">
     <div class="eyebrow">Jak zacząć</div>
     <h1>Od jednej rozmowy do agenta, który <b>pracuje sam.</b></h1>
-    <p class="hsub">Pięć kroków, zwykle 4–6 tygodni. Przez cały czas pracujesz po staremu, a agent przejmuje zadania dopiero wtedy, gdy wyniki się zgadzają.</p>
+    <p class="hsub">Pięć kroków, zwykle 1–2 tygodnie. Przez cały czas pracujesz po staremu, a agent przejmuje zadania dopiero wtedy, gdy wyniki się zgadzają.</p>
     <div class="ctas"><a class="btn pri" href="#kontakt">Umów bezpłatną rozmowę</a><a class="btn sec" href="#cennik">Zobacz cennik</a></div>
   </div>
   <div class="st-road" id="sroad">
     <div class="st-line"><i></i></div>
     <div class="st-ms"><span class="st-pin"></span><div class="st-c"><b>dzień 1</b><h3>Rozmowa</h3><p>30 minut, bezpłatnie. Mówisz, co zabiera Ci najwięcej czasu.</p></div></div>
-    <div class="st-ms"><span class="st-pin"></span><div class="st-c"><b>tydzień 1</b><h3>Audyt</h3><p>Dzień w Twojej firmie. Dostajesz mapę automatyzacji i wycenę.</p></div></div>
-    <div class="st-ms"><span class="st-pin"></span><div class="st-c"><b>tydzień 2–3</b><h3>Prototyp</h3><p>Agent pracuje na Twoich prawdziwych dokumentach. Ty sprawdzasz wyniki.</p></div></div>
-    <div class="st-ms"><span class="st-pin"></span><div class="st-c"><b>tydzień 4–6</b><h3>Start</h3><p>Agent przejmuje zadania, a Ty zatwierdzasz ważne decyzje.</p></div></div>
+    <div class="st-ms"><span class="st-pin"></span><div class="st-c"><b>dzień 2</b><h3>Audyt</h3><p>Dzień w Twojej firmie. Dostajesz mapę automatyzacji i wycenę.</p></div></div>
+    <div class="st-ms"><span class="st-pin"></span><div class="st-c"><b>dni 3–7</b><h3>Prototyp</h3><p>Agent pracuje na Twoich prawdziwych dokumentach. Ty sprawdzasz wyniki.</p></div></div>
+    <div class="st-ms"><span class="st-pin"></span><div class="st-c"><b>tydzień 2</b><h3>Start</h3><p>Agent przejmuje zadania, a Ty zatwierdzasz ważne decyzje.</p></div></div>
     <div class="st-ms"><span class="st-pin"></span><div class="st-c"><b>potem</b><h3>Rozwój</h3><p>Co miesiąc nowe zadania i poprawki w ramach opieki.</p></div></div>
   </div>
 </section>
@@ -2415,7 +2703,7 @@ document.querySelectorAll('[data-zw-go]').forEach(a=>a.addEventListener('click',
 
 <section class="band dz" id="wdrozenie"><div class="in">
   <div class="eyebrow">Wdrożenie</div>
-  <h2>Od rozmowy do działającego agenta <b>w około 6 tygodni</b></h2>
+  <h2>Od rozmowy do działającego agenta <b>w 1–2 tygodnie</b></h2>
   <p class="lead">Przez cały czas pracujesz po staremu. Asystent wchodzi obok, uczy się Twoich dokumentów i przejmuje pracę dopiero wtedy, gdy wyniki się zgadzają.</p>
   <div class="steps" id="steps"></div>
 </div></section>
@@ -2427,7 +2715,7 @@ document.querySelectorAll('[data-zw-go]').forEach(a=>a.addEventListener('click',
   <div class="plans" id="plans" role="radiogroup" aria-label="Wybierz pakiet"></div>
   <div class="chosen"><span id="chosenTxt"></span><a class="btn pri" href="#kontakt" id="chosenBtn">Chcę ten pakiet</a></div>
   <div class="audit">
-    <b>Audyt od 2 500 zł</b>
+    <b>Audyt 1 900 zł</b>
     <p style="flex:1;min-width:240px">Spędzamy dzień w Twojej firmie, spisujemy procesy, liczymy czas i pokazujemy mapę automatyzacji z wyceną. Kwota audytu jest odliczana od wdrożenia.</p>
     <a class="btn pri" href="#kontakt">Zamów audyt</a>
   </div>
@@ -2468,7 +2756,7 @@ document.querySelectorAll('[data-zw-go]').forEach(a=>a.addEventListener('click',
       <label for="fp">Telefon<input id="fp" type="tel" autocomplete="tel" required></label>
       <label for="fe">E-mail<input id="fe" type="email" autocomplete="email"></label>
     </div>
-    <label for="fpk">Pakiet<select id="fpk"><option>Start</option><option>Firma</option><option>Firma + sklep</option><option>Na miarę</option><option>Jeszcze nie wiem</option></select></label>
+    <label for="fpk">Pakiet<select id="fpk"><option>Start</option><option>Firma</option><option>Firma Pro</option><option>Na miarę</option><option>Jeszcze nie wiem</option></select></label>
     <label for="fs">Co chcesz zautomatyzować najpierw?
       <select id="fs"><option>Zamówienia i faktury sprzedaży</option><option>Faktury zakupu i KSeF</option><option>Płatności i windykacja</option><option>Sklep internetowy</option><option>Rezerwacje i obsługa gości</option><option>Menu, food cost i magazyn</option><option>Wizytówka Google i opinie</option><option>Inny proces w mojej firmie</option><option>Wszystko, chcę audyt</option></select>
     </label>
@@ -2658,10 +2946,10 @@ const val=id=>+$(id).value;
 const calc=()=>{
   sl.forEach(s=>$('o_'+s[0]).textContent=val(s[0])+' h/tydz.');
   ex.forEach(e=>$('o_'+e[0]).textContent=val(e[0])+e[6]);
-  const mon=sl.reduce((a,s)=>a+val(s[0]),0)*4.33,save=mon*val('auto')/100,zl=save*val('rate'),net=zl-3500;
+  const mon=sl.reduce((a,s)=>a+val(s[0]),0)*4.33,save=mon*val('auto')/100,zl=save*val('rate'),net=zl-1290;
   $('rH').innerHTML='<b>'+fmt(save)+'</b> h';
   $('rZ').textContent=fmt(zl)+' zł';
-  $('rP').textContent=net>0?Math.ceil(28000/net)+' mies.':'powyżej roku';
+  $('rP').textContent=net>0?Math.ceil(14900/net)+' mies.':'powyżej roku';
   const mx=Math.max(mon,1);
   $('b1').style.width=mon/mx*100+'%';$('b2').style.width=(mon-save)/mx*100+'%';
   $('v1').textContent=fmt(mon)+' h';$('v2').textContent=fmt(mon-save)+' h';
@@ -2669,16 +2957,16 @@ const calc=()=>{
 $('sliders').addEventListener('input',calc);calc();
 
 const st=[
-['tydzień 1','Audyt','Spędzamy dzień w Twojej firmie, spisujemy procesy i liczymy czas. Dostajesz mapę automatyzacji z wyceną.','<rect x="50" y="10" width="70" height="80" rx="8" fill="var(--pale)" stroke="var(--acc)" stroke-width="3"/><path d="M64 32h42M64 46h42M64 60h26" stroke="var(--acc)" stroke-width="4" stroke-linecap="round"/><circle cx="128" cy="68" r="18" fill="none" stroke="#ff5c8a" stroke-width="6"/><path d="M141 81l14 12" stroke="#ff5c8a" stroke-width="7" stroke-linecap="round"/>'],
-['tydzień 2–4','Konfiguracja','Podłączamy asystenta do KSeF, programu, poczty i sklepu. Uczymy go Twoich wzorów i kontrahentów.','<circle cx="40" cy="30" r="12" fill="var(--pale)" stroke="var(--acc)" stroke-width="3"/><circle cx="40" cy="70" r="12" fill="var(--pale)" stroke="var(--acc)" stroke-width="3"/><circle cx="150" cy="50" r="14" fill="var(--pale)" stroke="var(--acc)" stroke-width="3"/><circle cx="100" cy="50" r="20" fill="var(--acc)"/><circle cx="100" cy="50" r="7" fill="#ff5c8a"/><path d="M52 30C70 30 70 50 80 50M52 70C70 70 70 50 80 50M120 50h16" stroke="var(--acc)" stroke-width="3" fill="none"/>'],
-['tydzień 4–6','Praca równoległa','Asystent przygotowuje dokumenty obok Twojego biura. Porównujemy wyniki i poprawiamy szczegóły.','<rect x="26" y="16" width="56" height="68" rx="6" fill="var(--pale)" stroke="var(--mute)" stroke-width="3"/><rect x="118" y="16" width="56" height="68" rx="6" fill="var(--pale)" stroke="var(--acc)" stroke-width="3"/><path d="M38 36h32M38 50h32M130 36h32M130 50h32" stroke="var(--line)" stroke-width="5" stroke-linecap="round"/><path d="M86 50h28" stroke="var(--acc)" stroke-width="3" stroke-dasharray="4 5"/><circle cx="164" cy="78" r="13" fill="var(--acc)"/><path d="M158 78l4 4 8-9" stroke="var(--bg)" stroke-width="3" fill="none" stroke-linecap="round"/>'],
-['od 2. miesiąca','Opieka i rozwój','Asystent pracuje na co dzień. My pilnujemy zmian w KSeF i przepisach, dodajemy nowe zadania.','<path d="M20 84L60 60L95 68L130 36L175 20" stroke="var(--acc)" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="175" cy="20" r="8" fill="#ff5c8a"/><path d="M20 92h160" stroke="var(--line)" stroke-width="3"/>']];
+['dzień 1–2','Audyt','Spędzamy dzień w Twojej firmie, spisujemy procesy i liczymy czas. Dostajesz mapę automatyzacji z wyceną.','<rect x="50" y="10" width="70" height="80" rx="8" fill="var(--pale)" stroke="var(--acc)" stroke-width="3"/><path d="M64 32h42M64 46h42M64 60h26" stroke="var(--acc)" stroke-width="4" stroke-linecap="round"/><circle cx="128" cy="68" r="18" fill="none" stroke="#ff5c8a" stroke-width="6"/><path d="M141 81l14 12" stroke="#ff5c8a" stroke-width="7" stroke-linecap="round"/>'],
+['dni 3–7','Konfiguracja','Podłączamy asystenta do KSeF, programu, poczty i sklepu. Uczymy go Twoich wzorów i kontrahentów.','<circle cx="40" cy="30" r="12" fill="var(--pale)" stroke="var(--acc)" stroke-width="3"/><circle cx="40" cy="70" r="12" fill="var(--pale)" stroke="var(--acc)" stroke-width="3"/><circle cx="150" cy="50" r="14" fill="var(--pale)" stroke="var(--acc)" stroke-width="3"/><circle cx="100" cy="50" r="20" fill="var(--acc)"/><circle cx="100" cy="50" r="7" fill="#ff5c8a"/><path d="M52 30C70 30 70 50 80 50M52 70C70 70 70 50 80 50M120 50h16" stroke="var(--acc)" stroke-width="3" fill="none"/>'],
+['tydzień 2','Praca równoległa','Asystent przygotowuje dokumenty obok Twojego biura. Porównujemy wyniki i poprawiamy szczegóły.','<rect x="26" y="16" width="56" height="68" rx="6" fill="var(--pale)" stroke="var(--mute)" stroke-width="3"/><rect x="118" y="16" width="56" height="68" rx="6" fill="var(--pale)" stroke="var(--acc)" stroke-width="3"/><path d="M38 36h32M38 50h32M130 36h32M130 50h32" stroke="var(--line)" stroke-width="5" stroke-linecap="round"/><path d="M86 50h28" stroke="var(--acc)" stroke-width="3" stroke-dasharray="4 5"/><circle cx="164" cy="78" r="13" fill="var(--acc)"/><path d="M158 78l4 4 8-9" stroke="var(--bg)" stroke-width="3" fill="none" stroke-linecap="round"/>'],
+['od 3. tygodnia','Opieka i rozwój','Asystent pracuje na co dzień. My pilnujemy zmian w KSeF i przepisach, dodajemy nowe zadania.','<path d="M20 84L60 60L95 68L130 36L175 20" stroke="var(--acc)" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="175" cy="20" r="8" fill="#ff5c8a"/><path d="M20 92h160" stroke="var(--line)" stroke-width="3"/>']];
 $('steps').innerHTML=st.map(s=>`<div class="step"><svg viewBox="0 0 200 100" aria-hidden="true">${s[3]}</svg><div class="w">${s[0]}</div><h3>${s[1]}</h3><p>${s[2]}</p></div>`).join('');
 
 const pl=[
-['Start','<small>od </small><b>15 000</b> zł','+ 2 000 zł / mies.','Szybki start: koniec z ręcznym przepisywaniem faktur.',['Faktury z KSeF 2.0 z kontrolą i alertami','Faktury zakupu i sprzedaży w ERP','Stany magazynowe od ręki','Szkolenie zespołu (1 dzień)']],
-['Firma','<small>od </small><b>28 000</b> zł','+ 3 500 zł / mies.','Cały back-office: od zamówienia do pieniędzy na koncie.',['Wszystko z pakietu Start','Zamówienia, partie i zlecenia do magazynu','Wpłaty i rozrachunki','Wezwania do zapłaty w PDF','Szkolenie zespołu (2 dni)'],'Najczęściej wybierany'],
-['Firma + sklep','<small>od </small><b>45 000</b> zł','+ 5 500 zł / mies.','Back-office i sklep internetowy w jednych rękach.',['Wszystko z pakietu Firma','Nowe produkty w sklepie','Opisy i karty produktów','Grafiki i banery w stylu marki','Priorytetowe wsparcie']],
+['Start','<small>od </small><b>6 900</b> zł','+ 590 zł / mies.','Szybki start: koniec z ręcznym przepisywaniem faktur.',['Faktury z KSeF 2.0 z kontrolą i alertami','Faktury zakupu i sprzedaży w ERP','Stany magazynowe od ręki','Szkolenie zespołu (1 dzień)']],
+['Firma','<small>od </small><b>14 900</b> zł','+ 1 290 zł / mies.','Cały back-office: od zamówienia do pieniędzy na koncie.',['Wszystko z pakietu Start','Zamówienia, partie i zlecenia do magazynu','Wpłaty i rozrachunki','Wezwania do zapłaty w PDF','Szkolenie zespołu (2 dni)'],'Najczęściej wybierany'],
+['Firma Pro','<small>od </small><b>26 900</b> zł','+ 2 290 zł / mies.','Back-office, sklep i marketing w jednych rękach.',['Wszystko z pakietu Firma','Nowe produkty w sklepie','Opisy i karty produktów','Grafiki i banery w stylu marki','Priorytetowe wsparcie']],
 ['Na miarę','<b>Wycena</b>','po bezpłatnej rozmowie','Agent zbudowany pod Twój proces, bez kompromisów.',['Dowolne procesy i integracje','Raporty, oferty, reklamacje, CRM','Dowolna liczba agentów i stanowisk','Opiekun wdrożenia na wyłączność']]];
 const ck='<span class="chk"><svg viewBox="0 0 14 14"><path d="M2 7l3.5 3.5L12 3" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg></span>';
 $('plans').innerHTML=pl.map((p,i)=>`<button type="button" class="plan" role="radio" aria-checked="false" data-i="${i}">${p[5]?`<span class="tag">${p[5]}</span>`:''}${ck}<h3>${p[0]}</h3><div class="amt">${p[1]}</div><div class="sub">${p[2]}</div><p>${p[3]}</p><ul>${p[4].map(x=>`<li>${x}</li>`).join('')}</ul><span class="pick">Wybieram</span></button>`).join('');
@@ -2709,7 +2997,7 @@ const fq=[
 ['Czy muszę zmieniać programy, z których korzystam?','Nie. Agent pracuje na tym, co już masz: programie magazynowym lub ERP, systemie rezerwacji, kasie, poczcie, arkuszach i profilu w Google. Moduły dla handlu są sprawdzone na WAPRO Mag; inne systemy sprawdzimy podczas audytu.'],
 ['Czy to działa w mojej branży?','Tak. Agent AI uczy się procesów, a nie jednej branży. Mamy działające wdrożenia w handlu i w gastronomii, a te same mechanizmy (czytanie maili i dokumentów, praca w Twoich programach, odpowiedzi dla klientów, raporty) sprawdzają się w usługach, produkcji, biurach i e-commerce. Na audycie pokażemy, co konkretnie da się przejąć u Ciebie.'],
 ['Czy AI może się pomylić na fakturze?','Może, dlatego nic nie zapisuje się samo. Asystent przygotowuje dokument i pokazuje go do akceptacji, a moduł KSeF dodatkowo porównuje faktury i wysyła alerty o niezgodnościach.'],
-['Ile trwa wdrożenie?','Zwykle 4–6 tygodni od audytu do pracy na co dzień. Pakiet Start bywa gotowy szybciej.'],
+['Ile trwa wdrożenie?','Zwykle 1–2 tygodnie od audytu do pracy na co dzień. Pakiet Start bywa gotowy w kilka dni.'],
 ['Czy moi pracownicy sobie poradzą?','Tak. Asystenta obsługuje się zwykłymi poleceniami po polsku, np. „wystaw fakturę dla klienta z tego maila”. W cenie jest szkolenie zespołu.'],
 ['Co z bezpieczeństwem danych i RODO?','Podpisujemy umowę powierzenia przetwarzania danych. Asystent pracuje na Twoim komputerze i Twoich kontach, a dostęp ma tylko do tego, co ustalimy.'],
 ['Co obejmuje abonament?','Utrzymanie i poprawki, dostosowanie do zmian w KSeF i przepisach, nowe wzory dokumentów oraz pomoc, gdy coś nie działa. Licencja narzędzia AI jest płatna osobno, u dostawcy.'],
