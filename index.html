@@ -915,8 +915,105 @@ html{scrollbar-color:#24527e #061829;scrollbar-width:thin}
 #hflow,#hflow2{position:absolute;left:0;top:0;width:100%;z-index:0;pointer-events:none;-webkit-mask-image:linear-gradient(100deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.8) 45%,#000 75%);mask-image:linear-gradient(100deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.8) 45%,#000 75%)}
 #hflow{height:100%}
 #jak-to-dziala>.in{position:relative;z-index:1}
-#top .facts b{min-width:3.3em;flex:none}
+#top .facts b{min-width:2.9em;flex:none}
 #hflow3{position:fixed;inset:0;width:100vw;height:100vh;z-index:15;pointer-events:none;mix-blend-mode:screen}
+</style>
+<style id="dz-css">
+/* ===== Spójne zakładki: Moduły, Na miarę, Kalkulator, Wdrożenie, Cennik ===== */
+section.dz{--bg:#061a2f;--ink:#eaf4ff;--card:#0b2747;--pale:#0e3350;--line:#1f4a75;--mute:#9fb6cf;--acc:#2DD4BF;
+ position:relative;isolation:isolate;background:radial-gradient(900px 520px at 85% 0%,rgba(20,73,122,.45) 0%,transparent 70%),#061a2f;color:#eaf4ff}
+section.dz::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:24px 24px;-webkit-mask-image:radial-gradient(ellipse 90% 80% at 50% 0%,#000 30%,transparent 95%);mask-image:radial-gradient(ellipse 90% 80% at 50% 0%,#000 30%,transparent 95%)}
+section.dz+section.dz{border-top:1px solid #12355a}
+section.dz h2{color:#fff;font-size:clamp(32px,4.4vw,56px);font-weight:300;line-height:1.06;margin-top:14px;max-width:22ch}
+section.dz h2 b{font-weight:800;background:linear-gradient(90deg,#fff 0%,#c9fbef 55%,#d9f99d 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+section.dz .lead{color:#a9c3dc}
+section.dz .lead a{color:#5eead4}
+section.dz h3{color:#fff}
+.dzcard,section.dz .mod,section.dz .idea,section.dz .plan{background:linear-gradient(160deg,#0d2f50 0%,#0a2540 60%,#08203a 100%);border:1.5px solid #1f4a75;color:#dbeafe;box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}
+/* Moduły */
+section.dz .mod{border-radius:20px;overflow:hidden}
+section.dz .mod::after{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,#2DD4BF,#A3E635);opacity:0;transition:opacity .25s}
+section.dz .mod:hover,section.dz .mod[aria-expanded=true]{border-color:#2DD4BF;transform:translateY(-3px);box-shadow:0 0 0 4px #2dd4bf1a,0 22px 44px -24px #2DD4BF}
+section.dz .mod:hover::after,section.dz .mod[aria-expanded=true]::after{opacity:1}
+section.dz .mod svg{width:52px;height:52px;padding:8px;border-radius:14px;background:#0a2a44;border:1px solid #1f4a75;box-sizing:border-box}
+section.dz .mod .gain{color:#9fb6cf}
+section.dz .mod p{color:#c6daee}
+section.dz .mod[aria-expanded=true] p{border-top-color:#1f4a75}
+section.dz .mx{border-color:#2b5a87;color:#5eead4;background:#0a2540}
+section.dz .mod[aria-expanded=true] .mx{background:#2DD4BF;color:#062033;border-color:#2DD4BF}
+section.dz .mod.more{border:1.5px dashed #2DD4BF;background:linear-gradient(160deg,#0c3340,#0a2540)}
+section.dz .mod.more .gain{color:#5eead4}
+/* Na miarę */
+section.dz .idea{border-radius:18px;position:relative;transition:border-color .25s,transform .25s,box-shadow .25s}
+section.dz .idea:hover{border-color:#2DD4BF;transform:translateY(-3px);box-shadow:0 0 0 4px #2dd4bf1a,0 22px 44px -24px #2DD4BF}
+section.dz .idea .tg{display:inline-flex;align-items:center;gap:7px;color:#5eead4;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+section.dz .idea .tg::before{content:"";width:6px;height:6px;border-radius:50%;background:linear-gradient(135deg,#2DD4BF,#A3E635)}
+section.dz .idea p{color:#a9c3dc}
+section.dz .idea:last-child{border-style:dashed;border-color:#ff5c8a88}
+section.dz .idea:last-child .tg{color:#ff8fb0}section.dz .idea:last-child .tg::before{background:#ff5c8a}
+section.dz .flow3{position:relative;gap:16px;background:none;border-radius:0;overflow:visible;margin-top:40px}
+section.dz .flow3::before{display:none}
+section.dz .flow3 div{position:relative;border:1.5px solid #1f4a75;border-radius:20px;background:linear-gradient(160deg,#0d2f50,#0a2540);padding:22px 24px}
+section.dz .flow3 div:last-child{border-color:transparent;background:linear-gradient(160deg,#0e3a4a,#0b2a44) padding-box,linear-gradient(135deg,#2DD4BF,#A3E635) border-box;box-shadow:0 22px 44px -26px #2DD4BF}
+section.dz .flow3 i{position:relative;z-index:1;display:inline-grid;place-items:center;width:38px;height:38px;margin:-41px 0 10px;border-radius:50%;background:#061a2f;border:2px solid #2DD4BF;font:600 13px "JetBrains Mono",monospace;font-style:normal;color:#5eead4}
+section.dz .flow3 div:last-child i{background:linear-gradient(135deg,#2DD4BF,#A3E635);color:#062033;border-color:transparent}
+section.dz .flow3 b{font-size:clamp(24px,2.4vw,30px);color:#fff}
+section.dz .flow3 div{margin-top:20px}
+@media(max-width:760px){section.dz .flow3::before{display:none}section.dz .flow3 div{border-bottom:1.5px solid #1f4a75}}
+/* Kalkulator */
+section.dz .rng{background:#0a2540b3;border:1px solid #1a3f66;border-radius:14px;padding:12px 16px 4px;margin-bottom:10px;transition:border-color .2s}
+section.dz .rng:focus-within,section.dz .rng:hover{border-color:#2b6a8f}
+section.dz .rng label{color:#dbeafe}
+section.dz .rng output{align-self:start;height:fit-content;color:#5eead4;background:#0e3a4a;border:1px solid #1d5a5f;border-radius:8px;padding:1px 8px}
+section.dz input[type=range]{height:34px}
+section.dz input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:6px;background:linear-gradient(90deg,#2DD4BF,#A3E635) 0/var(--p,50%) 100% no-repeat,#1b3d61}
+section.dz input[type=range]::-moz-range-track{height:6px;border-radius:6px;background:#1b3d61}
+section.dz input[type=range]::-moz-range-progress{height:6px;border-radius:6px;background:linear-gradient(90deg,#2DD4BF,#A3E635)}
+section.dz input[type=range]::-webkit-slider-thumb{width:22px;height:22px;margin-top:-8px;background:#fff;border:0;box-shadow:0 0 0 5px #2dd4bf40,0 4px 10px rgba(0,0,0,.4)}
+section.dz input[type=range]::-moz-range-thumb{width:20px;height:20px;background:#fff;border:0;box-shadow:0 0 0 5px #2dd4bf40}
+section.dz .res{color:#eaf4ff;border:1.5px solid transparent;border-radius:24px;background:linear-gradient(165deg,#0e3350,#0a2540 55%,#08203a) padding-box,linear-gradient(140deg,#2DD4BF,#1f4a75 45%,#A3E635) border-box;box-shadow:0 30px 60px -30px #2DD4BF66}
+section.dz .res>div:first-child{font:600 13px "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:#5eead4}
+section.dz .res .big{margin-top:6px}
+section.dz .res .big b{background:linear-gradient(90deg,#5eead4,#d9f99d);-webkit-background-clip:text;background-clip:text;color:transparent}
+section.dz .res .k>div{background:#0a2540;border:1px solid #1f4a75;border-radius:14px;padding:12px 14px}
+section.dz .res .k span{color:#9fb6cf;font-size:14px}
+section.dz .res .k b{color:#fff;font-size:26px}
+section.dz .bar span{color:#c6daee}
+section.dz .bar i{background:#2b5582}
+section.dz .bar.af i{background:linear-gradient(90deg,#2DD4BF,#A3E635)}
+section.dz .res .note{color:#86a3c0}
+/* Wdrożenie */
+section.dz .step{border-top:2px solid #1f4a75}
+section.dz .step::before{background:linear-gradient(135deg,#2DD4BF,#A3E635);box-shadow:0 0 0 4px #2dd4bf26}
+section.dz .step .w{color:#5eead4}
+section.dz .step p{color:#a9c3dc}
+/* Cennik */
+section.dz .plan{border-radius:22px;color:#dbeafe}
+section.dz .plan:hover{border-color:#2DD4BF;background:linear-gradient(160deg,#0e3350,#0a2540);box-shadow:0 0 0 4px #2dd4bf1a,0 22px 44px -26px #2DD4BF}
+section.dz .plan[aria-checked=true]{border-color:transparent;background:linear-gradient(160deg,#0f3a4a,#0b2a44 60%,#0a2540) padding-box,linear-gradient(140deg,#2DD4BF,#A3E635) border-box;box-shadow:0 0 0 4px #2dd4bf22,0 30px 60px -28px #2DD4BF}
+section.dz .plan p,section.dz .plan small{color:#9fb6cf}
+section.dz .plan .amt{color:#fff}
+section.dz .plan[aria-checked=true] .amt b{background:linear-gradient(90deg,#fff,#d9f99d);-webkit-background-clip:text;background-clip:text;color:transparent}
+section.dz .plan .sub{color:#5eead4}
+section.dz .plan[aria-checked=true] .sub{color:#d9f99d}
+section.dz .plan ul{list-style:none;padding:0}
+section.dz .plan li{position:relative;padding-left:24px;color:#c6daee}
+section.dz .plan li::before{content:"";position:absolute;left:2px;top:.45em;width:12px;height:7px;border-left:2px solid #2DD4BF;border-bottom:2px solid #2DD4BF;transform:rotate(-45deg)}
+section.dz .plan .chk{border-color:#2b5a87}
+section.dz .plan[aria-checked=true] .chk{background:linear-gradient(135deg,#2DD4BF,#A3E635);border-color:transparent}
+section.dz .plan[aria-checked=true] .chk svg path{stroke:#062033}
+section.dz .plan .pick{border:1.5px solid #2b5a87;color:#dbeafe}
+section.dz .plan:hover .pick{border-color:#2DD4BF}
+section.dz .plan .tag{box-shadow:0 6px 18px -6px #ff5c8a}
+section.dz .chosen{background:#0a2540cc;border:1.5px solid #1f4a75;box-shadow:inset 4px 0 0 #2DD4BF;backdrop-filter:blur(6px)}
+section.dz .chosen b{color:#5eead4}
+section.dz .audit{background:linear-gradient(160deg,#0c3340,#0a2540);border:1.5px dashed #2DD4BF;color:#dbeafe}
+section.dz .audit b{color:#fff}
+section.dz .audit p{color:#a9c3dc}
+section.dz .note{color:#86a3c0}
+/* Górny pasek: półprzezroczysty, linie z tła widoczne pod spodem */
+nav{background:rgba(6,26,47,.5);background-image:none;-webkit-backdrop-filter:blur(5px) saturate(1.3);backdrop-filter:blur(5px) saturate(1.3);border-bottom-color:rgba(45,212,191,.16)}
+#home>#top{margin-top:calc(-1 * var(--navh,62px));padding-top:calc(var(--navh,62px) + clamp(44px,6vw,92px))}
 </style>
 </head>
 <body>
@@ -2272,27 +2369,30 @@ document.querySelectorAll('[data-zw-go]').forEach(a=>a.addEventListener('click',
   </div>
 </div></section>
 
-<section class="band mods" id="moduly"><div class="in">
-  <h2>Gotowe moduły dla handlu. <b style="font-weight:800">Działają od pierwszego dnia.</b></h2>
+<section class="band mods dz" id="moduly"><div class="in">
+  <div class="eyebrow">Moduły</div>
+  <h2>Gotowe moduły dla handlu. <b>Działają od pierwszego dnia.</b></h2>
   <p class="lead">Każdy moduł pracuje na co dzień w prawdziwej firmie handlowej. Wybierasz tylko te, których potrzebujesz. Kliknij kafelek, żeby zobaczyć szczegóły. Inna branża? Zobacz <a href="#branze">zestawy dla innych branż</a>.</p>
   <div class="grid mg" id="modgrid"></div>
 </div></section>
 
 
-<section class="band custom" id="na-miare"><div class="in">
-  <h2>Gotowe moduły to dopiero początek. Resztę szyjemy na miarę.</h2>
+<section class="band custom dz" id="na-miare"><div class="in">
+  <div class="eyebrow">Na miarę</div>
+  <h2>Gotowe moduły to dopiero początek. <b>Resztę szyjemy na miarę.</b></h2>
   <p class="lead">Każda firma ma swoje procesy, swoje wyjątki i swoje „u nas robi się to tak”. Jeśli da się to opisać, agent AI może to robić. Oto, co jeszcze budujemy dla klientów:</p>
   <div class="grid" id="ideas"></div>
   <div class="flow3">
-    <div><b>Opowiadasz</b><p>Pokazujesz, jak dziś wygląda proces, który zjada czas Twojemu zespołowi.</p></div>
-    <div><b>Budujemy prototyp</b><p>Pierwszą działającą wersję pokazujemy szybko, na Twoich prawdziwych dokumentach.</p></div>
-    <div><b>Agent pracuje</b><p>Po testach agent przejmuje proces, a my rozwijamy go razem z Twoją firmą.</p></div>
+    <div><i>01</i><b>Opowiadasz</b><p>Pokazujesz, jak dziś wygląda proces, który zjada czas Twojemu zespołowi.</p></div>
+    <div><i>02</i><b>Budujemy prototyp</b><p>Pierwszą działającą wersję pokazujemy szybko, na Twoich prawdziwych dokumentach.</p></div>
+    <div><i>03</i><b>Agent pracuje</b><p>Po testach agent przejmuje proces, a my rozwijamy go razem z Twoją firmą.</p></div>
   </div>
   <div class="ctas"><a class="btn pri" href="#kontakt" data-plan="Na miarę">Opowiedz nam o swoim procesie</a></div>
 </div></section>
 
-<section class="band dark" id="kalkulator"><div class="in">
-  <h2>Sprawdź, ile kosztuje Cię ręczna robota</h2>
+<section class="band dark dz" id="kalkulator"><div class="in">
+  <div class="eyebrow">Kalkulator</div>
+  <h2>Sprawdź, ile kosztuje Cię <b>ręczna robota</b></h2>
   <p class="lead">Ustaw, ile godzin w tygodniu Twoja firma poświęca na każdą czynność, i jaką część pracy przejmie asystent.</p>
   <div class="cgrid">
     <div id="sliders"></div>
@@ -2313,14 +2413,16 @@ document.querySelectorAll('[data-zw-go]').forEach(a=>a.addEventListener('click',
   </div>
 </div></section>
 
-<section class="band" id="wdrozenie"><div class="in">
-  <h2>Od rozmowy do działającego agenta w około 6 tygodni</h2>
+<section class="band dz" id="wdrozenie"><div class="in">
+  <div class="eyebrow">Wdrożenie</div>
+  <h2>Od rozmowy do działającego agenta <b>w około 6 tygodni</b></h2>
   <p class="lead">Przez cały czas pracujesz po staremu. Asystent wchodzi obok, uczy się Twoich dokumentów i przejmuje pracę dopiero wtedy, gdy wyniki się zgadzają.</p>
   <div class="steps" id="steps"></div>
 </div></section>
 
-<section class="band price" id="cennik"><div class="in">
-  <h2>Wybierz pakiet. Resztą zajmiemy się my.</h2>
+<section class="band price dz" id="cennik"><div class="in">
+  <div class="eyebrow">Cennik</div>
+  <h2>Wybierz pakiet. <b>Resztą zajmiemy się my.</b></h2>
   <p class="lead">Kliknij pakiet, który pasuje do Twojej firmy. Płacisz raz za wdrożenie i co miesiąc za opiekę: poprawki, nowe wzory dokumentów, zmiany w przepisach i KSeF. Ceny netto.</p>
   <div class="plans" id="plans" role="radiogroup" aria-label="Wybierz pakiet"></div>
   <div class="chosen"><span id="chosenTxt"></span><a class="btn pri" href="#kontakt" id="chosenBtn">Chcę ten pakiet</a></div>
@@ -3068,6 +3170,11 @@ if(c3&&c2){const x3=c3.getContext('2d');let VW=0,VH=0,q=[],lastSY=scrollY;
   requestAnimationFrame(tick)}
  requestAnimationFrame(tick)}
 })();
+</script>
+<script id="dz-js">
+(()=>{const nav=document.querySelector('nav');const setH=()=>document.documentElement.style.setProperty('--navh',nav.offsetHeight+'px');if(nav){setH();new ResizeObserver(setH).observe(nav)}
+const fill=r=>r.style.setProperty('--p',((r.value-r.min)/(r.max-r.min)*100)+'%');
+document.querySelectorAll('#kalkulator input[type=range]').forEach(r=>{fill(r);r.addEventListener('input',()=>fill(r))})})();
 </script>
 </body>
 </html>
