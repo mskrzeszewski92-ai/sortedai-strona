@@ -908,7 +908,11 @@ html{scrollbar-color:#24527e #061829;scrollbar-width:thin}
 <style id="hflow-css">
 #top{position:relative;overflow:hidden;isolation:isolate}
 #top>.in{position:relative;z-index:1}
-#hflow{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;-webkit-mask-image:linear-gradient(100deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.8) 45%,#000 75%);mask-image:linear-gradient(100deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.8) 45%,#000 75%)}
+#top{background:linear-gradient(180deg,transparent 45%,#061a2f 100%),radial-gradient(900px 500px at 85% 0%,#14497a 0%,transparent 70%),var(--sea)}
+#jak-to-dziala{background:radial-gradient(900px 600px at 85% 55%,rgba(20,73,122,.55) 0%,transparent 70%),#061a2f}
+#top::before{background-position:left bottom;-webkit-mask-image:linear-gradient(#000,#000);mask-image:linear-gradient(#000,#000)}
+#jak-to-dziala::before{background-position:left top;-webkit-mask-image:linear-gradient(#000 0,#000 55%,transparent 100%);mask-image:linear-gradient(#000 0,#000 55%,transparent 100%)}
+#hflow{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;-webkit-mask-image:linear-gradient(100deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.8) 45%,#000 75%),linear-gradient(#000 70%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(100deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.8) 45%,#000 75%),linear-gradient(#000 70%,transparent 100%);mask-composite:intersect}
 </style>
 </head>
 <body>
