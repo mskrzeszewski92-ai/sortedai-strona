@@ -3423,22 +3423,25 @@ document.getElementById('burger').addEventListener('click',()=>{const o=nav.clas
 }
 </script>
 <script id="hflow-js">
-/* Gwiazdy i spadające gwiazdy (06, seria 4): migoczące gwiazdy przyklejone do strony + co kilka sekund spadająca gwiazda */
+/* Żywe brzegi kratki (04, seria 4): kratka świeci przy lewym i prawym brzegu, pojedyncze pola zapalają się i gasną; środek czysty */
 (()=>{const c=document.getElementById('hflow3');if(!c)return;document.body.prepend(c);const x=c.getContext('2d');
-const T=[45,212,191],L=[163,230,53],rg=(k,a)=>`rgba(${k[0]},${k[1]},${k[2]},${a.toFixed(3)})`;
+const T=[45,212,191],L=[163,230,53],rg=(k,a)=>`rgba(${k[0]},${k[1]},${k[2]},${a.toFixed(3)})`,G=24;
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;let W=0,H=0,D=1,t=0,last=performance.now();
 const fit=()=>{W=innerWidth;H=innerHeight;D=Math.min(2,devicePixelRatio||1);c.width=Math.round(W*D);c.height=Math.round(H*D);x.setTransform(D,0,0,D,0,0)};addEventListener('resize',fit);fit();
-const sd=k=>{const v=Math.sin(k*127.1+7.7)*43758.5;return v-Math.floor(v)};const TILE=900,TC=new Map();
-const tile=k=>{if(!TC.has(k)){const n=Math.round((W<700?28:55)*(.7+.6*sd(k*3.1)));TC.set(k,[...Array(n)].map((_,i)=>{const q=k*997+i;return {x:sd(q),y:sd(q+.31),r:.45+sd(q+.57)*1.2,p:sd(q+.73)*50,s:.4+sd(q+.91)*1.1}}))}return TC.get(k)};
-addEventListener('resize',()=>TC.clear());
-let M=[];
+// wyrównanie do kratki sekcji (kratka w CSS zaczyna się od górnej krawędzi każdej sekcji)
+let AN=[0],chk=0;const scan=()=>{AN=[0];document.querySelectorAll('section.dz,#kontakt,#jak-to-dziala,#top,main#brv,main#rzv,main#stv').forEach(e=>{const r=e.getBoundingClientRect();if(r.height>0)AN.push(r.top+scrollY)});AN.sort((a,b)=>a-b)};
+const base=py=>{let o=0;for(const a of AN){if(a<=py)o=a;else break}return o};
+let C=[];
 function f(now){const dt=Math.min(.05,(now-last)/1000)*(RM?.2:1);last=now;
- if(!document.hidden){t+=dt;const sy=scrollY;x.clearRect(0,0,W,H);
-  for(let k=Math.floor(sy/TILE);k<=Math.floor((sy+H)/TILE);k++)for(const s of tile(k)){const X=s.x*W,Y=k*TILE+s.y*TILE-sy;if(Y<-5||Y>H+5)continue;const b=(.5+.5*Math.sin(t*s.s+s.p))**6;
-   x.fillStyle=`rgba(220,240,255,${(.14+.6*b).toFixed(3)})`;x.beginPath();x.arc(X,Y,s.r+b*.7,0,6.2832);x.fill();
-   if(b>.75){const g=x.createRadialGradient(X,Y,0,X,Y,7);g.addColorStop(0,rg(s.p>40?L:T,.35*b));g.addColorStop(1,rg(T,0));x.fillStyle=g;x.fillRect(X-7,Y-7,14,14)}}
-  if(!RM&&Math.random()<dt*.35)M.push({x:W*(.35+Math.random()*.8),y:H*Math.random()*.35-10,l:0,v:520+Math.random()*320,len:110+Math.random()*90,c:Math.random()<.4?L:T});
-  M=M.filter(m=>(m.l+=dt)<1.3);for(const m of M){const X=m.x-m.l*m.v,Y=m.y+m.l*m.v*.45,a=.75*(1-m.l/1.3),dx=m.len,dy=m.len*.45,g=x.createLinearGradient(X+dx,Y-dy,X,Y);g.addColorStop(0,rg(T,0));g.addColorStop(1,rg(m.c,a));x.strokeStyle=g;x.lineWidth=1.4;x.beginPath();x.moveTo(X+dx,Y-dy);x.lineTo(X,Y);x.stroke();x.fillStyle=`rgba(240,255,250,${a.toFixed(3)})`;x.beginPath();x.arc(X,Y,1.4,0,6.2832);x.fill()}}
+ if(!document.hidden){t+=dt;if((chk-=dt)<=0){scan();chk=2}const sy=scrollY,bw=W<700?48:Math.min(260,W*.17);x.clearRect(0,0,W,H);
+  // świecąca kratka przy brzegach (gaśnie ku środkowi)
+  for(const side of [0,1]){const g=x.createLinearGradient(side?W:0,0,side?W-bw:bw,0);g.addColorStop(0,rg(T,.16));g.addColorStop(1,rg(T,0));x.strokeStyle=g;x.lineWidth=1;x.beginPath();
+   for(let X=.5;X<W;X+=G){if(side?X<W-bw:X>bw)continue;x.moveTo(X,0);x.lineTo(X,H)}
+   let py=sy;while(py<sy+H){const o=base(py),Y=o+Math.ceil((py-o)/G)*G;const nxt=AN.find(a=>a>py)||1e9;for(let yy=Y;yy<Math.min(nxt,sy+H+1);yy+=G){const v=yy-sy+.5;x.moveTo(side?W-bw:0,v);x.lineTo(side?W:bw,v)}py=nxt}
+   x.stroke();const gl=x.createLinearGradient(side?W:0,0,side?W-bw*.8:bw*.8,0);gl.addColorStop(0,rg(T,.07));gl.addColorStop(1,rg(T,0));x.fillStyle=gl;x.fillRect(side?W-bw:0,0,bw,H)}
+  // zapalające się pola (przyklejone do strony)
+  if(Math.random()<dt*(W<700?5:12)){const side=Math.random()<.5,X=Math.floor((side?W-Math.random()*bw:Math.random()*bw)/G)*G,py=sy+Math.random()*H,o=base(py),Y=o+Math.floor((py-o)/G)*G;C.push({X,Y,a:0,c:Math.random()<.3?L:T})}
+  C=C.filter(q=>(q.a+=dt*.55)<1);for(const q of C){const Y=q.Y-sy;if(Y<-G||Y>H)continue;const e=q.X<W/2?1-q.X/bw:1-(W-q.X)/bw,b=Math.sin(q.a*Math.PI)*Math.max(.25,Math.min(1,e+.35));x.fillStyle=rg(q.c,.16*b);x.fillRect(q.X+1,Y+1,G-1,G-1);x.strokeStyle=rg(q.c,.55*b);x.strokeRect(q.X+.5,Y+.5,G,G)}}
  requestAnimationFrame(f)}
 requestAnimationFrame(f)})();
 </script>
