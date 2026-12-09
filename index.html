@@ -3420,16 +3420,20 @@ document.getElementById('burger').addEventListener('click',()=>{const o=nav.clas
 }
 </script>
 <script id="hflow-js">
-/* Wstęgi zorzy (propozycja 08 z serii 2) na wszystkich zakładkach */
+/* Wstęgi zorzy (08, seria 2): przypięte do stałych miejsc strony, kilka par na całej długości */
 (()=>{const c=document.getElementById('hflow3');if(!c)return;document.body.prepend(c);const x=c.getContext('2d');
 const T=[45,212,191],L=[163,230,53],rgba=(k,a)=>`rgba(${k[0]},${k[1]},${k[2]},${a})`;
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;const S=.5;let W=0,H=0,t=0,last=performance.now();
 const fit=()=>{W=innerWidth;H=innerHeight;c.width=Math.round(W*S);c.height=Math.round(H*S);x.setTransform(S,0,0,S,0,0)};addEventListener('resize',fit);fit();
-const B=[[T,.34,.16,0],[L,.64,.11,2]];
+// stałe miejsca na stronie: co ok. 1100 px para wstęg o różnym położeniu i kolorze
+const STEP=1100,seed=k=>{const v=Math.sin(k*91.7)*43758.5;return v-Math.floor(v)};
+const band=k=>{const r=seed(k+1),r2=seed(k+7);return [[r<.5?T:L,k*STEP+STEP*(.2+.25*r),r<.5?.15:.11,k*1.7],[r2<.5?L:T,k*STEP+STEP*(.6+.25*r2),r2<.5?.1:.14,k*2.3+1]]};
 function f(now){const dt=Math.min(.05,(now-last)/1000)*(RM?.2:1);last=now;
- if(!document.hidden){t+=dt;const sp=scrollY*.0009;x.clearRect(0,0,W,H);
-  for(const [k,yy,a,ph] of B)for(let q=0;q<3;q++){x.beginPath();for(let X=0;X<=W+16;X+=16){const Y=H*yy+Math.sin(X*.004+t*.25+ph+q*.4+sp)*40+Math.sin(X*.011-t*.18)*14+q*14;X?x.lineTo(X,Y):x.moveTo(X,Y)}
-   x.strokeStyle=rgba(k,a*(1-q*.3));x.lineWidth=18-q*5;x.stroke()}}
+ if(!document.hidden){t+=dt;const sy=scrollY;x.clearRect(0,0,W,H);
+  const k0=Math.max(0,Math.floor((sy-200)/STEP)),k1=Math.floor((sy+H+200)/STEP);
+  for(let k=k0;k<=k1;k++)for(const [col,py,a,ph] of band(k)){const yb=py-sy;if(yb<-150||yb>H+150)continue;
+   for(let q=0;q<3;q++){x.beginPath();for(let X=0;X<=W+16;X+=16){const Y=yb+Math.sin(X*.004+t*.25+ph+q*.4)*40+Math.sin(X*.011-t*.18+ph)*14+q*14;X?x.lineTo(X,Y):x.moveTo(X,Y)}
+    x.strokeStyle=rgba(col,a*(1-q*.3));x.lineWidth=18-q*5;x.stroke()}}}
  requestAnimationFrame(f)}
 requestAnimationFrame(f)})();
 </script>
