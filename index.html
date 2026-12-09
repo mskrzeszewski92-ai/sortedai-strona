@@ -1133,6 +1133,12 @@ main#brv,main#rzv,main#stv{margin-top:calc(-1 * var(--navh,62px));padding-top:va
 .links a.mcta{display:none}
 @media(max-width:700px){nav.open .links a.mcta{display:block}}
 </style>
+<style id="plan-css">
+.plan .kpi{display:inline-flex;align-self:flex-start;margin:10px 0 2px;padding:5px 11px;border-radius:999px;font:600 12.5px "JetBrains Mono",monospace;color:#5eead4;background:rgba(45,212,191,.1);border:1px solid rgba(45,212,191,.35)}
+.plan ul{align-content:start}
+.plan ul li b{color:#fff;font-weight:800}
+.plan>p{min-height:3.2em}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="srtG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2DD4BF"/><stop offset="1" stop-color="#A3E635"/></linearGradient><linearGradient id="srtGL" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0F766E"/><stop offset="1" stop-color="#4D7C0F"/></linearGradient></defs></svg>
@@ -2603,7 +2609,6 @@ document.querySelectorAll('[data-zw-go]').forEach(a=>a.addEventListener('click',
     <div class="eyebrow">Jak zacząć</div>
     <h1>Od jednej rozmowy do agenta, który <b>pracuje sam.</b></h1>
     <p class="hsub">Pięć kroków, zwykle 1–2 tygodnie. Przez cały czas pracujesz po staremu, a agent przejmuje zadania dopiero wtedy, gdy wyniki się zgadzają.</p>
-    <p class="msub">Agent AI przejmuje powtarzalną pracę: faktury, KSeF, maile, rezerwacje i magazyn. Ty tylko zatwierdzasz.</p>
       <div class="ctas"><a class="btn pri" href="#kontakt">Umów bezpłatną rozmowę</a><a class="btn sec" href="#cennik">Zobacz cennik</a></div>
   </div>
   <div class="st-road" id="sroad">
@@ -2639,6 +2644,7 @@ document.querySelectorAll('[data-zw-go]').forEach(a=>a.addEventListener('click',
     <div>
       <h1>Ty prowadzisz firmę. <b>Resztę robi AI.</b></h1>
       <p class="hsub">Wdrażamy agentów AI w firmach z każdej branży: w handlu, gastronomii, usługach i produkcji. Agent przejmuje powtarzalną pracę, od faktur i KSeF, przez rezerwacje i maile do klientów, po magazyn, koszty i wizytówkę w Google. Ty zatwierdzasz jednym kliknięciem i wracasz do tego, co ważne.</p>
+      <p class="msub">Agent AI przejmuje powtarzalną pracę: faktury, KSeF, maile, rezerwacje i magazyn. Ty tylko zatwierdzasz.</p>
       <div class="ctas"><a class="btn pri" href="#kontakt">Umów bezpłatną rozmowę</a><a class="btn sec" href="#kalkulator">Policz oszczędność</a></div>
       <div class="trust"><span>Bezpłatna rozmowa, 30 minut</span><span>Bez zobowiązań</span><span>Cena znana przed startem</span></div>
     </div>
@@ -3087,12 +3093,12 @@ const st=[
 $('steps').innerHTML=st.map(s=>`<div class="step"><svg viewBox="0 0 200 100" aria-hidden="true">${s[3]}</svg><div class="w">${s[0]}</div><h3>${s[1]}</h3><p>${s[2]}</p></div>`).join('');
 
 const pl=[
-['Start','<small>od </small><b>6 900</b> zł','+ 590 zł / mies.','Szybki start: koniec z ręcznym przepisywaniem faktur.',['Faktury z KSeF 2.0 z kontrolą i alertami','Faktury zakupu i sprzedaży w ERP','Stany magazynowe od ręki','Szkolenie zespołu (1 dzień)']],
-['Firma','<small>od </small><b>14 900</b> zł','+ 1 290 zł / mies.','Cały back-office: od zamówienia do pieniędzy na koncie.',['Wszystko z pakietu Start','Zamówienia, partie i zlecenia do magazynu','Wpłaty i rozrachunki','Wezwania do zapłaty w PDF','Szkolenie zespołu (2 dni)'],'Najczęściej wybierany'],
-['Firma Pro','<small>od </small><b>26 900</b> zł','+ 2 290 zł / mies.','Back-office, sklep i marketing w jednych rękach.',['Wszystko z pakietu Firma','Nowe produkty w sklepie','Opisy i karty produktów','Grafiki i banery w stylu marki','Priorytetowe wsparcie']],
-['Na miarę','<b>Wycena</b>','po bezpłatnej rozmowie','Agent zbudowany pod Twój proces, bez kompromisów.',['Dowolne procesy i integracje','Raporty, oferty, reklamacje, CRM','Dowolna liczba agentów i stanowisk','Opiekun wdrożenia na wyłączność']]];
+['Start','<small>od </small><b>6 900</b> zł','+ 590 zł / mies.','Pierwszy agent AI w firmie. Jeden obszar pracy przestaje wymagać Twojej uwagi.',['<b>do 3 procesów</b> zautomatyzowanych od początku do końca','<b>1 agent AI</b> nauczony Twoich programów, wzorów i kontrahentów','Integracja z <b>2 systemami</b>, np. pocztą i programem księgowo-magazynowym','Alerty tylko wtedy, gdy coś wymaga Twojej decyzji','Opieka i poprawki, odpowiedź w <b>1 dzień roboczy</b>'],'','1 agent · do 3 procesów'],
+['Firma','<small>od </small><b>14 900</b> zł','+ 1 290 zł / mies.','Zaplecze firmy pracuje samo: sprzedaż, zakupy i finanse. Ty tylko zatwierdzasz.',['<b>do 8 procesów</b> w 3 obszarach: sprzedaż, zakupy, finanse','<b>2 agentów AI</b> z podziałem ról, np. obsługa klienta i dokumenty','Integracja z <b>maks. 5 systemami</b>: ERP, KSeF, poczta, sklep, arkusze','Poranny raport dla właściciela i lista spraw do akceptacji','<b>2 nowe automatyzacje co kwartał</b> w ramach abonamentu','Wsparcie priorytetowe, odpowiedź w <b>4 godziny robocze</b>'],'Najczęściej wybierany','2 agentów · do 8 procesów'],
+['Firma Pro','<small>od </small><b>26 900</b> zł','+ 2 290 zł / mies.','Agent AI w każdym dziale: od zapytania klienta, przez dokumenty, po sklep i marketing.',['<b>do 15 procesów</b> w całej firmie','<b>do 4 agentów AI</b>: sprzedaż, obsługa klienta, dokumenty, marketing','Integracja z <b>dowolną liczbą</b> standardowych systemów','Sklep i marketing: nowe produkty, opisy i posty gotowe do akceptacji','<b>1 nowa automatyzacja co miesiąc</b> w ramach abonamentu','Kwartalny przegląd z mapą kolejnych oszczędności','Dedykowany opiekun, odpowiedź w <b>2 godziny robocze</b>'],'','4 agentów · do 15 procesów'],
+['Na miarę','<b>Wycena</b>','po bezpłatnej rozmowie','Dla firm z wieloma oddziałami, nietypowymi systemami lub własnymi wymaganiami.',['<b>Bez limitu</b> procesów i agentów','Integracje z systemami branżowymi i przez API','Wdrożenie etapami, z harmonogramem i umową serwisową (SLA)','Comiesięczne spotkanie z opiekunem i raport efektów'],'','bez limitu']];
 const ck='<span class="chk"><svg viewBox="0 0 14 14"><path d="M2 7l3.5 3.5L12 3" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg></span>';
-$('plans').innerHTML=pl.map((p,i)=>`<button type="button" class="plan" role="radio" aria-checked="false" data-i="${i}">${p[5]?`<span class="tag">${p[5]}</span>`:''}${ck}<h3>${p[0]}</h3><div class="amt">${p[1]}</div><div class="sub">${p[2]}</div><p>${p[3]}</p><ul>${p[4].map(x=>`<li>${x}</li>`).join('')}</ul><span class="pick">Wybieram</span></button>`).join('');
+$('plans').innerHTML=pl.map((p,i)=>`<button type="button" class="plan" role="radio" aria-checked="false" data-i="${i}">${p[5]?`<span class="tag">${p[5]}</span>`:''}${ck}<h3>${p[0]}</h3><div class="amt">${p[1]}</div><div class="sub">${p[2]}</div>${p[6]?`<div class="kpi">${p[6]}</div>`:''}<p>${p[3]}</p><ul>${p[4].map(x=>`<li>${x}</li>`).join('')}</ul><span class="pick">Wybieram</span></button>`).join('');
 const cards=[...$('plans').children];
 const pick=i=>{cards.forEach((c,j)=>{c.setAttribute('aria-checked',j===i);c.tabIndex=j===i?0:-1;c.querySelector('.pick').textContent=j===i?'Wybrany':'Wybieram'});
   const p=pl[i];$('chosenTxt').innerHTML=`Wybrany pakiet: <b>${p[0]}</b> · ${p[1].replace(/<[^>]+>/g,'')} ${p[2]}`;$('fpk').value=p[0];$('chosenBtn').textContent=i===3?'Umów rozmowę o wycenę':'Chcę pakiet '+p[0];};
@@ -3123,7 +3129,7 @@ const fq=[
 ['Ile trwa wdrożenie?','Zwykle 1–2 tygodnie od audytu do pracy na co dzień. Pakiet Start bywa gotowy w kilka dni.'],
 ['Czy moi pracownicy sobie poradzą?','Tak. Asystenta obsługuje się zwykłymi poleceniami po polsku, np. „wystaw fakturę dla klienta z tego maila”. W cenie jest szkolenie zespołu.'],
 ['Co z bezpieczeństwem danych i RODO?','Podpisujemy umowę powierzenia przetwarzania danych. Asystent pracuje na Twoim komputerze i Twoich kontach, a dostęp ma tylko do tego, co ustalimy.'],
-['Co obejmuje abonament?','Utrzymanie i poprawki, dostosowanie do zmian w KSeF i przepisach, nowe wzory dokumentów oraz pomoc, gdy coś nie działa. Licencja narzędzia AI jest płatna osobno, u dostawcy.'],
+['Co obejmuje abonament?','Stały nadzór nad agentami, poprawki i dostosowanie do zmian w KSeF i przepisach, nowe wzory dokumentów oraz rozwój: w pakietach Firma i Firma Pro dodajemy nowe automatyzacje w ramach abonamentu. Licencja narzędzia AI jest płatna osobno, u dostawcy.'],
 ['Czy mogę zacząć od jednego modułu?','Tak. Wiele firm zaczyna od faktur z KSeF, a kolejne moduły dokłada później. Cena wdrożenia zależy od liczby modułów.']];
 $('faqs').innerHTML=fq.map((q,i)=>`<details${i?'':' open'}><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('');
 
