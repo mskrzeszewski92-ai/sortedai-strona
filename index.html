@@ -1033,6 +1033,37 @@ nav{background:rgba(6,26,47,.42);background-image:none;-webkit-backdrop-filter:b
 main#brv,main#rzv,main#stv{margin-top:calc(-1 * var(--navh,62px));padding-top:var(--navh,62px);background:#061a2f}
 #home>#top{margin-top:calc(-1 * var(--navh,62px));padding-top:calc(var(--navh,62px) + clamp(44px,6vw,92px))}
 </style>
+<style id="form-css">
+/* Formularz kontaktowy w stylu strony */
+#kontakt h2{color:#fff;font-weight:300;font-size:clamp(32px,4.2vw,54px);line-height:1.06;letter-spacing:-.035em}
+#kontakt .contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:26px;font-size:17px}
+#kontakt .cc{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:16px;text-decoration:none;color:#fff;font-weight:700;background:linear-gradient(160deg,#0d2f50,#0a2540 60%,#08203a);border:1.5px solid #1f4a75;transition:border-color .2s,transform .2s,box-shadow .2s}
+#kontakt .cc:hover{border-color:#2DD4BF;transform:translateY(-2px);box-shadow:0 14px 34px -18px #2DD4BF}
+#kontakt .cc i{flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;color:#061a2f;background:linear-gradient(135deg,#2DD4BF,#A3E635)}
+#kontakt .cc span{display:grid;line-height:1.25;overflow-wrap:anywhere}#kontakt .cc small{font:600 11.5px "JetBrains Mono",monospace;color:#5eead4;letter-spacing:.06em;text-transform:uppercase}
+#kontakt .csteps{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:10px}
+#kontakt .csteps li{display:flex;gap:12px;align-items:center;color:#c9dbeb;font-size:16px}
+#kontakt .csteps b{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:600 13px "JetBrains Mono",monospace;color:#2DD4BF;border:1.5px solid #2DD4BF55;background:#2dd4bf12}
+#kontakt form{position:relative;isolation:isolate;background:linear-gradient(165deg,rgba(14,51,85,.92),rgba(8,32,58,.95));color:#eaf4ff;border-radius:24px;padding:28px;gap:16px;border:1.5px solid transparent;
+ background-clip:padding-box;box-shadow:0 30px 80px -40px #000,0 0 0 1px rgba(45,212,191,.08) inset;backdrop-filter:blur(6px)}
+#kontakt form::before{content:"";position:absolute;inset:-1.5px;border-radius:25px;padding:1.5px;z-index:-1;background:linear-gradient(140deg,#2DD4BF,#1f4a75 35%,#1f4a75 65%,#A3E635);
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+#kontakt form::after{content:"";position:absolute;right:-60px;top:-60px;width:240px;height:240px;border-radius:50%;z-index:-1;background:radial-gradient(closest-side,rgba(45,212,191,.16),transparent);pointer-events:none}
+#kontakt .fhd{display:flex;align-items:center;gap:14px;padding-bottom:16px;margin-bottom:2px;border-bottom:1px solid #1f4a75}
+#kontakt .fhd svg{flex:none;color:#eaf4ff;filter:drop-shadow(0 0 10px #2DD4BF66)}
+#kontakt .fhd b{display:block;font-size:19px;color:#fff}#kontakt .fhd span{font:500 12.5px "JetBrains Mono",monospace;color:#5eead4}
+#kontakt form label{font:600 12px "JetBrains Mono",monospace;letter-spacing:.05em;text-transform:uppercase;color:#8fb3d3;gap:8px}
+#kontakt form input,#kontakt form textarea,#kontakt form select{font:16px "Hanken Grotesk",sans-serif;text-transform:none;letter-spacing:0;color:#fff;background:#061a2f;border:1.5px solid #1f4a75;border-radius:12px;padding:13px 14px;transition:border-color .2s,box-shadow .2s,background .2s}
+#kontakt form textarea{resize:vertical;min-height:92px}
+#kontakt form ::placeholder{color:#5f7f9e}
+#kontakt form input:hover,#kontakt form textarea:hover,#kontakt form select:hover{border-color:#2b6194}
+#kontakt form input:focus,#kontakt form textarea:focus,#kontakt form select:focus{outline:none;border-color:#2DD4BF;background:#07213a;box-shadow:0 0 0 4px rgba(45,212,191,.15)}
+#kontakt form select{-webkit-appearance:none;appearance:none;padding-right:40px;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%232DD4BF' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+#kontakt form select option{background:#0a2540;color:#fff}
+#kontakt form .btn.pri{width:100%;justify-content:center;padding:16px 20px;font-size:17px;border-radius:14px;margin-top:4px}
+#kontakt .okm{background:#0b2f3d;border:1.5px solid #2DD4BF66;color:#d9fbf3}
+@media(max-width:700px){#kontakt form{padding:20px}#kontakt .fhd b{font-size:17px}}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="srtG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2DD4BF"/><stop offset="1" stop-color="#A3E635"/></linearGradient><linearGradient id="srtGL" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0F766E"/><stop offset="1" stop-color="#4D7C0F"/></linearGradient></defs></svg>
@@ -2762,12 +2793,14 @@ document.querySelectorAll('[data-zw-go]').forEach(a=>a.addEventListener('click',
     <h2>Pokaż nam swój proces, a pokażemy Ci, jak obsłuży go AI</h2>
     <p class="lead">30 minut przez telefon lub wideo. Powiesz, co zabiera najwięcej czasu, a my powiemy szczerze, co da się zautomatyzować i ile to kosztuje. Bez zobowiązań.</p>
     <div class="contact">
-      <div><b>Telefon:</b> <a href="tel:+48555123456" style="white-space:nowrap">+48 555 123 456</a></div>
-      <div><b>E-mail:</b> <a href="mailto:kontakt@sortedai.pl">kontakt@sortedai.pl</a></div>
+      <a class="cc" href="tel:+48555123456"><i><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></i><span><small>Telefon</small>+48 555 123 456</span></a>
+      <a class="cc" href="mailto:kontakt@sortedai.pl"><i><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></i><span><small>E-mail</small>kontakt@sortedai.pl</span></a>
     </div>
+    <ul class="csteps"><li><b>1</b>Rozmowa: mówisz, co zabiera najwięcej czasu</li><li><b>2</b>Wycena: konkretny zakres i cena przed startem</li><li><b>3</b>Wdrożenie: agent działa po 1–2 tygodniach</li></ul>
     <p class="note" style="color:#a9c3dc">Nazwa marki, telefon i adres e-mail na tej stronie są przykładowe.</p>
   </div>
   <form id="f" novalidate>
+    <div class="fhd"><svg width="40" height="40" viewBox="0 0 48 48" aria-hidden="true" class="lgm lgspin"><path d="M24 16a8 8 0 1 1 0 16a8 8 0 1 1 0-16z" fill="none" stroke="currentColor" stroke-opacity=".55" stroke-width="1.5"/><g class="la"><path d="M24 6a18 18 0 1 1-15.6 9" fill="none" stroke="url(#srtG)" stroke-width="3" stroke-linecap="round"/><circle cx="8.4" cy="15" r="4" fill="url(#srtG)"/></g><circle cx="24" cy="24" r="3" fill="url(#srtG)"/></svg><div><b>Zgłoszenie na bezpłatną rozmowę</b><span>30 minut · telefon lub wideo · bez zobowiązań</span></div></div>
     <div class="two">
       <label for="fn">Imię i nazwisko<input id="fn" autocomplete="name" required></label>
       <label for="ff">Firma<input id="ff" autocomplete="organization"></label>
