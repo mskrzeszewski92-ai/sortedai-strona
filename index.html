@@ -3423,22 +3423,22 @@ document.getElementById('burger').addEventListener('click',()=>{const o=nav.clas
 }
 </script>
 <script id="hflow-js">
-/* Reflektor z kurzem (15, seria 4): na początku każdej sekcji z góry pada stożek światła z drobinkami kurzu; stałe miejsca na stronie */
+/* Gwiazdy i spadające gwiazdy (06, seria 4): migoczące gwiazdy przyklejone do strony + co kilka sekund spadająca gwiazda */
 (()=>{const c=document.getElementById('hflow3');if(!c)return;document.body.prepend(c);const x=c.getContext('2d');
 const T=[45,212,191],L=[163,230,53],rg=(k,a)=>`rgba(${k[0]},${k[1]},${k[2]},${a.toFixed(3)})`;
-const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;const S=.6;let W=0,H=0,t=0,last=performance.now();
-const fit=()=>{W=innerWidth;H=innerHeight;c.width=Math.round(W*S);c.height=Math.round(H*S);x.setTransform(S,0,0,S,0,0)};addEventListener('resize',fit);fit();
-const sd=k=>{const v=Math.sin(k*127.1+7.7)*43758.5;return v-Math.floor(v)};
-let A=[],chk=0;
-// kotwice: górne krawędzie widocznych, wysokich sekcji (bez paska menu)
-const scan=()=>{const out=[];let k=0;document.querySelectorAll('body section, main#brv, main#rzv, main#stv, #top').forEach(e=>{const r=e.getBoundingClientRect();if(r.height<380||r.width<300)return;const top=r.top+scrollY;if(out.some(o=>Math.abs(o.top-top)<300))return;k++;out.push({top,h:Math.min(r.height,1000),k})});
- A=out.map(o=>{const r=sd(o.k),r2=sd(o.k+31);return {...o,fx:.52+.36*r,sw:.2+.12*r2,ph:r*20,D:[...Array(46)].map((_,i)=>({u:sd(o.k*50+i)*2-1,v:sd(o.k*50+i+.5),s:.02+sd(o.k*50+i+.3)*.05,p:sd(o.k*50+i+.7)*9}))}})};
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;let W=0,H=0,D=1,t=0,last=performance.now();
+const fit=()=>{W=innerWidth;H=innerHeight;D=Math.min(2,devicePixelRatio||1);c.width=Math.round(W*D);c.height=Math.round(H*D);x.setTransform(D,0,0,D,0,0)};addEventListener('resize',fit);fit();
+const sd=k=>{const v=Math.sin(k*127.1+7.7)*43758.5;return v-Math.floor(v)};const TILE=900,TC=new Map();
+const tile=k=>{if(!TC.has(k)){const n=Math.round((W<700?28:55)*(.7+.6*sd(k*3.1)));TC.set(k,[...Array(n)].map((_,i)=>{const q=k*997+i;return {x:sd(q),y:sd(q+.31),r:.45+sd(q+.57)*1.2,p:sd(q+.73)*50,s:.4+sd(q+.91)*1.1}}))}return TC.get(k)};
+addEventListener('resize',()=>TC.clear());
+let M=[];
 function f(now){const dt=Math.min(.05,(now-last)/1000)*(RM?.2:1);last=now;
- if(!document.hidden){t+=dt;if((chk-=dt)<=0){scan();chk=2}const sy=scrollY,mob=W<700;x.clearRect(0,0,W,H);
-  for(const a of A){const top=a.top-sy;if(top>H||top+a.h<0)continue;const cx=W*(mob?.5+.3*(a.fx-.7):a.fx)+W*.06*Math.sin(t*.22+a.ph),sp=W*a.sw*(mob?1.4:1),hh=a.h;
-   const g=x.createLinearGradient(0,top,0,top+hh);g.addColorStop(0,rg(T,.3));g.addColorStop(.6,rg(T,.1));g.addColorStop(1,rg(T,0));x.fillStyle=g;x.beginPath();x.moveTo(cx-30,top);x.lineTo(cx+30,top);x.lineTo(cx+sp,top+hh);x.lineTo(cx-sp,top+hh);x.closePath();x.filter='blur(24px)';x.fill();x.filter='none';
-   const gl=x.createRadialGradient(cx,top,0,cx,top,120);gl.addColorStop(0,rg(T,.3));gl.addColorStop(1,rg(T,0));x.fillStyle=gl;x.fillRect(cx-120,top-120,240,240);
-   for(const d of a.D){d.v=(d.v+d.s*dt*.5)%1;const Y=top+d.v*hh*.9,X=cx+d.u*(30+(sp-30)*d.v)*.85+Math.sin(t+d.p)*8,al=(1-d.v)*(.35+.35*Math.sin(t*2+d.p));if(al<=0)continue;x.fillStyle=(d.p>7?rg(L,al):`rgba(220,250,245,${al.toFixed(3)})`);x.fillRect(X,Y,2,2)}}}
+ if(!document.hidden){t+=dt;const sy=scrollY;x.clearRect(0,0,W,H);
+  for(let k=Math.floor(sy/TILE);k<=Math.floor((sy+H)/TILE);k++)for(const s of tile(k)){const X=s.x*W,Y=k*TILE+s.y*TILE-sy;if(Y<-5||Y>H+5)continue;const b=(.5+.5*Math.sin(t*s.s+s.p))**6;
+   x.fillStyle=`rgba(220,240,255,${(.14+.6*b).toFixed(3)})`;x.beginPath();x.arc(X,Y,s.r+b*.7,0,6.2832);x.fill();
+   if(b>.75){const g=x.createRadialGradient(X,Y,0,X,Y,7);g.addColorStop(0,rg(s.p>40?L:T,.35*b));g.addColorStop(1,rg(T,0));x.fillStyle=g;x.fillRect(X-7,Y-7,14,14)}}
+  if(!RM&&Math.random()<dt*.35)M.push({x:W*(.35+Math.random()*.8),y:H*Math.random()*.35-10,l:0,v:520+Math.random()*320,len:110+Math.random()*90,c:Math.random()<.4?L:T});
+  M=M.filter(m=>(m.l+=dt)<1.3);for(const m of M){const X=m.x-m.l*m.v,Y=m.y+m.l*m.v*.45,a=.75*(1-m.l/1.3),dx=m.len,dy=m.len*.45,g=x.createLinearGradient(X+dx,Y-dy,X,Y);g.addColorStop(0,rg(T,0));g.addColorStop(1,rg(m.c,a));x.strokeStyle=g;x.lineWidth=1.4;x.beginPath();x.moveTo(X+dx,Y-dy);x.lineTo(X,Y);x.stroke();x.fillStyle=`rgba(240,255,250,${a.toFixed(3)})`;x.beginPath();x.arc(X,Y,1.4,0,6.2832);x.fill()}}
  requestAnimationFrame(f)}
 requestAnimationFrame(f)})();
 </script>
