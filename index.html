@@ -3420,21 +3420,24 @@ document.getElementById('burger').addEventListener('click',()=>{const o=nav.clas
 }
 </script>
 <script id="hflow-js">
-/* Zorza pionowa (02, seria 3): zasłony światła w stałych miejscach strony, co ok. 1100 px */
+/* Zorza pionowa (02, seria 3): zasłony światła rozrzucone losowo (stałe ziarno) w stałych miejscach strony */
 (()=>{const c=document.getElementById('hflow3');if(!c)return;document.body.prepend(c);const x=c.getContext('2d');
 const T=[45,212,191],L=[163,230,53];
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;const S=.5;let W=0,H=0,t=0,last=performance.now();
 const fit=()=>{W=innerWidth;H=innerHeight;c.width=Math.round(W*S);c.height=Math.round(H*S);x.setTransform(S,0,0,S,0,0)};addEventListener('resize',fit);fit();
-const STEP=1100,seed=k=>{const v=Math.sin(k*91.7+3.1)*43758.5;return v-Math.floor(v)};
-// każda zasłona: początek i szerokość w poziomie (ułamek ekranu), wysokość i miejsce w pionie
-const cur=k=>{const r=seed(k),r2=seed(k+11),side=k%2?0:1;return {x0:side?.45+.15*r:.02+.1*r,w:.38+.15*r2,top:k*STEP+STEP*(.05+.3*r2),h:420+260*r,ph:k*1.9}};
+let sd=20261209;const rnd=()=>{sd=(sd*1664525+1013904223)>>>0;return sd/4294967296};
+// lista zasłon budowana po kolei w dół strony: losowe odstępy, miejsce w poziomie, szerokość, wysokość, siła
+const CS=[];let yy=-150;
+const more=lim=>{while(yy<lim){yy+=220+rnd()*900;const w=.12+rnd()*.34,n=Math.round(10+w*55);
+ CS.push({top:yy,x0:-.05+rnd()*(1.05-w*.6),w,h:300+rnd()*560,a:.06+rnd()*.07,n,ph:rnd()*40,sp:.6+rnd()*.8,sk:(rnd()-.5)*.5,lime:rnd()<.35?3+Math.floor(rnd()*4):99});}};
 function f(now){const dt=Math.min(.05,(now-last)/1000)*(RM?.2:1);last=now;
- if(!document.hidden){t+=dt;const sy=scrollY;x.clearRect(0,0,W,H);
-  const k0=Math.max(0,Math.floor((sy-1000)/STEP)),k1=Math.floor((sy+H+200)/STEP);
-  for(let k=k0;k<=k1;k++){const C=cur(k),top=C.top-sy;if(top>H+50||top+C.h*1.6<-50)continue;
-   for(let i=0;i<26;i++){const u=i/26,X=W*(C.x0+u*C.w)+Math.sin(t*.3+i*.5+C.ph)*30,h=C.h*(.6+.6*(.5+.5*Math.sin(t*.4+i*.8+C.ph))),col=i%5==0?L:T;
-    const g=x.createLinearGradient(0,top,0,top+h);g.addColorStop(0,`rgba(${col},0)`.replace('rgba(','rgba(').replace(`${col}`,col.join(',')));
-    g.addColorStop(0,`rgba(${col.join(',')},0)`);g.addColorStop(.4,`rgba(${col.join(',')},.11)`);g.addColorStop(1,`rgba(${col.join(',')},0)`);x.fillStyle=g;x.fillRect(X,top,22,h)}}}
+ if(!document.hidden){t+=dt;const sy=scrollY;x.clearRect(0,0,W,H);more(sy+H+1200);
+  for(const C of CS){const top=C.top-sy;if(top>H+50||top+C.h*1.3<-50)continue;
+   for(let i=0;i<C.n;i++){const u=i/C.n,X=W*(C.x0+u*C.w)+Math.sin(t*.3*C.sp+i*.5+C.ph)*30+(top+C.h/2-H/2)*C.sk*.1,
+    hh=C.h*(.55+.6*(.5+.5*Math.sin(t*.4*C.sp+i*.8+C.ph))),off=C.h*.2*Math.sin(i*1.7+C.ph),col=(i%C.lime==0?L:T).join(','),
+    bell=Math.sin(Math.PI*(u+.5/C.n)),g=x.createLinearGradient(0,top+off,0,top+off+hh);
+    g.addColorStop(0,`rgba(${col},0)`);g.addColorStop(.4,`rgba(${col},${(C.a*(.4+.6*bell)).toFixed(3)})`);g.addColorStop(1,`rgba(${col},0)`);
+    x.fillStyle=g;x.fillRect(X,top+off,22,hh)}}}
  requestAnimationFrame(f)}
 requestAnimationFrame(f)})();
 </script>
