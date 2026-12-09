@@ -1,0 +1,3 @@
+Hanken Grotesk (c) The Hanken Grotesk Project Authors; Inter (c) The Inter Project Authors.
+Obie czcionki są udostępniane na licencji SIL Open Font License 1.1: https://openfontlicense.org
+Pliki pobrane z Google Fonts i hostowane lokalnie, żeby strony nie łączyły się z serwerami Google.
