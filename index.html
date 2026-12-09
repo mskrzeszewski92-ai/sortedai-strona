@@ -1125,7 +1125,9 @@ main#brv,main#rzv,main#stv,main#tcv,main#fqv{margin-top:calc(-1 * var(--navh,62p
  nav.open .links{position:fixed!important;top:var(--navh,64px);bottom:0;left:0;right:0;overflow:auto;padding:12px 24px 40px!important;background:rgba(6,26,47,.97)!important;backdrop-filter:blur(10px)}
  nav.open .links a{font-size:24px!important;font-weight:300!important;color:#fff!important;padding:16px 2px!important;border-bottom:1px solid #12355a}
  nav.open .links a.mcta{margin-top:22px;border:0;text-align:center;border-radius:14px;font-weight:800!important;font-size:18px!important;color:#04121f!important;background:linear-gradient(100deg,#2DD4BF,#A3E635)}
- body.mnav{overflow:hidden}
+ html.mnav{overflow:hidden}
+ html.mnav .mbar,html.mnav .mtop{display:none!important}
+ nav.open{position:fixed!important;top:0;left:0;right:0}
  html,body{overflow-x:clip;max-width:100%}
  .mbar{box-sizing:border-box;width:100%;max-width:100vw}
  .mbar .btn{flex:1 1 0!important;min-width:0!important;white-space:nowrap;padding-left:8px!important;padding-right:8px!important;justify-content:center}
@@ -3594,7 +3596,7 @@ const top=document.createElement('button');top.className='mtop';top.setAttribute
 let down=false;function upd(){const hide=kin||down;if(bar)bar.classList.toggle('mhide',hide);top.classList.toggle('low',hide);top.classList.toggle('on',scrollY>1400)}
 addEventListener('scroll',()=>{const y=scrollY;if(Math.abs(y-ly)>8){down=y>ly&&y>300;ly=y}upd()},{passive:true});upd();
 // menu pełnoekranowe: blokada przewijania i zamykanie po kliknięciu
-const nav=document.querySelector('nav');if(nav){new MutationObserver(()=>document.body.classList.toggle('mnav',nav.classList.contains('open'))).observe(nav,{attributes:true,attributeFilter:['class']});
+const nav=document.querySelector('nav');if(nav){new MutationObserver(()=>document.documentElement.classList.toggle('mnav',nav.classList.contains('open'))).observe(nav,{attributes:true,attributeFilter:['class']});
  nav.querySelectorAll('.links a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');document.getElementById('burger').setAttribute('aria-expanded','false')}))}
 })();
 </script>
