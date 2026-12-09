@@ -1073,6 +1073,66 @@ main#brv,main#rzv,main#stv{margin-top:calc(-1 * var(--navh,62px));padding-top:va
 .plan[aria-checked=true]{border-color:#2DD4BF!important}
 .plan[aria-checked=true] .chk{background:#2DD4BF!important;border-color:#2DD4BF!important}
 </style>
+<style id="mob-css">
+/* ===== Wersja na telefon (≤700 px). Komputer bez zmian. ===== */
+.msub,.mfact,.mtop,.mdots,.mmore{display:none}
+@media(max-width:700px){
+ /* 4. jeden rytm */
+ .band{padding:56px 20px!important}
+ .band>.in>h2,.band>.in>div>h2,section.dz h2{font-size:31px!important;line-height:1.1!important;letter-spacing:-.03em}
+ .band .lead,.band>.in>.hsub{font-size:16px!important;line-height:1.55}
+ section.dz p,section.dz li,.band .lead,.faq p{font-size:max(15px,1em)}
+ .eyebrow,section.dz .eyebrow{font-size:12px!important}
+ /* 7. pierwszy ekran */
+ header .hsub{display:none}
+ header .msub{display:block;color:#c9dbeb;font-size:17px;line-height:1.5;margin:14px 0 0}
+ header h1{font-size:40px!important;line-height:1.04!important}
+ header .ctas{display:grid!important;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+ header .ctas .btn{width:100%;justify-content:center;padding:13px 10px;font-size:15px;min-height:50px;text-align:center}
+ header .trust{display:none!important}
+ header .facts{grid-template-columns:repeat(3,1fr)!important;gap:8px!important;margin-top:22px!important}
+ header .facts li{display:flex!important;flex-direction:column;align-items:flex-start;gap:4px!important;border:1.5px solid #1f4a75!important;border-radius:14px;padding:12px 10px!important;background:rgba(10,37,64,.6)}
+ header .facts li>span{display:none}
+ header .facts .mfact{display:block;font-size:13px;line-height:1.3;color:#a9c3dc}
+ header .facts b{font-size:22px!important;min-width:0!important}
+ /* 1. karuzele */
+ .mcar{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;overflow-x:auto!important;scroll-snap-type:x mandatory;gap:12px!important;margin-left:-20px!important;margin-right:-20px!important;padding:4px 20px 6px!important;scroll-padding:0 20px;scrollbar-width:none;-webkit-overflow-scrolling:touch;grid-template-columns:none!important}
+ .mcar::-webkit-scrollbar{display:none}
+ .mcar>*{flex:0 0 84%!important;max-width:84%!important;scroll-snap-align:center;margin:0!important;min-width:0}
+ #plans.mcar{padding-top:20px!important}
+ #srow.mcar>.cn{display:none!important}
+ #srow.mcar>.sc{opacity:1!important}
+ .mdots{display:flex;justify-content:center;gap:7px;margin:12px 0 0}
+ .mdots i{width:7px;height:7px;border-radius:7px;background:#23507c;transition:width .25s,background .25s}
+ .mdots i.on{width:20px;background:linear-gradient(90deg,#2DD4BF,#A3E635)}
+ /* 2. moduły w dwóch kolumnach */
+ #modgrid{grid-template-columns:1fr 1fr!important;gap:10px!important}
+ #modgrid .mod{padding:14px 12px!important;min-height:0!important;text-align:left}
+ #modgrid .mod svg{width:34px!important;height:34px!important;margin-bottom:6px}
+ #modgrid .mod h3{font-size:15px!important;line-height:1.25}
+ #modgrid .mod .gain{font-size:12.5px!important;line-height:1.3;margin-top:4px}
+ #modgrid .mod[aria-expanded=true]{grid-column:1/-1}
+ /* 3. chowanie */
+ .zw-tz .zw-f{display:none!important}
+ .zw-tz{padding-bottom:4px}
+ .trace.mhid pre{display:none}
+ .mmore{display:flex;width:100%;justify-content:center;align-items:center;gap:8px;margin-top:10px;padding:13px;border-radius:12px;border:1.5px solid #1f4a75;background:#0a2540;color:#5eead4;font:600 14px "JetBrains Mono",monospace;cursor:pointer}
+ /* 6. dolny pasek */
+ .mbar{padding:7px 10px calc(7px + env(safe-area-inset-bottom,0px))!important;transition:transform .3s ease}
+ .mbar .btn{min-height:42px!important;font-size:15px!important}
+ .mbar.mhide{transform:translateY(110%)}
+ /* 8. menu i do góry */
+ nav.open .links{position:fixed!important;top:var(--navh,64px);bottom:0;left:0;right:0;overflow:auto;padding:12px 24px 40px!important;background:rgba(6,26,47,.97)!important;backdrop-filter:blur(10px)}
+ nav.open .links a{font-size:24px!important;font-weight:300!important;color:#fff!important;padding:16px 2px!important;border-bottom:1px solid #12355a}
+ nav.open .links a.mcta{margin-top:22px;border:0;text-align:center;border-radius:14px;font-weight:800!important;font-size:18px!important;color:#04121f!important;background:linear-gradient(100deg,#2DD4BF,#A3E635)}
+ body.mnav{overflow:hidden}
+ .mtop{display:grid;place-items:center;position:fixed;right:14px;bottom:76px;z-index:29;width:44px;height:44px;border-radius:50%;border:1.5px solid #2b5a88;background:rgba(6,26,47,.85);backdrop-filter:blur(6px);color:#5eead4;opacity:0;pointer-events:none;transition:opacity .3s,bottom .3s}
+ .mtop.on{opacity:1;pointer-events:auto}
+ .mtop.low{bottom:16px}
+}
+.links a.mcta{display:none}
+@media(max-width:700px){nav.open .links a.mcta{display:block}}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="srtG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2DD4BF"/><stop offset="1" stop-color="#A3E635"/></linearGradient><linearGradient id="srtGL" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0F766E"/><stop offset="1" stop-color="#4D7C0F"/></linearGradient></defs></svg>
@@ -1084,7 +1144,7 @@ main#brv,main#rzv,main#stv{margin-top:calc(-1 * var(--navh,62px));padding-top:va
     <span class="lgr"><svg width="38" height="38" viewBox="0 0 48 48" aria-hidden="true" class="lgm lgspin" style="filter:drop-shadow(0 0 10px #2DD4BF66)"><path d="M24 16a8 8 0 1 1 0 16a8 8 0 1 1 0-16z" fill="none" stroke="currentColor" stroke-opacity=".55" stroke-width="1.5"/><g class="la"><path d="M24 6a18 18 0 1 1-15.6 9" fill="none" stroke="url(#srtG)" stroke-width="3" stroke-linecap="round"/><circle cx="8.4" cy="15" r="4" fill="url(#srtG)"/></g><circle cx="24" cy="24" r="3" fill="url(#srtG)"/></svg></span>
     <span class="wm">sorted<span>AI</span></span>
   </a>
-  <div class="links" id="links"><a href="#jak-to-dziala" class="jl">Jak to działa</a><a href="#branze">Branże</a><a href="#realizacje">Realizacje</a><a href="#jak-zaczac">Jak zacząć</a><a href="#moduly">Moduły</a><a href="#na-miare">Na miarę</a><a href="#kalkulator">Kalkulator</a><a href="#cennik">Cennik</a></div>
+  <div class="links" id="links"><a href="#jak-to-dziala" class="jl">Jak to działa</a><a href="#branze">Branże</a><a href="#realizacje">Realizacje</a><a href="#jak-zaczac">Jak zacząć</a><a href="#moduly">Moduły</a><a href="#na-miare">Na miarę</a><a href="#kalkulator">Kalkulator</a><a href="#cennik">Cennik</a><a class="mcta" href="#kontakt">Umów bezpłatną rozmowę</a></div>
   <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="links"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   <a class="btn pri" href="#kontakt">Umów bezpłatną rozmowę</a>
 </div></nav>
@@ -2543,7 +2603,8 @@ document.querySelectorAll('[data-zw-go]').forEach(a=>a.addEventListener('click',
     <div class="eyebrow">Jak zacząć</div>
     <h1>Od jednej rozmowy do agenta, który <b>pracuje sam.</b></h1>
     <p class="hsub">Pięć kroków, zwykle 1–2 tygodnie. Przez cały czas pracujesz po staremu, a agent przejmuje zadania dopiero wtedy, gdy wyniki się zgadzają.</p>
-    <div class="ctas"><a class="btn pri" href="#kontakt">Umów bezpłatną rozmowę</a><a class="btn sec" href="#cennik">Zobacz cennik</a></div>
+    <p class="msub">Agent AI przejmuje powtarzalną pracę: faktury, KSeF, maile, rezerwacje i magazyn. Ty tylko zatwierdzasz.</p>
+      <div class="ctas"><a class="btn pri" href="#kontakt">Umów bezpłatną rozmowę</a><a class="btn sec" href="#cennik">Zobacz cennik</a></div>
   </div>
   <div class="st-road" id="sroad">
     <div class="st-line"><i></i></div>
@@ -2582,9 +2643,9 @@ document.querySelectorAll('[data-zw-go]').forEach(a=>a.addEventListener('click',
       <div class="trust"><span>Bezpłatna rozmowa, 30 minut</span><span>Bez zobowiązań</span><span>Cena znana przed startem</span></div>
     </div>
     <ul class="facts">
-      <li><b>100+</b><span>zadań, które agent może przejąć w 7 branżach: od maili i ofert po faktury, magazyn i marketing</span></li>
-      <li><b>24/7</b><span>agent pracuje też w nocy i w weekendy, a rano masz gotowe faktury, raporty i odpowiedzi</span></li>
-      <li><b>1 klik</b><span>tyle zajmuje Ci zatwierdzenie oferty, faktury czy przelewu, resztę agent robi sam</span></li>
+      <li><b>100+</b><em class="mfact" style="font-style:normal">zadań w 7 branżach</em><span>zadań, które agent może przejąć w 7 branżach: od maili i ofert po faktury, magazyn i marketing</span></li>
+      <li><b>24/7</b><em class="mfact" style="font-style:normal">pracuje też nocą</em><span>agent pracuje też w nocy i w weekendy, a rano masz gotowe faktury, raporty i odpowiedzi</span></li>
+      <li><b>1 klik</b><em class="mfact" style="font-style:normal">i zatwierdzone</em><span>tyle zajmuje Ci zatwierdzenie oferty, faktury czy przelewu, resztę agent robi sam</span></li>
     </ul>
   </div>
 </div></header>
@@ -3482,7 +3543,7 @@ function f(now){const dt=Math.min(.05,(now-last)/1000)*(RM?.2:1);last=now;
    let py=sy;while(py<sy+H){const o=base(py),Y=o+Math.ceil((py-o)/G)*G;const nxt=AN.find(a=>a>py)||1e9;for(let yy=Y;yy<Math.min(nxt,sy+H+1);yy+=G){const v=yy-sy+.5;x.moveTo(side?W-bw:0,v);x.lineTo(side?W:bw,v)}py=nxt}
    x.stroke();const gl=x.createLinearGradient(side?W:0,0,side?W-bw*.8:bw*.8,0);gl.addColorStop(0,rg(T,.07));gl.addColorStop(1,rg(T,0));x.fillStyle=gl;x.fillRect(side?W-bw:0,0,bw,H)}
   // zapalające się pola (przyklejone do strony)
-  if(Math.random()<dt*(W<700?5:12)){const side=Math.random()<.5,X=Math.floor((side?W-Math.random()*bw:Math.random()*bw)/G)*G,py=sy+Math.random()*H,o=base(py),Y=o+Math.floor((py-o)/G)*G;C.push({X,Y,a:0,c:Math.random()<.3?L:T})}
+  if(W>=700&&Math.random()<dt*12){const side=Math.random()<.5,X=Math.floor((side?W-Math.random()*bw:Math.random()*bw)/G)*G,py=sy+Math.random()*H,o=base(py),Y=o+Math.floor((py-o)/G)*G;C.push({X,Y,a:0,c:Math.random()<.3?L:T})}
   C=C.filter(q=>(q.a+=dt*.55)<1);for(const q of C){const Y=q.Y-sy;if(Y<-G||Y>H)continue;const e=q.X<W/2?1-q.X/bw:1-(W-q.X)/bw,b=Math.sin(q.a*Math.PI)*Math.max(.25,Math.min(1,e+.35));x.fillStyle=rg(q.c,.16*b);x.fillRect(q.X+1,Y+1,G-1,G-1);x.strokeStyle=rg(q.c,.55*b);x.strokeRect(q.X+.5,Y+.5,G,G)}}
  requestAnimationFrame(f)}
 requestAnimationFrame(f)})();
@@ -3491,6 +3552,31 @@ requestAnimationFrame(f)})();
 (()=>{const nav=document.querySelector('nav');const setH=()=>document.documentElement.style.setProperty('--navh',nav.offsetHeight+'px');if(nav){setH();new ResizeObserver(setH).observe(nav)}
 const fill=r=>r.style.setProperty('--p',((r.value-r.min)/(r.max-r.min)*100)+'%');
 document.querySelectorAll('#kalkulator input[type=range]').forEach(r=>{fill(r);r.addEventListener('input',()=>fill(r))})})();
+</script>
+<script id="mob-js">
+/* Wersja na telefon: karuzele z kropkami, chowanie, pasek, menu, do góry */
+(()=>{const mq=matchMedia('(max-width:700px)');if(!mq.matches)return;
+const car=(el,start)=>{if(!el||el.classList.contains('mcar'))return;el.classList.add('mcar');const d=document.createElement('div');d.className='mdots';el.after(d);
+ const items=()=>[...el.children].filter(c=>getComputedStyle(c).display!=='none');
+ const draw=()=>{const it=items();if(d.children.length!==it.length)d.innerHTML=it.map(()=>'<i></i>').join('');const c=el.scrollLeft+el.clientWidth/2;let k=0,b=1e9;it.forEach((x,i)=>{const m=Math.abs(x.offsetLeft+x.offsetWidth/2-c);if(m<b){b=m;k=i}});[...d.children].forEach((x,i)=>x.classList.toggle('on',i===k))};
+ el.addEventListener('scroll',()=>requestAnimationFrame(draw),{passive:true});new MutationObserver(draw).observe(el,{childList:true});setTimeout(()=>{if(start){const it=items()[start];if(it)el.scrollLeft=it.offsetLeft-20}draw()},300);return el};
+['#ideas','.stack','#steps','.flow3','.vals','.ba','.safe'].forEach(q=>car(document.querySelector(q)));
+car(document.getElementById('plans'),1);
+// scenki: karuzela, która sama przewija się do aktywnego kroku (chyba że ktoś dotyka)
+const sr=document.getElementById('srow');if(sr){car(sr);let touch=0;sr.addEventListener('touchstart',()=>touch=Date.now(),{passive:true});
+ new MutationObserver(()=>{const on=sr.querySelector('.sc.on');if(on&&Date.now()-touch>5000)sr.scrollTo({left:on.offsetLeft-20,behavior:'smooth'})}).observe(sr,{subtree:true,attributes:true,attributeFilter:['class']})}
+// dziennik agenta schowany
+const tr=document.querySelector('.trace');if(tr){tr.classList.add('mhid');const b=document.createElement('button');b.type='button';b.className='mmore';b.textContent='Pokaż dziennik agenta ▾';tr.appendChild(b);b.onclick=()=>{const h=tr.classList.toggle('mhid');b.textContent=h?'Pokaż dziennik agenta ▾':'Schowaj dziennik ▴'}}
+// dolny pasek: chowa się przy przewijaniu w dół i przy formularzu
+const bar=document.querySelector('.mbar'),k=document.getElementById('kontakt');let ly=scrollY,kin=false;
+if(k)new IntersectionObserver(e=>{kin=e[0].isIntersecting;upd()},{threshold:.05}).observe(k);
+const top=document.createElement('button');top.className='mtop';top.setAttribute('aria-label','Do góry');top.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';top.onclick=()=>scrollTo({top:0,behavior:'smooth'});document.body.appendChild(top);
+let down=false;function upd(){const hide=kin||down;if(bar)bar.classList.toggle('mhide',hide);top.classList.toggle('low',hide);top.classList.toggle('on',scrollY>1400)}
+addEventListener('scroll',()=>{const y=scrollY;if(Math.abs(y-ly)>8){down=y>ly&&y>300;ly=y}upd()},{passive:true});upd();
+// menu pełnoekranowe: blokada przewijania i zamykanie po kliknięciu
+const nav=document.querySelector('nav');if(nav){new MutationObserver(()=>document.body.classList.toggle('mnav',nav.classList.contains('open'))).observe(nav,{attributes:true,attributeFilter:['class']});
+ nav.querySelectorAll('.links a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');document.getElementById('burger').setAttribute('aria-expanded','false')}))}
+})();
 </script>
 </body>
 </html>
