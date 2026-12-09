@@ -1157,7 +1157,7 @@ main#brv,main#rzv,main#stv,main#tcv,main#fqv{margin-top:calc(-1 * var(--navh,62p
     <span class="lgr"><svg width="38" height="38" viewBox="0 0 48 48" aria-hidden="true" class="lgm lgspin" style="filter:drop-shadow(0 0 10px #2DD4BF66)"><path d="M24 16a8 8 0 1 1 0 16a8 8 0 1 1 0-16z" fill="none" stroke="currentColor" stroke-opacity=".55" stroke-width="1.5"/><g class="la"><path d="M24 6a18 18 0 1 1-15.6 9" fill="none" stroke="url(#srtG)" stroke-width="3" stroke-linecap="round"/><circle cx="8.4" cy="15" r="4" fill="url(#srtG)"/></g><circle cx="24" cy="24" r="3" fill="url(#srtG)"/></svg></span>
     <span class="wm">sorted<span>AI</span></span>
   </a>
-  <div class="links" id="links"><a href="#jak-to-dziala" class="jl">Jak to działa</a><a href="#branze">Branże</a><a href="#realizacje">Realizacje</a><a href="#jak-zaczac">Jak zacząć</a><a href="#moduly">Moduły</a><a href="#na-miare">Na miarę</a><a href="#kalkulator">Kalkulator</a><a href="#cennik">Cennik</a><a href="#technologia">Technologia</a><a href="#faq">FAQ</a><a class="mcta" href="#kontakt">Umów bezpłatną rozmowę</a></div>
+  <div class="links" id="links"><a href="#jak-to-dziala" class="jl">Jak to działa</a><a href="#branze">Branże</a><a href="#realizacje">Realizacje</a><a href="#jak-zaczac">Jak zacząć</a><a href="#kalkulator">Kalkulator</a><a href="#cennik">Cennik</a><a href="#technologia">Technologia</a><a href="#faq">FAQ</a><a class="mcta" href="#kontakt">Umów bezpłatną rozmowę</a></div>
   <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="links"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   <a class="btn pri" href="#kontakt">Umów bezpłatną rozmowę</a>
 </div></nav>
@@ -2816,26 +2816,10 @@ document.querySelectorAll('[data-zw-go]').forEach(a=>a.addEventListener('click',
   </div>
 </div></section>
 
-<section class="band mods dz" id="moduly"><div class="in">
-  <div class="eyebrow">Moduły</div>
-  <h2>Gotowe moduły dla handlu. <b>Działają od pierwszego dnia.</b></h2>
-  <p class="lead">Każdy moduł pracuje na co dzień w prawdziwej firmie handlowej. Wybierasz tylko te, których potrzebujesz. Kliknij kafelek, żeby zobaczyć szczegóły. Inna branża? Zobacz <a href="#branze">zestawy dla innych branż</a>.</p>
-  <div class="grid mg" id="modgrid"></div>
-</div></section>
 
 
-<section class="band custom dz" id="na-miare"><div class="in">
-  <div class="eyebrow">Na miarę</div>
-  <h2>Gotowe moduły to dopiero początek. <b>Resztę szyjemy na miarę.</b></h2>
-  <p class="lead">Każda firma ma swoje procesy, swoje wyjątki i swoje „u nas robi się to tak”. Jeśli da się to opisać, agent AI może to robić. Oto, co jeszcze budujemy dla klientów:</p>
-  <div class="grid" id="ideas"></div>
-  <div class="flow3">
-    <div><i>01</i><b>Opowiadasz</b><p>Pokazujesz, jak dziś wygląda proces, który zjada czas Twojemu zespołowi.</p></div>
-    <div><i>02</i><b>Budujemy prototyp</b><p>Pierwszą działającą wersję pokazujemy szybko, na Twoich prawdziwych dokumentach.</p></div>
-    <div><i>03</i><b>Agent pracuje</b><p>Po testach agent przejmuje proces, a my rozwijamy go razem z Twoją firmą.</p></div>
-  </div>
-  <div class="ctas"><a class="btn pri" href="#kontakt" data-plan="Na miarę">Opowiedz nam o swoim procesie</a></div>
-</div></section>
+
+
 
 <section class="band dark dz" id="kalkulator"><div class="in">
   <div class="eyebrow">Kalkulator</div>
@@ -3080,8 +3064,8 @@ const mods=[
 ['stock','Stany magazynowe','Asystent odczytuje kartotekę z programu i podaje czytelną tabelę tego, co jest na stanie.','Odpowiedź dla klienta od ręki'],
 ['dun','Wezwania do zapłaty','Gotowe wezwanie w PDF: zaległości z programu, dane klienta i historia ustaleń z poczty w jednym dokumencie.','Windykacja bez szukania papierów'],
 ['shop','Sklep internetowy','Nowe produkty dodane na wzór istniejących, opisy, karty produktów, banery i grafiki w stylu Twojej marki (np. sklepy na Shoper).','Sklep zawsze aktualny']];
-$('modgrid').innerHTML=mods.map((m,i)=>`<button type="button" class="mod" aria-expanded="false" aria-controls="mdd${i}"><svg viewBox="0 0 56 56" aria-hidden="true">${ic[m[0]]}</svg><h3>${m[1]}</h3><div class="gain">${m[3]}</div><p id="mdd${i}">${m[2]}</p><span class="mx" aria-hidden="true">+</span></button>`).join('')+`<a class="mod more" href="#na-miare"><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="24" fill="var(--pale)" stroke="var(--acc)" stroke-width="3" stroke-dasharray="6 5"/><path d="M28 18v20M18 28h20" stroke="#ff5c8a" stroke-width="4" stroke-linecap="round"/></svg><h3>Twój moduł</h3><div class="gain">Zbudujemy agenta pod Twój proces</div></a>`;
-$('modgrid').addEventListener('click',e=>{const b=e.target.closest('button.mod');if(!b)return;const o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',o)});
+if($('modgrid'))$('modgrid').innerHTML=mods.map((m,i)=>`<button type="button" class="mod" aria-expanded="false" aria-controls="mdd${i}"><svg viewBox="0 0 56 56" aria-hidden="true">${ic[m[0]]}</svg><h3>${m[1]}</h3><div class="gain">${m[3]}</div><p id="mdd${i}">${m[2]}</p><span class="mx" aria-hidden="true">+</span></button>`).join('')+`<a class="mod more" href="#na-miare"><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="24" fill="var(--pale)" stroke="var(--acc)" stroke-width="3" stroke-dasharray="6 5"/><path d="M28 18v20M18 28h20" stroke="#ff5c8a" stroke-width="4" stroke-linecap="round"/></svg><h3>Twój moduł</h3><div class="gain">Zbudujemy agenta pod Twój proces</div></a>`;
+if($('modgrid'))$('modgrid').addEventListener('click',e=>{const b=e.target.closest('button.mod');if(!b)return;const o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',o)});
 
 const sl=[['ks','Faktury zakupu i KSeF',6,20],['fs','Zamówienia i faktury sprzedaży',8,30],['rz','Wpłaty i windykacja',3,15],['mg','Stany i maile do magazynu',3,15],['sk','Sklep internetowy',4,20]];
 const ex=[['rate','Koszt godziny pracy biura',60,30,150,5,' zł'],['auto','Część pracy przejmowana przez AI',70,40,90,5,'%']];
@@ -3137,7 +3121,7 @@ const ideas=[
 ['dokumenty','Umowy i dokumenty','Umowy, protokoły i pisma z Twoich wzorów, uzupełnione danymi z systemu.'],
 ['zespół','Asystent dla handlowców','Handlowiec pyta o stan, cenę czy saldo klienta i dostaje odpowiedź w kilka sekund.'],
 ['twój proces','Twój pomysł','Masz proces, który zjada godziny? Opisz go, a powiemy, jak go zautomatyzować.']];
-$('ideas').innerHTML=ideas.map(x=>`<div class="idea"><div class="tg">${x[0]}</div><h3>${x[1]}</h3><p>${x[2]}</p></div>`).join('');
+if($('ideas'))$('ideas').innerHTML=ideas.map(x=>`<div class="idea"><div class="tg">${x[0]}</div><h3>${x[1]}</h3><p>${x[2]}</p></div>`).join('');
 
 const fq=[
 ['Czy muszę zmieniać programy, z których korzystam?','Nie. Agent pracuje na tym, co już masz: programie magazynowym lub ERP, systemie rezerwacji, kasie, poczcie, arkuszach i profilu w Google. Moduły dla handlu są sprawdzone na WAPRO Mag; inne systemy sprawdzimy podczas audytu.'],
