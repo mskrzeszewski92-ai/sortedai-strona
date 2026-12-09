@@ -711,7 +711,7 @@ nav .btn{white-space:nowrap}.links{flex-wrap:nowrap}
 .lgr.sm::before{-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 1.8px),#000 calc(100% - 1.3px));mask:radial-gradient(farthest-side,transparent calc(100% - 1.8px),#000 calc(100% - 1.3px))}
 .logo .lgr{margin:0 4px}
 @media(prefers-reduced-motion:reduce){.lgr::before{animation:none}}
-.lgr.sm::before,.lgr.sm::after{display:none}#stv[hidden]{display:none}
+.lgr.sm::before,.lgr.sm::after{display:none}#stv[hidden],#tcv[hidden],#fqv[hidden]{display:none}
 .stg{position:relative;overflow:hidden;isolation:isolate;background:#04121f;color:#eaf4ff;min-height:min(980px,calc(100vh - 70px));padding:clamp(48px,7vw,96px) max(5vw,16px) 0;display:flex;flex-direction:column}
 .st-sky{position:absolute;inset:0;z-index:-3;background:radial-gradient(1200px 520px at 50% 58%,#0f3a5e 0%,transparent 70%),linear-gradient(#04121f,#071d33 55%,#04121f)}
 .st-hz{position:absolute;left:0;right:0;top:52%;height:16%;transform:translateY(-100%);z-index:-2;background:radial-gradient(55% 100% at 50% 100%,rgba(34,211,238,.45),rgba(255,92,138,.18) 45%,transparent 75%);animation:hzp 6s ease-in-out infinite}
@@ -1030,7 +1030,7 @@ section.dz .st-get>div{background:#0a2540cc;border:1.5px solid #1f4a75}
 section.dz .btn.sec{color:#eaf4ff}
 /* Górny pasek: półprzezroczysty, linie z tła widoczne pod spodem */
 nav{background:rgba(6,26,47,.42);background-image:none;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom-color:rgba(45,212,191,.18)}
-main#brv,main#rzv,main#stv{margin-top:calc(-1 * var(--navh,62px));padding-top:var(--navh,62px);background:#061a2f}
+main#brv,main#rzv,main#stv,main#tcv,main#fqv{margin-top:calc(-1 * var(--navh,62px));padding-top:var(--navh,62px);background:#061a2f}
 #home>#top{margin-top:calc(-1 * var(--navh,62px));padding-top:calc(var(--navh,62px) + clamp(44px,6vw,92px))}
 </style>
 <style id="form-css">
@@ -1157,7 +1157,7 @@ main#brv,main#rzv,main#stv{margin-top:calc(-1 * var(--navh,62px));padding-top:va
     <span class="lgr"><svg width="38" height="38" viewBox="0 0 48 48" aria-hidden="true" class="lgm lgspin" style="filter:drop-shadow(0 0 10px #2DD4BF66)"><path d="M24 16a8 8 0 1 1 0 16a8 8 0 1 1 0-16z" fill="none" stroke="currentColor" stroke-opacity=".55" stroke-width="1.5"/><g class="la"><path d="M24 6a18 18 0 1 1-15.6 9" fill="none" stroke="url(#srtG)" stroke-width="3" stroke-linecap="round"/><circle cx="8.4" cy="15" r="4" fill="url(#srtG)"/></g><circle cx="24" cy="24" r="3" fill="url(#srtG)"/></svg></span>
     <span class="wm">sorted<span>AI</span></span>
   </a>
-  <div class="links" id="links"><a href="#jak-to-dziala" class="jl">Jak to działa</a><a href="#branze">Branże</a><a href="#realizacje">Realizacje</a><a href="#jak-zaczac">Jak zacząć</a><a href="#moduly">Moduły</a><a href="#na-miare">Na miarę</a><a href="#kalkulator">Kalkulator</a><a href="#cennik">Cennik</a><a class="mcta" href="#kontakt">Umów bezpłatną rozmowę</a></div>
+  <div class="links" id="links"><a href="#jak-to-dziala" class="jl">Jak to działa</a><a href="#branze">Branże</a><a href="#realizacje">Realizacje</a><a href="#jak-zaczac">Jak zacząć</a><a href="#moduly">Moduły</a><a href="#na-miare">Na miarę</a><a href="#kalkulator">Kalkulator</a><a href="#cennik">Cennik</a><a href="#technologia">Technologia</a><a href="#faq">FAQ</a><a class="mcta" href="#kontakt">Umów bezpłatną rozmowę</a></div>
   <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="links"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   <a class="btn pri" href="#kontakt">Umów bezpłatną rozmowę</a>
 </div></nav>
@@ -2627,6 +2627,12 @@ document.querySelectorAll('[data-zw-go]').forEach(a=>a.addEventListener('click',
     <div class="st-ms"><span class="st-pin"></span><div class="st-c"><b>potem</b><h3>Rozwój</h3><p>Co miesiąc nowe zadania i poprawki w ramach opieki.</p></div></div>
   </div>
 </section>
+<section class="band dz" id="wdrozenie"><div class="in">
+  <div class="eyebrow">Wdrożenie</div>
+  <h2>Od rozmowy do działającego agenta <b>w 1–2 tygodnie</b></h2>
+  <p class="lead">Przez cały czas pracujesz po staremu. Asystent wchodzi obok, uczy się Twoich dokumentów i przejmuje pracę dopiero wtedy, gdy wyniki się zgadzają.</p>
+  <div class="steps" id="steps"></div>
+</div></section>
 <section class="band dz"><div class="in">
   <h2>Na pierwszą rozmowę <b>wystarczą trzy rzeczy</b></h2>
   <p class="lead">Nie musisz nic przygotowywać na piśmie. Pomaga jednak, gdy masz pod ręką:</p>
@@ -2643,6 +2649,89 @@ document.querySelectorAll('[data-zw-go]').forEach(a=>a.addEventListener('click',
 </div></section>
 </main>
 
+<main id="tcv" hidden>
+<section class="band dark hero" id="podglad"><div class="in">
+  <div id="schemat">
+    <div class="live"><i></i>Podgląd na żywo: agent AI obsługuje proces</div>
+    <div class="tabs" role="tablist" aria-label="Wybierz proces" id="tabs"></div>
+    <div class="canvas">
+      <div class="graph" id="graph">
+        <svg class="edges" id="edges" aria-hidden="true"></svg>
+        <div class="src" id="src"></div>
+        <div class="core">
+          <div class="cbox">
+            <svg viewBox="0 0 86 86" aria-hidden="true"><circle cx="43" cy="43" r="40" fill="none" stroke="#2b5a88" stroke-width="2"/><g class="ring"><circle cx="43" cy="43" r="34" fill="none" stroke="#8fd3ff" stroke-width="3" stroke-dasharray="40 14"/></g><circle cx="43" cy="43" r="22" fill="#8fd3ff"/><path d="M33 43h20M43 33v20M36 36l14 14M50 36l-14 14" stroke="#0a2540" stroke-width="3" stroke-linecap="round"/><circle cx="43" cy="43" r="6" fill="#ff5c8a"/></svg>
+            <div><h3><span class="lg"><span class="lgr sm"><svg class="lgi" viewBox="0 0 48 48" aria-hidden="true" style="filter:drop-shadow(0 0 10px #2DD4BF66)"><path d="M24 16a8 8 0 1 1 0 16a8 8 0 1 1 0-16z" fill="none" stroke="currentColor" stroke-opacity=".55" stroke-width="1.5"/><g class="la"><path d="M24 6a18 18 0 1 1-15.6 9" fill="none" stroke="url(#srtG)" stroke-width="3" stroke-linecap="round"/><circle cx="8.4" cy="15" r="4" fill="url(#srtG)"/></g><circle cx="24" cy="24" r="3" fill="url(#srtG)"/></svg></span><span class="wm">sorted<span>AI</span></span></span></h3><p id="coreTxt">Czyta, sprawdza i przygotowuje dokumenty</p></div>
+          </div>
+        </div>
+        <div class="log" id="log" aria-live="polite"></div>
+        <div class="out" id="out"></div>
+      </div>
+    </div>
+    <p class="cap">Wybierz proces powyżej i zobacz, co dzieje się krok po kroku. Różowy krok to Twoja akceptacja. Dane w logu są przykładowe.</p>
+  </div>
+</div></section>
+<section class="band arch" id="technologia"><div class="in">
+  <h2>Pod maską: agent AI, nie kolejny chatbot</h2>
+  <p class="lead">Chatbot odpowiada na pytania. Agent AI sam wykonuje pracę: planuje kroki, korzysta z narzędzi w Twoich systemach, sprawdza wyniki i zatrzymuje się tam, gdzie decyzja należy do człowieka. Budujemy go w sześciu warstwach.</p>
+  <div class="agrid">
+    <div class="stack">
+      <div class="layer"><h3>Wejścia <span>dane</span></h3><p>Wszystko, czym firma dostaje pracę, w dowolnej formie.</p><div class="chips"><b>KSeF 2.0</b><b>e-mail</b><b>PDF i skany</b><b>XML</b><b>wyciąg bankowy</b><b>zamówienia ze sklepu</b></div></div>
+      <div class="layer ai"><h3>Model AI <span>rozumienie i plan</span></h3><p>Najnowsze modele językowe (m.in. Claude) czytają dokument jak doświadczony pracownik i układają plan działania.</p><div class="chips"><b>ekstrakcja danych</b><b>planowanie kroków</b><b>język polski</b></div></div>
+      <div class="layer"><h3>Procedury firmy <span>wiedza</span></h3><p>Spisane krok po kroku sposoby pracy Twojej firmy: wzory dokumentów, kontrahenci, magazyny, wyjątki.</p><div class="chips"><b>instrukcje agenta</b><b>pamięć kontrahentów</b><b>reguły biznesowe</b></div></div>
+      <div class="layer"><h3>Narzędzia <span>działanie</span></h3><p>Agent pracuje bezpośrednio w Twoich programach: przez integracje, a gdzie ich brak, obsługując ekran jak człowiek.</p><div class="chips"><b>ERP (np. WAPRO)</b><b>poczta</b><b>KSeF</b><b>sklep (np. Shoper)</b><b>generator PDF</b></div></div>
+      <div class="layer"><h3>Walidacja <span>kontrola</span></h3><p>Każdy wynik jest sprawdzany regułami, zanim zobaczy go człowiek.</p><div class="chips"><b>sumy i VAT</b><b>NIP</b><b>duplikaty</b><b>zgodność z zamówieniem</b><b>ceny z cennika</b></div></div>
+      <div class="layer me"><h3>Człowiek <span>akceptacja</span></h3><p>Zapis i wysyłka tylko po Twoim „OK”. Każdy krok agenta trafia do dziennika.</p></div>
+    </div>
+    <div class="trace" aria-label="Przykładowy zapis pracy agenta">
+      <div class="bar2"><i></i><i></i><i></i><span>dziennik agenta · zamówienie z e-maila</span></div>
+<pre><span class="k5">09:10:02</span> <span class="k2">zadanie</span>  obsłuż zamówienie z wiadomości e-mail
+<span class="k5">09:10:03</span> <span class="k2">plan</span>
+          1. odczytaj pozycje i ilości
+          2. sprawdź stany i zarezerwuj towar
+          3. przygotuj fakturę sprzedaży
+          4. poproś o akceptację
+          5. powiadom magazyn i klienta
+<span class="k5">09:10:04</span> <span class="k1">narzędzie</span> poczta.odczytaj(wiadomość)
+          <span class="k3">✓</span> 3 pozycje, klient rozpoznany po NIP
+<span class="k5">09:10:05</span> <span class="k1">narzędzie</span> erp.stany(<span class="k6">3 indeksy</span>)
+          <span class="k3">✓</span> wszystkie dostępne
+<span class="k5">09:10:06</span> <span class="k1">narzędzie</span> erp.rezerwuj(partie: <span class="k6">P-2611, P-2614</span>)
+<span class="k5">09:10:08</span> <span class="k1">narzędzie</span> erp.faktura_szkic()
+<span class="k5">09:10:09</span> <span class="k2">walidacja</span>
+          <span class="k3">✓</span> ceny zgodne z cennikiem klienta
+          <span class="k3">✓</span> suma i VAT się zgadzają
+          <span class="k3">✓</span> limit kupiecki niewykorzystany
+          <span class="k3">✓</span> brak duplikatu zamówienia
+<span class="k5">09:10:09</span> <span class="k4">⏸ czekam na akceptację</span>  FV/148/12 · 18 450,00 zł
+<span class="k5">09:12:31</span> <span class="k3">✓ zatwierdzone</span>
+<span class="k5">09:12:33</span> <span class="k1">narzędzie</span> poczta.wyślij(magazyn, klient)
+<span class="k5">09:12:34</span> <span class="k3">gotowe</span> w 2 min 32 s, w tym 2 min Twojej decyzji <span class="cur"></span></pre>
+    </div>
+  </div>
+  <div class="vals">
+    <div><b>Wdrażają praktycy</b><p>Nasi agenci pracują na co dzień w firmie handlowej i w restauracji: faktury, magazyn, płatności, sklep, rezerwacje, menu i food cost.</p></div>
+    <div><b>Procedury, nie prompty</b><p>Agent działa według spisanych procedur Twojej firmy, więc robi to samo za każdym razem, a nie „mniej więcej”.</p></div>
+    <div><b>Człowiek w pętli</b><p>AI przyspiesza pracę, a odpowiedzialność za decyzje zostaje przy Tobie. Tak projektujemy każdy proces.</p></div>
+  </div>
+</div></section>
+</main>
+<main id="fqv" hidden>
+<section class="band dz" id="faq"><div class="in faqw">
+  <div><h2>Pytania, które słyszymy najczęściej</h2><p class="lead">Nie ma tu Twojego pytania? Zapytaj na bezpłatnej rozmowie.</p></div>
+  <div class="faq" id="faqs"></div>
+</div></section>
+<section class="band dz"><div class="in">
+  <div class="eyebrow">Bezpieczeństwo</div>
+  <h2>Ty masz kontrolę. <b>Agent ma robotę.</b></h2>
+  <div class="safe">
+    <div><h3>Nic bez Twojego „OK”</h3><p>Asystent przygotowuje fakturę, mail czy wezwanie, ale zapis w programie i wysyłka następują dopiero po Twojej akceptacji.</p></div>
+    <div><h3>Działa na Twoim komputerze</h3><p>Pracuje na Twoim programie magazynowym i Twojej poczcie. Nie przenosimy bazy danych do obcych systemów.</p></div>
+    <div><h3>Umowa i RODO</h3><p>Podpisujemy umowę wdrożeniową i umowę powierzenia przetwarzania danych. Wiesz, kto ma dostęp i do czego.</p></div>
+    <div><h3>Pełna historia</h3><p>Każda czynność asystenta jest zapisana: co pobrał, co przygotował, co zatwierdziłeś.</p></div>
+  </div>
+</div></section>
+</main>
 <canvas id="hflow3" aria-hidden="true"></canvas>
 <div id="home">
 
@@ -2696,75 +2785,12 @@ document.querySelectorAll('[data-zw-go]').forEach(a=>a.addEventListener('click',
   <div class="zw-cta"><a class="btn pri" href="#realizacje" data-zw-go="handel">Zobacz całe zamówienie w 10 widokach</a></div></div>
 </div></section>
 
-<section class="band dark hero" id="podglad"><div class="in">
-  <div id="schemat">
-    <div class="live"><i></i>Podgląd na żywo: agent AI obsługuje proces</div>
-    <div class="tabs" role="tablist" aria-label="Wybierz proces" id="tabs"></div>
-    <div class="canvas">
-      <div class="graph" id="graph">
-        <svg class="edges" id="edges" aria-hidden="true"></svg>
-        <div class="src" id="src"></div>
-        <div class="core">
-          <div class="cbox">
-            <svg viewBox="0 0 86 86" aria-hidden="true"><circle cx="43" cy="43" r="40" fill="none" stroke="#2b5a88" stroke-width="2"/><g class="ring"><circle cx="43" cy="43" r="34" fill="none" stroke="#8fd3ff" stroke-width="3" stroke-dasharray="40 14"/></g><circle cx="43" cy="43" r="22" fill="#8fd3ff"/><path d="M33 43h20M43 33v20M36 36l14 14M50 36l-14 14" stroke="#0a2540" stroke-width="3" stroke-linecap="round"/><circle cx="43" cy="43" r="6" fill="#ff5c8a"/></svg>
-            <div><h3><span class="lg"><span class="lgr sm"><svg class="lgi" viewBox="0 0 48 48" aria-hidden="true" style="filter:drop-shadow(0 0 10px #2DD4BF66)"><path d="M24 16a8 8 0 1 1 0 16a8 8 0 1 1 0-16z" fill="none" stroke="currentColor" stroke-opacity=".55" stroke-width="1.5"/><g class="la"><path d="M24 6a18 18 0 1 1-15.6 9" fill="none" stroke="url(#srtG)" stroke-width="3" stroke-linecap="round"/><circle cx="8.4" cy="15" r="4" fill="url(#srtG)"/></g><circle cx="24" cy="24" r="3" fill="url(#srtG)"/></svg></span><span class="wm">sorted<span>AI</span></span></span></h3><p id="coreTxt">Czyta, sprawdza i przygotowuje dokumenty</p></div>
-          </div>
-        </div>
-        <div class="log" id="log" aria-live="polite"></div>
-        <div class="out" id="out"></div>
-      </div>
-    </div>
-    <p class="cap">Wybierz proces powyżej i zobacz, co dzieje się krok po kroku. Różowy krok to Twoja akceptacja. Dane w logu są przykładowe.</p>
-  </div>
-</div></section>
 
 
 
 
-<section class="band arch" id="technologia"><div class="in">
-  <h2>Pod maską: agent AI, nie kolejny chatbot</h2>
-  <p class="lead">Chatbot odpowiada na pytania. Agent AI sam wykonuje pracę: planuje kroki, korzysta z narzędzi w Twoich systemach, sprawdza wyniki i zatrzymuje się tam, gdzie decyzja należy do człowieka. Budujemy go w sześciu warstwach.</p>
-  <div class="agrid">
-    <div class="stack">
-      <div class="layer"><h3>Wejścia <span>dane</span></h3><p>Wszystko, czym firma dostaje pracę, w dowolnej formie.</p><div class="chips"><b>KSeF 2.0</b><b>e-mail</b><b>PDF i skany</b><b>XML</b><b>wyciąg bankowy</b><b>zamówienia ze sklepu</b></div></div>
-      <div class="layer ai"><h3>Model AI <span>rozumienie i plan</span></h3><p>Najnowsze modele językowe (m.in. Claude) czytają dokument jak doświadczony pracownik i układają plan działania.</p><div class="chips"><b>ekstrakcja danych</b><b>planowanie kroków</b><b>język polski</b></div></div>
-      <div class="layer"><h3>Procedury firmy <span>wiedza</span></h3><p>Spisane krok po kroku sposoby pracy Twojej firmy: wzory dokumentów, kontrahenci, magazyny, wyjątki.</p><div class="chips"><b>instrukcje agenta</b><b>pamięć kontrahentów</b><b>reguły biznesowe</b></div></div>
-      <div class="layer"><h3>Narzędzia <span>działanie</span></h3><p>Agent pracuje bezpośrednio w Twoich programach: przez integracje, a gdzie ich brak, obsługując ekran jak człowiek.</p><div class="chips"><b>ERP (np. WAPRO)</b><b>poczta</b><b>KSeF</b><b>sklep (np. Shoper)</b><b>generator PDF</b></div></div>
-      <div class="layer"><h3>Walidacja <span>kontrola</span></h3><p>Każdy wynik jest sprawdzany regułami, zanim zobaczy go człowiek.</p><div class="chips"><b>sumy i VAT</b><b>NIP</b><b>duplikaty</b><b>zgodność z zamówieniem</b><b>ceny z cennika</b></div></div>
-      <div class="layer me"><h3>Człowiek <span>akceptacja</span></h3><p>Zapis i wysyłka tylko po Twoim „OK”. Każdy krok agenta trafia do dziennika.</p></div>
-    </div>
-    <div class="trace" aria-label="Przykładowy zapis pracy agenta">
-      <div class="bar2"><i></i><i></i><i></i><span>dziennik agenta · zamówienie z e-maila</span></div>
-<pre><span class="k5">09:10:02</span> <span class="k2">zadanie</span>  obsłuż zamówienie z wiadomości e-mail
-<span class="k5">09:10:03</span> <span class="k2">plan</span>
-          1. odczytaj pozycje i ilości
-          2. sprawdź stany i zarezerwuj towar
-          3. przygotuj fakturę sprzedaży
-          4. poproś o akceptację
-          5. powiadom magazyn i klienta
-<span class="k5">09:10:04</span> <span class="k1">narzędzie</span> poczta.odczytaj(wiadomość)
-          <span class="k3">✓</span> 3 pozycje, klient rozpoznany po NIP
-<span class="k5">09:10:05</span> <span class="k1">narzędzie</span> erp.stany(<span class="k6">3 indeksy</span>)
-          <span class="k3">✓</span> wszystkie dostępne
-<span class="k5">09:10:06</span> <span class="k1">narzędzie</span> erp.rezerwuj(partie: <span class="k6">P-2611, P-2614</span>)
-<span class="k5">09:10:08</span> <span class="k1">narzędzie</span> erp.faktura_szkic()
-<span class="k5">09:10:09</span> <span class="k2">walidacja</span>
-          <span class="k3">✓</span> ceny zgodne z cennikiem klienta
-          <span class="k3">✓</span> suma i VAT się zgadzają
-          <span class="k3">✓</span> limit kupiecki niewykorzystany
-          <span class="k3">✓</span> brak duplikatu zamówienia
-<span class="k5">09:10:09</span> <span class="k4">⏸ czekam na akceptację</span>  FV/148/12 · 18 450,00 zł
-<span class="k5">09:12:31</span> <span class="k3">✓ zatwierdzone</span>
-<span class="k5">09:12:33</span> <span class="k1">narzędzie</span> poczta.wyślij(magazyn, klient)
-<span class="k5">09:12:34</span> <span class="k3">gotowe</span> w 2 min 32 s, w tym 2 min Twojej decyzji <span class="cur"></span></pre>
-    </div>
-  </div>
-  <div class="vals">
-    <div><b>Wdrażają praktycy</b><p>Nasi agenci pracują na co dzień w firmie handlowej i w restauracji: faktury, magazyn, płatności, sklep, rezerwacje, menu i food cost.</p></div>
-    <div><b>Procedury, nie prompty</b><p>Agent działa według spisanych procedur Twojej firmy, więc robi to samo za każdym razem, a nie „mniej więcej”.</p></div>
-    <div><b>Człowiek w pętli</b><p>AI przyspiesza pracę, a odpowiedzialność za decyzje zostaje przy Tobie. Tak projektujemy każdy proces.</p></div>
-  </div>
-</div></section>
+
+
 
 <section class="band dz"><div class="in">
   <div class="eyebrow">Dziś i z agentem</div>
@@ -2834,12 +2860,7 @@ document.querySelectorAll('[data-zw-go]').forEach(a=>a.addEventListener('click',
   </div>
 </div></section>
 
-<section class="band dz" id="wdrozenie"><div class="in">
-  <div class="eyebrow">Wdrożenie</div>
-  <h2>Od rozmowy do działającego agenta <b>w 1–2 tygodnie</b></h2>
-  <p class="lead">Przez cały czas pracujesz po staremu. Asystent wchodzi obok, uczy się Twoich dokumentów i przejmuje pracę dopiero wtedy, gdy wyniki się zgadzają.</p>
-  <div class="steps" id="steps"></div>
-</div></section>
+
 
 <section class="band price dz" id="cennik"><div class="in">
   <div class="eyebrow">Cennik</div>
@@ -2855,21 +2876,9 @@ document.querySelectorAll('[data-zw-go]').forEach(a=>a.addEventListener('click',
   <p class="note">Do abonamentu dochodzi licencja narzędzia AI, płatna bezpośrednio u dostawcy.</p>
 </div></section>
 
-<section class="band dz"><div class="in">
-  <div class="eyebrow">Bezpieczeństwo</div>
-  <h2>Ty masz kontrolę. <b>Agent ma robotę.</b></h2>
-  <div class="safe">
-    <div><h3>Nic bez Twojego „OK”</h3><p>Asystent przygotowuje fakturę, mail czy wezwanie, ale zapis w programie i wysyłka następują dopiero po Twojej akceptacji.</p></div>
-    <div><h3>Działa na Twoim komputerze</h3><p>Pracuje na Twoim programie magazynowym i Twojej poczcie. Nie przenosimy bazy danych do obcych systemów.</p></div>
-    <div><h3>Umowa i RODO</h3><p>Podpisujemy umowę wdrożeniową i umowę powierzenia przetwarzania danych. Wiesz, kto ma dostęp i do czego.</p></div>
-    <div><h3>Pełna historia</h3><p>Każda czynność asystenta jest zapisana: co pobrał, co przygotował, co zatwierdziłeś.</p></div>
-  </div>
-</div></section>
 
-<section class="band dz" id="faq"><div class="in faqw">
-  <div><h2>Pytania, które słyszymy najczęściej</h2><p class="lead">Nie ma tu Twojego pytania? Zapytaj na bezpłatnej rozmowie.</p></div>
-  <div class="faq" id="faqs"></div>
-</div></section>
+
+
 
 <section class="band dark" id="kontakt"><div class="in ctw">
   <div>
@@ -3523,15 +3532,18 @@ window.__jakStop=()=>{clearTimeout(timer);window.__storyStop&&window.__storyStop
 }
 {
 const home=document.getElementById('home'),jak=document.getElementById('brv'),nav=document.querySelector('nav');
-const rzv=document.getElementById('rzv'),stv=document.getElementById('stv');
+const rzv=document.getElementById('rzv'),stv=document.getElementById('stv'),tcv=document.getElementById('tcv'),fqv=document.getElementById('fqv');
+const FIX={'#branze':'jak','#realizacje':'rz','#jak-zaczac':'st','#technologia':'tc','#faq':'fq'},HM={home:'home',brv:'jak',rzv:'rz',stv:'st',tcv:'tc',fqv:'fq'},TAB={jak:'#branze',rz:'#realizacje',st:'#jak-zaczac',tc:'#technologia',fq:'#faq'};
 function route_(h,smooth){
-  const v=h==='#branze'?'jak':h==='#realizacje'?'rz':h==='#jak-zaczac'?'st':'home';
-  home.hidden=v!=='home';jak.hidden=v!=='jak';rzv.hidden=v!=='rz';stv.hidden=v!=='st';stv.classList.remove('go');if(v==='st')requestAnimationFrame(()=>requestAnimationFrame(()=>stv.classList.add('go')));
-  document.querySelectorAll('.links a').forEach(a=>{const r=a.getAttribute('href');a.classList.toggle('act',(v==='jak'&&r==='#branze')||(v==='rz'&&r==='#realizacje')||(v==='st'&&r==='#jak-zaczac'))});
+  const el=h&&h.length>1?document.getElementById(h.slice(1)):null,host=el?el.closest('#home,#brv,#rzv,#stv,#tcv,#fqv'):null;
+  const v=FIX[h]||(host?HM[host.id]:'home');
+  home.hidden=v!=='home';jak.hidden=v!=='jak';rzv.hidden=v!=='rz';stv.hidden=v!=='st';tcv.hidden=v!=='tc';fqv.hidden=v!=='fq';stv.classList.remove('go');if(v==='st')requestAnimationFrame(()=>requestAnimationFrame(()=>stv.classList.add('go')));
+  document.querySelectorAll('.links a').forEach(a=>{const r=a.getAttribute('href');a.classList.toggle('act',TAB[v]===r)});
   nav.classList.remove('open');
   if(v==='home')window.__jakStart();else window.__jakStop();if(v==='jak'&&window.__bdayGo)window.__bdayGo();else if(window.__bdayStop)window.__bdayStop();
-  if(v!=='home'){window.scrollTo(0,0);requestAnimationFrame(()=>window.scrollTo(0,0))}
-  else if(h&&h.length>1){const el=document.getElementById(h.slice(1));if(el)requestAnimationFrame(()=>el.scrollIntoView(smooth?{behavior:'smooth'}:undefined))}
+  if(v!=='home'&&(FIX[h]||!el)){window.scrollTo(0,0);requestAnimationFrame(()=>window.scrollTo(0,0))}
+  else if(el){requestAnimationFrame(()=>el.scrollIntoView(smooth?{behavior:'smooth'}:undefined))}
+  dispatchEvent(new Event('resize'));
 }
 const route=()=>route_(location.hash,false);
 addEventListener('hashchange',route);route();
@@ -3546,7 +3558,7 @@ const T=[45,212,191],L=[163,230,53],rg=(k,a)=>`rgba(${k[0]},${k[1]},${k[2]},${a.
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;let W=0,H=0,D=1,t=0,last=performance.now();
 const fit=()=>{W=innerWidth;H=innerHeight;D=Math.min(2,devicePixelRatio||1);c.width=Math.round(W*D);c.height=Math.round(H*D);x.setTransform(D,0,0,D,0,0)};addEventListener('resize',fit);fit();
 // wyrównanie do kratki sekcji (kratka w CSS zaczyna się od górnej krawędzi każdej sekcji)
-let AN=[0],chk=0;const scan=()=>{AN=[0];document.querySelectorAll('section.dz,#kontakt,#jak-to-dziala,#top,main#brv,main#rzv,main#stv').forEach(e=>{const r=e.getBoundingClientRect();if(r.height>0)AN.push(r.top+scrollY)});AN.sort((a,b)=>a-b)};
+let AN=[0],chk=0;const scan=()=>{AN=[0];document.querySelectorAll('section.dz,#kontakt,#jak-to-dziala,#top,main#brv,main#rzv,main#stv,main#tcv,main#fqv').forEach(e=>{const r=e.getBoundingClientRect();if(r.height>0)AN.push(r.top+scrollY)});AN.sort((a,b)=>a-b)};
 const base=py=>{let o=0;for(const a of AN){if(a<=py)o=a;else break}return o};
 let C=[];
 function f(now){const dt=Math.min(.05,(now-last)/1000)*(RM?.2:1);last=now;
