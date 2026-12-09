@@ -3544,6 +3544,10 @@ const fit=()=>{W=innerWidth;H=innerHeight;D=Math.min(2,devicePixelRatio||1);c.wi
 // wyrównanie do kratki sekcji (kratka w CSS zaczyna się od górnej krawędzi każdej sekcji)
 let AN=[0],chk=0;const scan=()=>{AN=[0];document.querySelectorAll('section.dz,#kontakt,#jak-to-dziala,#top,main#brv,main#rzv,main#stv,main#tcv,main#fqv').forEach(e=>{const r=e.getBoundingClientRect();if(r.height>0)AN.push(r.top+scrollY)});AN.sort((a,b)=>a-b)};
 const base=py=>{let o=0;for(const a of AN){if(a<=py)o=a;else break}return o};
+const EMPTY=new Set(['HTML','BODY','MAIN','SECTION','HEADER','FOOTER','ARTICLE']);
+const emptyAt=(x0,y0)=>{if(x0<0||y0<0||x0>W||y0>H)return false;const el=document.elementFromPoint(x0,y0);if(!el)return false;if(EMPTY.has(el.tagName))return true;
+ if(el.tagName!=='DIV')return false;const cs=getComputedStyle(el);if(cs.backgroundColor!=='rgba(0, 0, 0, 0)'||cs.backgroundImage!=='none'||parseFloat(cs.borderTopWidth)>0)return false;
+ for(const n of el.childNodes)if(n.nodeType===3&&n.textContent.trim())return false;return true};
 let C=[];
 function f(now){const dt=Math.min(.05,(now-last)/1000)*(RM?.2:1);last=now;
  if(!document.hidden){t+=dt;if((chk-=dt)<=0){scan();chk=2}const sy=scrollY,bw=W<700?48:Math.min(260,W*.17);x.clearRect(0,0,W,H);
@@ -3553,8 +3557,11 @@ function f(now){const dt=Math.min(.05,(now-last)/1000)*(RM?.2:1);last=now;
    let py=sy;while(py<sy+H){const o=base(py),Y=o+Math.ceil((py-o)/G)*G;const nxt=AN.find(a=>a>py)||1e9;for(let yy=Y;yy<Math.min(nxt,sy+H+1);yy+=G){const v=yy-sy+.5;x.moveTo(side?W-bw:0,v);x.lineTo(side?W:bw,v)}py=nxt}
    x.stroke();const gl=x.createLinearGradient(side?W:0,0,side?W-bw*.8:bw*.8,0);gl.addColorStop(0,rg(T,.07));gl.addColorStop(1,rg(T,0));x.fillStyle=gl;x.fillRect(side?W-bw:0,0,bw,H)}
   // zapalające się pola (przyklejone do strony)
-  if(W>=700&&Math.random()<dt*12){const side=Math.random()<.5,X=Math.floor((side?W-Math.random()*bw:Math.random()*bw)/G)*G,py=sy+Math.random()*H,o=base(py),Y=o+Math.floor((py-o)/G)*G;C.push({X,Y,a:0,c:Math.random()<.3?L:T})}
-  C=C.filter(q=>(q.a+=dt*.55)<1);for(const q of C){const Y=q.Y-sy;if(Y<-G||Y>H)continue;const e=q.X<W/2?1-q.X/bw:1-(W-q.X)/bw,b=Math.sin(q.a*Math.PI)*Math.max(.25,Math.min(1,e+.35));x.fillStyle=rg(q.c,.16*b);x.fillRect(q.X+1,Y+1,G-1,G-1);x.strokeStyle=rg(q.c,.55*b);x.strokeRect(q.X+.5,Y+.5,G,G)}}
+  if(W>=700&&Math.random()<dt*12){const side=Math.random()<.5,X=Math.floor((side?W-Math.random()*bw:Math.random()*bw)/G)*G,py=sy+Math.random()*H,o=base(py),Y=o+Math.floor((py-o)/G)*G,vy=Y-sy;if(vy>=64&&[[G/2,G/2],[-6,-6],[G+6,G+6]].every(([dx,dy])=>emptyAt(X+dx,vy+dy)))C.push({X,Y,a:0,c:Math.random()<.3?L:T})}
+  // pola także w pustych miejscach środka: sprawdzamy, czy pod polem nie ma tekstu, zdjęcia ani grafiki
+  for(let n=0,k=Math.random()<dt*(W<700?6:14)?3:0;n<k;n++){const X=Math.floor(Math.random()*W/G)*G,py=sy+70+Math.random()*(H-70),o=base(py),Y=o+Math.floor((py-o)/G)*G,vy=Y-sy;
+   if(vy<64||vy>H-G)continue;let ok=true;for(const [dx,dy] of [[-8,-8],[G/2,G/2],[G+8,-8],[-8,G+8],[G+8,G+8]]){if(!emptyAt(X+dx,vy+dy)){ok=false;break}}if(ok){C.push({X,Y,a:0,c:Math.random()<.3?L:T,mid:1});break}}
+  C=C.filter(q=>(q.a+=dt*.55)<1);for(const q of C){const Y=q.Y-sy;if(Y<-G||Y>H)continue;const e=q.mid?1:(q.X<W/2?1-q.X/bw:1-(W-q.X)/bw),b=Math.sin(q.a*Math.PI)*(q.mid?.8:Math.max(.25,Math.min(1,e+.35)));x.fillStyle=rg(q.c,.16*b);x.fillRect(q.X+1,Y+1,G-1,G-1);x.strokeStyle=rg(q.c,.55*b);x.strokeRect(q.X+.5,Y+.5,G,G)}}
  requestAnimationFrame(f)}
 requestAnimationFrame(f)})();
 </script>
