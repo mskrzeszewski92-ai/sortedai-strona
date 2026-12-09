@@ -815,7 +815,7 @@ nav .btn{white-space:nowrap}.links{flex-wrap:nowrap}
 #ldscr svg{width:84px;height:84px;color:#EDEDF5}
 @media(prefers-reduced-motion:reduce){.lgm .la,.lgload .lc,.lgload .ld,.lgload .lk,.lgload .lm{animation:none!important}#ldscr{display:none}}
 
-footer .flinks{display:inline-flex;gap:18px}footer .flinks a{color:inherit;text-decoration:underline;text-underline-offset:3px}footer .flinks a:hover{color:#fff}
+footer .flinks{display:inline-flex;flex-wrap:wrap;gap:8px 18px}footer .flinks a{color:inherit;text-decoration:underline;text-underline-offset:3px}footer .flinks a:hover{color:#fff}
 
 /* Jak to działa na głównej + Branże jako zakładka z osią dnia */
 .jh1{font-size:clamp(36px,5.4vw,68px);font-weight:300;margin-top:14px;max-width:18ch;line-height:1.05}
@@ -2897,6 +2897,7 @@ document.querySelectorAll('[data-zw-go]').forEach(a=>a.addEventListener('click',
       <select id="fs"><option>Zamówienia i faktury sprzedaży</option><option>Faktury zakupu i KSeF</option><option>Płatności i windykacja</option><option>Sklep internetowy</option><option>Rezerwacje i obsługa gości</option><option>Menu, food cost i magazyn</option><option>Wizytówka Google i opinie</option><option>Inny proces w mojej firmie</option><option>Wszystko, chcę audyt</option></select>
     </label>
     <label for="fm">Kilka słów o firmie (opcjonalnie)<textarea id="fm" rows="3" placeholder="Np. hurtownia, 8 osób, WAPRO Mag, ok. 300 faktur miesięcznie"></textarea></label>
+    <p class="fpriv" style="font-size:13px;line-height:1.5;color:#9fb6cf;margin:4px 0 12px">Administratorem danych z formularza jest SortedAI (dane spółki w <a href="polityka-prywatnosci.html" style="color:#5eead4">polityce prywatności</a>). Użyjemy ich tylko, żeby odpowiedzieć na zgłoszenie i przygotować ofertę. Masz prawo dostępu do danych, ich poprawienia, usunięcia i sprzeciwu.</p>
     <button class="btn pri" type="submit">Umów bezpłatną rozmowę</button>
     <div class="okm" id="okm" role="status"></div>
   </form>
@@ -2904,7 +2905,7 @@ document.querySelectorAll('[data-zw-go]').forEach(a=>a.addEventListener('click',
 
 <div class="mbar"><a class="btn sec" href="#cennik" style="color:#eaf4ff">Cennik</a><a class="btn pri" href="#kontakt">Umów rozmowę</a></div>
 </div>
-<footer><span>SortedAI · wdrożenia agentów AI w firmach z każdej branży</span><span class="flinks"><a href="#faq">Najczęstsze pytania (FAQ)</a><a href="#kontakt">Kontakt</a></span><span>WAPRO, KSeF i Shoper to nazwy należące do ich właścicieli.</span></footer>
+<footer><span>SortedAI · wdrożenia agentów AI w firmach z każdej branży</span><span class="flinks"><a href="#faq">Najczęstsze pytania (FAQ)</a><a href="#kontakt">Kontakt</a><a href="polityka-prywatnosci.html">Polityka prywatności</a><a href="regulamin.html">Regulamin</a><a href="ogolne-warunki.html">Ogólne warunki</a><a href="umowa-powierzenia.html">Umowa powierzenia (RODO)</a></span><span>WAPRO, KSeF i Shoper to nazwy należące do ich właścicieli.</span></footer>
 
 <script>
 (function(){
