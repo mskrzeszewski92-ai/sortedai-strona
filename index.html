@@ -923,7 +923,10 @@ html{scrollbar-color:#24527e #061829;scrollbar-width:thin}
 section.dz{--bg:#061a2f;--ink:#eaf4ff;--card:#0b2747;--pale:#0e3350;--line:#1f4a75;--mute:#9fb6cf;--acc:#2DD4BF;
  position:relative;isolation:isolate;background:radial-gradient(900px 520px at 85% 0%,rgba(20,73,122,.45) 0%,transparent 70%),#061a2f;color:#eaf4ff}
 section.dz::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:24px 24px;-webkit-mask-image:radial-gradient(ellipse 90% 80% at 50% 0%,#000 30%,transparent 95%);mask-image:radial-gradient(ellipse 90% 80% at 50% 0%,#000 30%,transparent 95%)}
-section.dz+section.dz{border-top:1px solid #12355a}
+section.dz+section.dz{border-top:0}
+/* jedna ciągła strona: bez linii i bez odcięć tła między sekcjami */
+section.dz,#kontakt{border-top:0!important;background:#061a2f!important}
+section.dz::before,#kontakt::before{-webkit-mask-image:none!important;mask-image:none!important;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px)!important;background-size:24px 24px!important;background-position:0 0!important}
 section.dz h2{color:#fff;font-size:clamp(32px,4.4vw,56px);font-weight:300;line-height:1.06;margin-top:14px;max-width:22ch}
 section.dz h2 b{font-weight:800;background:linear-gradient(90deg,#fff 0%,#c9fbef 55%,#d9f99d 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 section.dz .lead{color:#a9c3dc}
@@ -3420,24 +3423,22 @@ document.getElementById('burger').addEventListener('click',()=>{const o=nav.clas
 }
 </script>
 <script id="hflow-js">
-/* Plaster miodu (03, seria 3): heksagony przyklejone do strony, w naturalnie rozrzuconych polach; komórki powoli się rozświetlają */
+/* Reflektor z kurzem (15, seria 4): na początku każdej sekcji z góry pada stożek światła z drobinkami kurzu; stałe miejsca na stronie */
 (()=>{const c=document.getElementById('hflow3');if(!c)return;document.body.prepend(c);const x=c.getContext('2d');
 const T=[45,212,191],L=[163,230,53],rg=(k,a)=>`rgba(${k[0]},${k[1]},${k[2]},${a.toFixed(3)})`;
-const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;let W=0,H=0,D=1,t=0,last=performance.now();
-const fit=()=>{W=innerWidth;H=innerHeight;D=Math.min(2,devicePixelRatio||1);c.width=Math.round(W*D);c.height=Math.round(H*D);x.setTransform(D,0,0,D,0,0)};addEventListener('resize',fit);fit();
-const P=new Uint8Array(512);{let sd=20261209;const r=()=>{sd=(sd*1664525+1013904223)>>>0;return sd/4294967296};const p=[...Array(256).keys()];for(let i=255;i>0;i--){const j=r()*(i+1)|0;[p[i],p[j]]=[p[j],p[i]]}for(let i=0;i<512;i++)P[i]=p[i&255]}
-const fd=t=>t*t*t*(t*(t*6-15)+10),lp=(a,b,t)=>a+(b-a)*t,hs=(x,y,z)=>P[P[P[x&255]+(y&255)]+(z&255)]/255;
-function noise(x,y,z){const X=Math.floor(x),Y=Math.floor(y),Z=Math.floor(z),u=fd(x-X),v=fd(y-Y),w=fd(z-Z);
- return lp(lp(lp(hs(X,Y,Z),hs(X+1,Y,Z),u),lp(hs(X,Y+1,Z),hs(X+1,Y+1,Z),u),v),lp(lp(hs(X,Y,Z+1),hs(X+1,Y,Z+1),u),lp(hs(X,Y+1,Z+1),hs(X+1,Y+1,Z+1),u),v),w)}
-const hex=(X,Y,r)=>{x.beginPath();for(let i=0;i<6;i++){const a=Math.PI/6+i*Math.PI/3;x.lineTo(X+r*Math.cos(a),Y+r*Math.sin(a))}x.closePath()};
-const sm=(a,b,v)=>{v=Math.min(1,Math.max(0,(v-a)/(b-a)));return v*v*(3-2*v)};
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;const S=.6;let W=0,H=0,t=0,last=performance.now();
+const fit=()=>{W=innerWidth;H=innerHeight;c.width=Math.round(W*S);c.height=Math.round(H*S);x.setTransform(S,0,0,S,0,0)};addEventListener('resize',fit);fit();
+const sd=k=>{const v=Math.sin(k*127.1+7.7)*43758.5;return v-Math.floor(v)};
+let A=[],chk=0;
+// kotwice: górne krawędzie widocznych, wysokich sekcji (bez paska menu)
+const scan=()=>{const out=[];let k=0;document.querySelectorAll('body section, main#brv, main#rzv, main#stv, #top').forEach(e=>{const r=e.getBoundingClientRect();if(r.height<380||r.width<300)return;const top=r.top+scrollY;if(out.some(o=>Math.abs(o.top-top)<300))return;k++;out.push({top,h:Math.min(r.height,1000),k})});
+ A=out.map(o=>{const r=sd(o.k),r2=sd(o.k+31);return {...o,fx:.52+.36*r,sw:.2+.12*r2,ph:r*20,D:[...Array(46)].map((_,i)=>({u:sd(o.k*50+i)*2-1,v:sd(o.k*50+i+.5),s:.02+sd(o.k*50+i+.3)*.05,p:sd(o.k*50+i+.7)*9}))}})};
 function f(now){const dt=Math.min(.05,(now-last)/1000)*(RM?.2:1);last=now;
- if(!document.hidden){t+=dt;const sy=scrollY,mob=W<700,r=mob?20:26,dx=r*Math.sqrt(3),dy=r*1.5,SC=mob?380:560;x.clearRect(0,0,W,H);x.lineWidth=1;
-  const j0=Math.floor((sy-r)/dy),j1=Math.ceil((sy+H+r)/dy);
-  for(let j=j0;j<=j1;j++){const Y=j*dy-sy,py=j*dy;for(let i=-1;i<W/dx+1;i++){const X=i*dx+(j&1?dx/2:0);
-   const m=sm(.52,.7,noise(X/SC+7.3,py/SC+1.7,0));if(m<.02)continue;   // pole plastra (stałe miejsce na stronie)
-   const v=Math.max(0,noise(i*.35,j*.35,t*.15)-.5)*2;
-   hex(X,Y,r-2);x.strokeStyle=rg(T,(.045+.3*v)*m);x.stroke();if(v>.4){x.fillStyle=rg(v>.75?L:T,.07*v*m);x.fill()}}}}
+ if(!document.hidden){t+=dt;if((chk-=dt)<=0){scan();chk=2}const sy=scrollY,mob=W<700;x.clearRect(0,0,W,H);
+  for(const a of A){const top=a.top-sy;if(top>H||top+a.h<0)continue;const cx=W*(mob?.5+.3*(a.fx-.7):a.fx)+W*.06*Math.sin(t*.22+a.ph),sp=W*a.sw*(mob?1.4:1),hh=a.h;
+   const g=x.createLinearGradient(0,top,0,top+hh);g.addColorStop(0,rg(T,.3));g.addColorStop(.6,rg(T,.1));g.addColorStop(1,rg(T,0));x.fillStyle=g;x.beginPath();x.moveTo(cx-30,top);x.lineTo(cx+30,top);x.lineTo(cx+sp,top+hh);x.lineTo(cx-sp,top+hh);x.closePath();x.filter='blur(24px)';x.fill();x.filter='none';
+   const gl=x.createRadialGradient(cx,top,0,cx,top,120);gl.addColorStop(0,rg(T,.3));gl.addColorStop(1,rg(T,0));x.fillStyle=gl;x.fillRect(cx-120,top-120,240,240);
+   for(const d of a.D){d.v=(d.v+d.s*dt*.5)%1;const Y=top+d.v*hh*.9,X=cx+d.u*(30+(sp-30)*d.v)*.85+Math.sin(t+d.p)*8,al=(1-d.v)*(.35+.35*Math.sin(t*2+d.p));if(al<=0)continue;x.fillStyle=(d.p>7?rg(L,al):`rgba(220,250,245,${al.toFixed(3)})`);x.fillRect(X,Y,2,2)}}}
  requestAnimationFrame(f)}
 requestAnimationFrame(f)})();
 </script>
