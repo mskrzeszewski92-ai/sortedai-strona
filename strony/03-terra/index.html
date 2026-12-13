@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>TERRA — Powolne wyprawy na wysokie płaskowyże</title>
+  <meta name="claude:search" content="TERRA Wyprawy. Małe grupy, bez rozkładu jazdy, powolne wędrówki po wysokich płaskowyżach. Zapisy na wyprawy 2027 otwarte. Jednostronicowa strona ze sceną 3D na żywo (WebGPU), projekt wzorcowy SortedAI dla fikcyjnej marki." />
+  <meta name="description" content="TERRA Wyprawy. Małe grupy, bez rozkładu jazdy, powolne wędrówki po wysokich płaskowyżach. Zapisy na wyprawy 2027 otwarte." />
+  <meta name="theme-color" content="#EFE9DC" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%23EFE9DC%22/%3E%3Cpath d=%22M3 24 L11 13 L15 18 L20 9 L29 24 Z%22 fill=%22%233F5A3C%22/%3E%3Ccircle cx=%2223%22 cy=%229%22 r=%223%22 fill=%22%23C7843E%22/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..600,0..100;1,9..144,300..600,0..100&family=Work+Sans:wght@300..600&display=swap" />
+  <script type="module" crossorigin src="./assets/03-terra-C9-5MhFM.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/03-terra-BLTOsJg_.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Przejdź do treści</a>
+
+  <div class="loader" role="status" aria-live="polite">
+    <div class="loader__inner">
+      <p class="loader__brand">Terra</p>
+      <div class="loader__map">
+        <svg viewBox="0 0 100 100" aria-hidden="true"><g class="loader__contours"></g><circle class="loader__pin" cx="50" cy="50" r="1.6" /></svg>
+        <span class="loader__corner loader__corner--tl">N 46°51′</span>
+        <span class="loader__corner loader__corner--br">E 11°02′</span>
+      </div>
+      <p class="loader__meta"><span class="loader__alt">1,240</span><span class="loader__unit">m</span></p>
+      <p class="loader__label">Badamy płaskowyż</p>
+    </div>
+  </div>
+
+  <canvas class="gl" aria-hidden="true"></canvas>
+
+  <div class="fallback-art" aria-hidden="true">
+    <div class="fb-card">
+      <svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="fbsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fb4c2" /><stop offset=".62" stop-color="#ecd3bd" /><stop offset="1" stop-color="#f3dcc4" /></linearGradient>
+          <linearGradient id="fbm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#55634f" /><stop offset="1" stop-color="#2f3d2b" /></linearGradient>
+        </defs>
+        <rect width="160" height="100" fill="url(#fbsky)" />
+        <circle cx="112" cy="55" r="3.2" fill="#fff4dd" />
+        <path d="M0 60 L14 50 L26 56 L40 42 L52 51 L63 45 L78 55 L95 44 L110 53 L124 47 L140 56 L160 49 L160 100 L0 100Z" fill="#b8c0bd" opacity=".75" />
+        <path d="M0 66 L18 52 L30 60 L48 38 L58 47 L70 41 L84 58 L100 49 L118 60 L136 52 L160 62 L160 100 L0 100Z" fill="#8d9a94" opacity=".85" />
+        <path d="M0 72 Q40 64 70 70 T160 68 L160 100 L0 100Z" fill="#6f7f66" />
+        <path d="M40 74 Q70 70 96 73 Q80 76 52 76Z" fill="#c9d6da" opacity=".9" />
+        <path d="M0 80 Q50 74 90 79 T160 77 L160 100 L0 100Z" fill="url(#fbm)" />
+      </svg>
+      <p class="fb-card__hand">Jezioro Velin, 5:40 rano. Światło dotarło tu przed nami.</p>
+    </div>
+  </div>
+
+  <div class="postcard-note" aria-hidden="true">
+    <p class="postcard-note__hand"><span>Jezioro Velin, 5:40 rano. Światło dotarło tu przed nami.</span></p>
+    <p class="postcard-note__print">Nº 03 · Płaskowyż Velin · 2050 m</p>
+  </div>
+  <p class="postcard-cue" aria-hidden="true">Przewiń albo poczekaj, by wejść</p>
+
+  <header class="nav">
+    <a class="nav__logo" href="#top" aria-label="Terra — start"><svg viewBox="0 0 40 20" aria-hidden="true"><path d="M1 19 L12 5 L17 11 L24 2 L39 19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" /></svg>Terra</a>
+    <nav aria-label="Menu główne">
+      <ul class="nav__links">
+        <li><a href="#plateau">Podróże</a></li>
+        <li><a href="#expeditions">Wyprawy 2027</a></li>
+        <li><a href="#book" class="nav__cta">Zarezerwuj miejsce</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main" class="content">
+    <section class="s s--hero" id="top" data-alt="1,240" data-name="Trailhead">
+      <p class="sr-only">Pocztówka z jeziorem Velin o świcie otwiera się w żywy krajobraz.</p>
+      <div class="s__text">
+        <p class="eyebrow">Terra Wyprawy &nbsp;·&nbsp; powolne wędrówki po wysokich płaskowyżach</p>
+        <h1 class="display hero-title">Wejdź w fotografię.</h1>
+        <p class="lede hero-lede">Niektóre miejsca nie chcą być płaskie. Dwunastu wędrowców, żadnego rozkładu, trzy tysiące metrów ciszy.</p>
+      </div>
+      <p class="scroll-cue" aria-hidden="true"><span></span>Przewiń, by wejść</p>
+    </section>
+
+    <section class="s s--left" id="plateau" data-alt="2,050" data-name="Plateau">
+      <div class="s__text">
+        <p class="num">I &nbsp;—&nbsp; Płaskowyż &nbsp;·&nbsp; 2,050 m</p>
+        <h2 class="title" data-split>Tam, gdzie na mapie kończą się linie.</h2>
+        <div class="note" data-reveal>
+          <p class="body">Jedenaście kilometrów otwartej trawy na dachu doliny. Żaden szlak nie jest oznaczony: idziemy poziomicą i stajemy, gdy staje wiatr.</p>
+          <dl class="spec">
+            <div><dt>Marsz</dt><dd>5–6 h dziennie</dd></div>
+            <div><dt>Grupa</dt><dd>maks. 12 osób</dd></div>
+            <div><dt>Noclegi</dt><dd>kamienne schroniska</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="s s--right" id="river" data-alt="1,610" data-name="River">
+      <div class="s__text">
+        <p class="num">II &nbsp;—&nbsp; Rzeka &nbsp;·&nbsp; 1,610 m</p>
+        <h2 class="title" data-split>Idź za wodą. Ona zna drogę w dół.</h2>
+        <div class="note" data-reveal>
+          <p class="body">Velin opada o czterysta metrów w jeden dzień, od mlecznej wody lodowca po przejrzyste zielone stawy. Rozbijamy obóz tam, gdzie zwalnia.</p>
+          <dl class="spec">
+            <div><dt>Dystans</dt><dd>14 km</dd></div>
+            <div><dt>Przeprawy</dt><dd>cztery, pieszo</dd></div>
+            <div><dt>Kąpiel</dt><dd>dla chętnych, zimna</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="s s--left" id="golden" data-alt="2,760" data-name="Golden hour">
+      <div class="s__text">
+        <p class="num">III &nbsp;—&nbsp; Złota godzina &nbsp;·&nbsp; 2,760 m</p>
+        <h2 class="title" data-split>O siódmej trawa zmienia się w mosiądz.</h2>
+        <div class="note" data-reveal>
+          <p class="body">W czerwcu niskie światło trwa tu prawie półtorej godziny. Cały dzień planujemy pod nie. Kolacja może poczekać.</p>
+          <a class="link" href="#expeditions" data-hover="Dates">Zobacz terminy 2027</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="s s--map" id="expeditions" data-alt="3,410" data-name="Expeditions">
+      <div class="s__text">
+        <p class="num">IV &nbsp;—&nbsp; Wyprawy 2027 &nbsp;·&nbsp; 3,410 m</p>
+        <h2 class="title" data-split>Pięć tras. Jeden powolny rok.</h2>
+      </div>
+      <ol class="cards">
+        <li class="card" data-route="0" data-reveal>
+          <p class="card__date">12–19 cze 2027</p>
+          <h3 class="card__name">Trawers Velin</h3>
+          <p class="card__meta">8 dni · 84 km · <span class="dots" aria-label="Trudność 2 z 3">●●○</span></p>
+          <p class="card__foot"><span>od 2400 €</span><span class="card__left">zostały 4 miejsca</span></p>
+        </li>
+        <li class="card" data-route="1" data-reveal data-delay="0.08">
+          <p class="card__date">18–24 cze 2027</p>
+          <h3 class="card__name">Długie światło <em>(przesilenie)</em></h3>
+          <p class="card__meta">7 dni · 62 km · <span class="dots" aria-label="Trudność 1 z 3">●○○</span></p>
+          <p class="card__foot"><span>od 2150 €</span><span class="card__left">lista rezerwowa</span></p>
+        </li>
+        <li class="card" data-route="2" data-reveal data-delay="0.16">
+          <p class="card__date">9–15 lip 2027</p>
+          <h3 class="card__name">Rzeka kamieni</h3>
+          <p class="card__meta">7 dni · 71 km · <span class="dots" aria-label="Trudność 2 z 3">●●○</span></p>
+          <p class="card__foot"><span>od 2250 €</span><span class="card__left">zostało 7 miejsc</span></p>
+        </li>
+        <li class="card" data-route="0" data-reveal data-delay="0.24">
+          <p class="card__date">2–11 sie 2027</p>
+          <h3 class="card__name">Wysoka linia</h3>
+          <p class="card__meta">10 dni · 118 km · <span class="dots" aria-label="Trudność 3 z 3">●●●</span></p>
+          <p class="card__foot"><span>od 3100 €</span><span class="card__left">zostało 5 miejsc</span></p>
+        </li>
+        <li class="card" data-route="2" data-reveal data-delay="0.32">
+          <p class="card__date">20–26 wrz 2027</p>
+          <h3 class="card__name">Pierwszy śnieg</h3>
+          <p class="card__meta">7 dni · 66 km · <span class="dots" aria-label="Trudność 2 z 3">●●○</span></p>
+          <p class="card__foot"><span>od 2300 €</span><span class="card__left">zostało 9 miejsc</span></p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="s s--book" id="book" data-alt="2,300" data-name="Baza">
+      <div class="s__text">
+        <p class="num">V &nbsp;—&nbsp; Baza &nbsp;·&nbsp; 2,300 m</p>
+        <h2 class="title" data-split>Plan podróży zostaw w domu.</h2>
+        <p class="body body--center" data-reveal>Wysyłamy przewodnik, listę rzeczy do spakowania i jedno pytanie: czego chcesz przestać słuchać przez tydzień?</p>
+        <div class="cta-row" data-reveal>
+          <a class="btn" href="mailto:walk@terra.example" data-hover="Write">Zarezerwuj miejsce</a>
+          <a class="link" href="#top">Wróć do pocztówki</a>
+        </div>
+      </div>
+      <footer class="foot">
+        <p>© 2026 TERRA Wyprawy — fikcyjna marka, projekt wzorcowy SortedAI.</p>
+        <p>Schronisko Velin, 2300 m · czynne od czerwca do października</p>
+      </footer>
+    </section>
+  </main>
+
+  <svg class="routes" aria-hidden="true"><g class="routes__g"></g></svg>
+
+  <nav class="trail" aria-label="Trasa przez stronę">
+    <svg class="trail__svg" preserveAspectRatio="none" aria-hidden="true">
+      <path class="trail__base" />
+      <path class="trail__walked" />
+    </svg>
+    <span class="trail__hiker" aria-hidden="true"></span>
+    <ol class="trail__marks"></ol>
+  </nav>
+
+  
+</body>
+</html>

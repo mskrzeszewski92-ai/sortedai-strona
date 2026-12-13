@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>FLUX — Kapitał, który płynie</title>
+  <meta name="claude:search" content="FLUX to skarbiec AI, który na bieżąco przesyła wolną gotówkę tam, gdzie pracuje najlepiej, przez 41 systemów bankowych. Jednostronicowa strona ze sceną 3D na żywo (WebGPU), projekt wzorcowy SortedAI dla fikcyjnej marki." />
+  <meta name="description" content="FLUX to skarbiec AI, który na bieżąco przesyła wolną gotówkę tam, gdzie pracuje najlepiej, przez 41 systemów bankowych." />
+  <meta name="theme-color" content="#0a0a0c" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%230a0a0c%22/%3E%3Cpath d=%22M6 20c4-8 8 4 12-4s6-6 8-6%22 fill=%22none%22 stroke=%22%233dffc5%22 stroke-width=%223%22 stroke-linecap=%22round%22/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@200..700&family=Geist+Mono:wght@400..600&display=swap" />
+  <script type="module" crossorigin src="./assets/09-flux-BBkxgp2e.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/09-flux-BYXdWrob.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Przejdź do treści</a>
+
+  <svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <filter id="ink-loader" x="-10%" y="-30%" width="120%" height="160%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.018 0.045" numOctaves="2" seed="7" result="n">
+        <animate attributeName="baseFrequency" dur="9s" values="0.018 0.045;0.026 0.03;0.018 0.045" repeatCount="indefinite" />
+      </feTurbulence>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="14" xChannelSelector="R" yChannelSelector="G" result="d" />
+      <feGaussianBlur in="d" stdDeviation="0.6" />
+    </filter>
+  </svg>
+
+  <div class="loader" role="status" aria-live="polite">
+    <p class="loader__brand"><span class="mark" aria-hidden="true"></span>FLUX</p>
+    <p class="loader__num" aria-hidden="true"><span class="loader__digits">00</span></p>
+    <p class="loader__label">Otwieramy zbiornik</p>
+    <p class="loader__meta mono"><span>Silnik płynności</span><span class="loader__backend">—</span></p>
+  </div>
+
+  <canvas class="gl" aria-hidden="true"></canvas>
+  <div class="fallback-art" aria-hidden="true">
+    <i class="fb fb--a"></i><i class="fb fb--b"></i><i class="fb fb--c"></i>
+    <svg class="fb-curve" viewBox="0 0 100 60" preserveAspectRatio="none"><path d="M0 55 C 20 52, 30 40, 45 38 S 70 20, 100 4" /></svg>
+  </div>
+
+  <header class="bar">
+    <a class="brand" href="#overview" aria-label="FLUX — przegląd"><span class="mark" aria-hidden="true"></span>FLUX</a>
+    <nav class="tabs" aria-label="Sekcje">
+      <span class="tabs__ind" aria-hidden="true"></span>
+      <a class="tab" href="#overview">Przegląd</a>
+      <a class="tab" href="#liquidity">Płynność</a>
+      <a class="tab" href="#routing">Kierowanie</a>
+      <a class="tab" href="#security">Bezpieczeństwo</a>
+      <a class="tab" href="#access">Dostęp</a>
+    </nav>
+    <p class="bar__status mono"><span class="pulse" aria-hidden="true"></span>Na żywo <span class="bar__clock" data-clock>00:00:00</span> UTC</p>
+  </header>
+
+  <main id="main" class="content">
+    <!-- 00 · HERO -->
+    <section class="s s--hero" id="overview" data-scene="hero">
+      <div class="paint paint--hero" data-paint aria-hidden="true">
+        <span class="tag tag--start mono">2021 · $0.04B</span>
+        <span class="tag tag--end mono">2026 · 4,8 mld $ przesłane</span>
+      </div>
+      <div class="s__text">
+        <p class="eyebrow mono"><span class="chip">Skarbiec AI</span> dla działów finansów, które działają szybko</p>
+        <h1 class="display" data-ink>Kapitał, który <span class="accent">płynie.</span></h1>
+        <p class="lede" data-reveal data-delay="0.5">FLUX przesuwa wolną gotówkę tam, gdzie pracuje najlepiej: przez 41 banków, 9 walut i każdą sekundę doby. Dotknij cieczy.</p>
+        <div class="cta" data-reveal data-delay="0.7">
+          <a class="btn" href="#access" data-hover="Join">Uzyskaj wczesny dostęp</a>
+          <a class="link" href="#liquidity">Zobacz, jak płynie</a>
+        </div>
+      </div>
+      <dl class="stats mono" data-reveal data-delay="0.9">
+        <div><dt>Przesłane w 2026</dt><dd>$4.82B</dd></div>
+        <div><dt>Mediana rozliczenia</dt><dd>0.31 s</dd></div>
+        <div><dt>Systemy bankowe</dt><dd>41</dd></div>
+      </dl>
+    </section>
+
+    <!-- 01 · LIQUIDITY -->
+    <section class="s s--split" id="liquidity" data-scene="chart">
+      <div class="s__text">
+        <p class="num mono">01 — Płynność na żywo</p>
+        <h2 class="title" data-ink>Każdy dolar widoczny w chwili, gdy się rusza.</h2>
+        <p class="body" data-reveal>FLUX co 300 ms odczytuje każde podłączone konto i rysuje Twoją pozycję na bieżąco. Nie na koniec dnia i nie w arkuszu.</p>
+        <div class="ticker" data-reveal>
+          <div class="tick tick--wide"><span class="tick__k">Saldo skarbca</span><span class="tick__v mono" data-live="balance">$4,826,310,442</span><span class="tick__d mono" data-live="delta">+0.42% · 24h</span></div>
+          <div class="tick"><span class="tick__k">Średnia rentowność</span><span class="tick__v mono" data-live="yield">5.42%</span></div>
+          <div class="tick"><span class="tick__k">Wolna gotówka</span><span class="tick__v mono" data-live="idle">0.8%</span></div>
+        </div>
+      </div>
+      <figure class="paint paint--chart" data-paint>
+        <figcaption class="paint__cap mono"><span class="pulse" aria-hidden="true"></span>Płynność netto · ostatnie 24 h</figcaption>
+        <div class="paint__y mono" aria-hidden="true"><span>$5.0B</span><span>$4.6B</span><span>$4.2B</span></div>
+        <div class="paint__x mono" aria-hidden="true"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>Teraz</span></div>
+        <p class="sr-only">Wykres płynności netto z ostatnich 24 godzin, wzrost z 4,3 do 4,8 mld dolarów, ze słupkami wpływów co godzinę.</p>
+      </figure>
+    </section>
+
+    <!-- 02 · ROUTING -->
+    <section class="s s--routes" id="routing" data-scene="routes">
+      <div class="s__text">
+        <p class="num mono">02 — Kierowanie przez AI</p>
+        <h2 class="title" data-ink>Płatności same znajdują drogę.</h2>
+        <p class="body" data-reveal>Nasz model waży opłaty, spready walutowe, godziny graniczne i ryzyko kontrahenta, a potem dzieli, łączy i rozlicza każdą płatność najtańszymi kanałami.</p>
+      </div>
+      <div class="paint paint--routes" data-paint aria-hidden="true">
+        <svg class="rails" preserveAspectRatio="none"></svg>
+        <span class="node node--src mono" data-node="s0" style="--x:.02;--y:.16">Wypłaty · USD</span>
+        <span class="node node--src mono" data-node="s1" style="--x:.02;--y:.5">Dostawcy · EUR</span>
+        <span class="node node--src mono" data-node="s2" style="--x:.02;--y:.84">Wymiana walut · GBP</span>
+        <span class="node node--hub mono" data-node="h0" style="--x:.46;--y:.33">Model FLUX</span>
+        <span class="node node--hub mono" data-node="h1" style="--x:.54;--y:.7">Model FLUX</span>
+        <span class="node node--dst mono" data-node="d0" style="--x:.98;--y:.1">SEPA Instant</span>
+        <span class="node node--dst mono" data-node="d1" style="--x:.98;--y:.38">Fedwire</span>
+        <span class="node node--dst mono" data-node="d2" style="--x:.98;--y:.64">RTP</span>
+        <span class="node node--dst mono" data-node="d3" style="--x:.98;--y:.9">Rynek pieniężny</span>
+      </div>
+      <dl class="stats stats--routes mono" data-reveal>
+        <div><dt>Śr. koszt płatności</dt><dd>0.04%</dd></div>
+        <div><dt>Ocenione trasy / s</dt><dd>1.2M</dd></div>
+        <div><dt>Nieudane rozliczenia</dt><dd>0.002%</dd></div>
+      </dl>
+    </section>
+
+    <!-- 03 · SECURITY -->
+    <section class="s s--split s--rev" id="security" data-scene="vault">
+      <div class="paint paint--vault" data-paint aria-hidden="true">
+        <span class="vault__label mono">Wydzielone · 1:1</span>
+      </div>
+      <div class="s__text">
+        <p class="num mono">03 — Bezpieczeństwo &amp; zgodność</p>
+        <h2 class="title" data-ink>Płynnie na powierzchni. Skała pod spodem.</h2>
+        <p class="body" data-reveal>Środki zostają na wydzielonych kontach w nadzorowanych bankach partnerskich. FLUX nigdy nie trzyma Twoich kluczy, a każdy ruch jest podpisany, zapisany i odwracalny do chwili rozliczenia.</p>
+        <ul class="badges mono" data-reveal>
+          <li>SOC 2 Type II</li>
+          <li>ISO 27001</li>
+          <li>PCI DSS L1</li>
+          <li>MiCA &amp; gotowe na DORA</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 04 · ACCESS -->
+    <section class="s s--access" id="access" data-scene="mark">
+      <div class="paint paint--mark" data-paint aria-hidden="true"></div>
+      <div class="s__text">
+        <p class="num mono">04 — Dostęp</p>
+        <h2 class="title" data-ink>Pozwól kapitałowi płynąć.</h2>
+        <p class="body" data-reveal>Co miesiąc przyjmujemy dwadzieścia działów finansów. Zostaw firmowy e-mail, a w ciągu 48 godzin otworzymy Ci środowisko testowe.</p>
+        <form class="access" data-reveal novalidate>
+          <label class="sr-only" for="email">Firmowy e-mail</label>
+          <input id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="ty@firma.pl" required />
+          <button class="btn" type="submit" data-hover="Send">Poproś o dostęp</button>
+        </form>
+        <p class="form-note mono" aria-live="polite">Wersja demonstracyjna, nic nie jest nigdzie wysyłane.</p>
+      </div>
+      <footer class="foot mono">
+        <p>© 2026 FLUX Treasury Inc. — fikcyjna marka, projekt wzorcowy SortedAI.</p>
+        <p>Nowy Jork · Londyn · Warszawa</p>
+      </footer>
+    </section>
+  </main>
+
+  
+</body>
+</html>

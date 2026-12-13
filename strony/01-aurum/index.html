@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>AURUM — Złoto, zanim wybierze kształt</title>
+  <meta name="claude:search" content="Maison Aurum. Biżuteria odlewana z jednej kropli płynnego złota. Jednostronicowa strona ze sceną 3D na żywo (WebGPU), projekt wzorcowy SortedAI dla fikcyjnej marki." />
+  <meta name="description" content="Maison Aurum. Biżuteria odlewana z jednej kropli płynnego złota." />
+  <meta name="theme-color" content="#0b0907" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%2212%22 fill=%22%23e8c27a%22/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..500&family=Inter+Tight:wght@300;400;500&display=swap" />
+  <script type="module" crossorigin src="./assets/01-aurum-B4gYXTeS.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/01-aurum-Eg4AGKU1.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Przejdź do treści</a>
+
+  <div class="loader" role="status" aria-live="polite">
+    <div class="loader__inner">
+      <p class="loader__brand">Aurum</p>
+      <p class="loader__temp-row"><span class="loader__temp">20</span><span class="loader__unit">°C</span></p>
+      <div class="loader__bar"><span class="loader__fill"></span></div>
+      <p class="loader__label">Ważymy złoto</p>
+      <p class="loader__melt">Złoto topi się w 1064 °C</p>
+    </div>
+  </div>
+
+  <canvas class="gl" aria-hidden="true"></canvas>
+  <div class="fallback-art" aria-hidden="true"><div class="fallback-orb"></div></div>
+
+  <header class="nav">
+    <a class="nav__logo" href="#top" aria-label="Aurum — start">AVRVM</a>
+    <nav aria-label="Menu główne">
+      <ul class="nav__links">
+        <li><a href="#ring">Kolekcja</a></li>
+        <li><a href="#mark">Maison</a></li>
+        <li><a href="#atelier" class="nav__cta">Prywatny pokaz</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main" class="content">
+    <section class="s s--hero" id="top">
+      <div class="s__text">
+        <p class="eyebrow">Maison Aurum &nbsp;·&nbsp; Kraków, od 1931</p>
+        <h1 class="display" data-split>Złoto, zanim wybierze kształt.</h1>
+        <p class="lede" data-reveal data-delay="0.35">Każdy wyrób Aurum zaczyna się od jednej kropli w 1064 °C. Dotknij jej.</p>
+      </div>
+      <p class="scroll-cue" aria-hidden="true"><span></span>Przewiń, by odlać</p>
+    </section>
+
+    <section class="s s--right" id="ring">
+      <div class="s__text">
+        <p class="num">I — Pierścionek</p>
+        <h2 class="title" data-split>Odlany raz. Noszony przez całe życie.</h2>
+        <p class="body" data-reveal>Jedna ciągła obrączka odlana bez łączenia. Perła sygnetu to ostatnia kropla odlewu, zostawiona dokładnie tam, gdzie zastygła.</p>
+        <dl class="spec" data-reveal>
+          <div><dt>Stop</dt><dd>złoto 18k z recyklingu</dd></div>
+          <div><dt>Waga</dt><dd>9.4 g</dd></div>
+          <div><dt>Wykonanie</dt><dd>na miarę, 6 tygodni</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="s s--left" id="bangle">
+      <div class="s__text">
+        <p class="num">II — Bransoleta</p>
+        <h2 class="title" data-split>Kuta ręcznie, 2400 uderzeń.</h2>
+        <p class="body" data-reveal>Każde uderzenie zostawia fasetę. Każda faseta łapie inne okno w pokoju. Żadne dwie bransolety nie trzymają tego samego światła.</p>
+        <a class="link" href="#atelier" data-hover="View">Poznaj bransoletę</a>
+      </div>
+    </section>
+
+    <section class="s s--right" id="mark">
+      <div class="s__text">
+        <p class="num">III — Znak</p>
+        <h2 class="title" data-split>Nasz podpis jest płynny.</h2>
+        <p class="body" data-reveal>Litera „A” Aurum trafia na każdy wyrób od 1931 roku. Trzy pociągnięcia metalu łączą się, gdy jest jeszcze płynny, więc łączeń nigdy nie widać.</p>
+      </div>
+    </section>
+
+    <section class="s s--center" id="atelier">
+      <div class="s__text">
+        <p class="num">IV — Pracownia</p>
+        <h2 class="title" data-split>Przyjdź zobaczyć odlew.</h2>
+        <p class="body" data-reveal>Prywatne pokazy po umówieniu w Krakowie i Genewie. Przynieś wspomnienie, a my je odlejemy.</p>
+        <div class="cta-row" data-reveal>
+          <a class="btn" href="mailto:atelier@aurum.example" data-hover="Write">Umów prywatny pokaz</a>
+          <a class="link" href="#top">Wróć do kropli</a>
+        </div>
+      </div>
+      <footer class="foot">
+        <p>© 2026 Maison Aurum — fikcyjna marka, projekt wzorcowy SortedAI.</p>
+        <p>Ul. Floriańska 1, Kraków · Rue du Rhône 1, Genève</p>
+      </footer>
+    </section>
+  </main>
+
+  
+</body>
+</html>

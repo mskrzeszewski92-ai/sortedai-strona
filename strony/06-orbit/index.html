@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>ORBIT — Planeta odświeżana co dwie godziny</title>
+  <meta name="claude:search" content="ORBIT. Konstelacja 48 małych satelitów obserwacji Ziemi. Rozdzielczość 30 cm, każdy punkt na Ziemi co dwie godziny. Jednostronicowa strona ze sceną 3D na żywo (WebGPU), projekt wzorcowy SortedAI dla fikcyjnej marki." />
+  <meta name="description" content="ORBIT. Konstelacja 48 małych satelitów obserwacji Ziemi. Rozdzielczość 30 cm, każdy punkt na Ziemi co dwie godziny." />
+  <meta name="theme-color" content="#02030a" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%227%22 fill=%22%235aa9ff%22/%3E%3Cellipse cx=%2216%22 cy=%2216%22 rx=%2214%22 ry=%225%22 fill=%22none%22 stroke=%22%23e8eef6%22 stroke-width=%221.4%22 transform=%22rotate(-24 16 16)%22/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Sora:wght@200;300;400;600&display=swap" />
+  <script type="module" crossorigin src="./assets/06-orbit-BbjzLTl_.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/06-orbit-DYRKK18f.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Przejdź do treści</a>
+
+  <div class="loader" role="status" aria-live="polite">
+    <div class="loader__inner">
+      <svg class="loader__orbit" viewBox="0 0 220 220" aria-hidden="true">
+        <defs>
+          <radialGradient id="lp" cx="38%" cy="34%" r="70%">
+            <stop offset="0" stop-color="#5aa9ff" stop-opacity=".55" />
+            <stop offset=".55" stop-color="#0b1a33" stop-opacity=".9" />
+            <stop offset="1" stop-color="#02030a" />
+          </radialGradient>
+        </defs>
+        <circle class="loader__planet" cx="110" cy="110" r="34" fill="url(#lp)" />
+        <circle class="loader__track" cx="110" cy="110" r="88" />
+        <circle class="loader__arc" cx="110" cy="110" r="88" pathLength="1" />
+        <g class="loader__sat"><circle cx="110" cy="22" r="3.2" /></g>
+      </svg>
+      <p class="loader__pct"><span class="loader__num">000</span><span class="loader__unit">%</span></p>
+      <p class="loader__label">Łapiemy sygnał</p>
+      <ol class="loader__log" aria-hidden="true"></ol>
+    </div>
+  </div>
+
+  <canvas class="gl" aria-hidden="true"></canvas>
+  <div class="fallback-art" aria-hidden="true"><div class="fb-stars"></div><div class="fb-planet"></div><div class="fb-sun"></div></div>
+
+  <header class="nav">
+    <a class="nav__logo" href="#top" aria-label="ORBIT — start"><span class="nav__mark" aria-hidden="true"></span>ORBIT</a>
+    <nav aria-label="Menu główne">
+      <ul class="nav__links">
+        <li><a href="#constellation">Konstelacja</a></li>
+        <li><a href="#kestrel">Kestrel</a></li>
+        <li><a href="#kestrel" class="nav__cta">Zamów zdjęcie</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <aside class="alt" aria-label="Skala wysokości — przejdź do skali">
+    <div class="alt__rail" aria-hidden="true"></div>
+    <div class="alt__marker" aria-hidden="true"><span class="alt__val">10<sup>7</sup> m</span></div>
+    <ol class="alt__stops"></ol>
+  </aside>
+
+  <div class="hud" aria-hidden="true">
+    <p class="hud__stage">01 / Planeta</p>
+    <dl>
+      <div><dt>Wys.</dt><dd class="hud__alt">18 500 km</dd></div>
+      <div><dt>Szer.</dt><dd class="hud__lat">00.00° N</dd></div>
+      <div><dt>Dł.</dt><dd class="hud__lon">000.00° E</dd></div>
+      <div><dt>Met</dt><dd class="hud__met">T+00:00:00</dd></div>
+    </dl>
+  </div>
+
+  <div class="labels" aria-hidden="true">
+    <p class="tag" data-tag="sol"><span>Słońce · Ramię Oriona</span><small>jesteś tutaj</small></p>
+    <p class="tag" data-tag="home"><span>Trzecia planeta · 1 AU</span><small>ORBIT HQ</small></p>
+    <p class="tag" data-tag="kestrel"><span>Kestrel-01 · 520 km</span><small>zdjęcia · 7,6 km/s</small></p>
+    <p class="tag" data-tag="city"><span>Port Velan · 23:41 LT</span><small>policzono 4,2 mln świateł</small></p>
+  </div>
+
+  <main id="main" class="content">
+    <section class="s s--hero" id="top" data-stage="Planet">
+      <div class="s__text">
+        <p class="eyebrow">ORBIT — obserwacja Ziemi co dwie godziny</p>
+        <h1 class="display" data-split>Planeta, odświeżona.</h1>
+        <p class="lede" data-reveal data-delay="0.35">Czterdzieści osiem małych satelitów utrzymuje jeden ciągły obraz świata, który nie przestaje się zmieniać. Przeciągnij, by go obrócić. Przewiń, by zobaczyć, jak daleko musieliśmy polecieć, żeby to zbudować.</p>
+      </div>
+      <p class="scroll-cue" aria-hidden="true"><span></span><em>Przewiń · 10<sup>7</sup> → 10<sup>20</sup> m</em></p>
+    </section>
+
+    <section class="s s--left" id="galaxy" data-stage="Galaxy">
+      <div class="s__text">
+        <p class="num">01 · 10<sup>20</sup> m · Galaktyka</p>
+        <h2 class="title" data-split>Zacznij od krawędzi mapy.</h2>
+        <p class="body" data-reveal>Czterysta miliardów słońc w jednej powolnej spirali. W dwóch trzecich drogi od środka, na spokojnym ramieniu, żółty karzeł. To całe sąsiedztwo, które nas obchodzi. Teraz wracamy.</p>
+      </div>
+    </section>
+
+    <section class="s s--right" id="system" data-stage="System">
+      <div class="s__text">
+        <p class="num">02 · 10<sup>13</sup> m · Układ</p>
+        <h2 class="title" data-split>Jedna gwiazda. Jeden świat wart obserwacji.</h2>
+        <p class="body" data-reveal>Każdy pożar lasu, żniwa, powódź i nowy pas startowy dzieją się na kuli o średnicy 12 742 km. Na tyle małej, że da się obserwować całość.</p>
+      </div>
+    </section>
+
+    <section class="s s--left" id="constellation" data-stage="Orbit">
+      <div class="s__text">
+        <p class="num">03 · 10<sup>6</sup> m · Konstelacja</p>
+        <h2 class="title" data-split>Czterdzieści osiem oczu na jedną kulę.</h2>
+        <p class="body" data-reveal>Sześć płaszczyzn orbit na 520 km, trzy polarne i trzy nachylone. Dzięki nim żadne miejsce na Ziemi nie czeka dłużej niż dwie godziny na kolejne zdjęcie.</p>
+        <dl class="stats" data-reveal>
+          <div><dt>Satelity</dt><dd><b>48</b></dd></div>
+          <div><dt>Rozdzielczość</dt><dd><b>30</b> cm</dd></div>
+          <div><dt>Powrót nad punkt</dt><dd><b>2</b> h</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="s s--right" id="surface" data-stage="Surface">
+      <div class="s__text">
+        <p class="num">04 · 10<sup>5</sup> m · Powierzchnia</p>
+        <h2 class="title" data-split>Chmury się rozstępują. Wybrzeże się budzi.</h2>
+        <p class="body" data-reveal>Nasz kanał nocny liczy latarnie z orbity. Widzimy, jak miasto portowe zapala się ulica po ulicy, zanim zauważy to kapitan portu.</p>
+        <dl class="stats stats--two" data-reveal>
+          <div><dt>Kanał nocny</dt><dd><b>12</b>-bit</dd></div>
+          <div><dt>Opóźnienie</dt><dd><b>&lt;9</b> min</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="s s--left s--final" id="kestrel" data-stage="Kestrel">
+      <div class="s__text">
+        <p class="num">05 · 10<sup>0</sup> m · Satelita</p>
+        <h2 class="title" data-split>Kestrel. Trzydzieści osiem kilogramów uwagi.</h2>
+        <p class="body" data-reveal>Teleskop 35 cm, korpus owinięty złotą folią i dwa skrzydła rozkładane do 6 m. Budowane po osiem, wynoszone we wspólnych startach, na koniec służby spalają się w atmosferze.</p>
+        <dl class="spec" data-reveal>
+          <div><dt>Masa</dt><dd>38 kg</dd></div>
+          <div><dt>Apertura</dt><dd>35 cm</dd></div>
+          <div><dt>Moc</dt><dd>240 W</dd></div>
+          <div><dt>Transmisja</dt><dd>3.2 Gbps</dd></div>
+        </dl>
+        <div class="cta-row" data-reveal>
+          <a class="btn" href="mailto:tasking@orbit.example" data-hover="Uplink">Zamów zdjęcie</a>
+          <a class="link" href="#top">Wróć do 10<sup>7</sup> m</a>
+        </div>
+      </div>
+      <footer class="foot">
+        <p>© 2026 ORBIT Space Systems — fikcyjna marka, projekt wzorcowy SortedAI.</p>
+        <p>Stacje naziemne: Svalbard · Punta Arenas · Kraków</p>
+      </footer>
+    </section>
+  </main>
+
+  
+</body>
+</html>

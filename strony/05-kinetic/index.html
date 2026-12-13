@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>KINETIC — Litery, które się ruszają</title>
+  <meta name="claude:search" content="Kinetic to agencja kreatywna, która zaczyna od liter. Budujemy marki z liter, które mają wagę: spadają, zderzają się i dają się rzucać. Jednostronicowa strona ze sceną 3D na żywo (WebGPU), projekt wzorcowy SortedAI dla fikcyjnej marki." />
+  <meta name="description" content="Kinetic to agencja kreatywna, która zaczyna od liter. Budujemy marki z liter, które mają wagę: spadają, zderzają się i dają się rzucać." />
+  <meta name="theme-color" content="#141414" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%23141414%22/%3E%3Cpath d=%22M8 6h5v8l6-8h6l-7 9 7 11h-6l-6-9v9H8z%22 fill=%22%23ECE8E1%22/%3E%3Crect x=%228%22 y=%2227%22 width=%2217%22 height=%221.6%22 fill=%22%23FF3D00%22/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Space+Mono:wght@400;700&display=swap" />
+  <script type="module" crossorigin src="./assets/05-kinetic-D5KcwhLX.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/05-kinetic-DsGPzCpK.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Przejdź do treści</a>
+
+  <div class="loader" role="status" aria-live="polite" aria-label="Ładowanie">
+    <div class="loader__inner">
+      <p class="loader__meta"><span>Kinetic®</span><span class="loader__count" aria-hidden="true">000</span></p>
+      <svg class="loader__word" aria-hidden="true"></svg>
+      <p class="loader__meta loader__meta--bottom"><span class="loader__label">Rozgrzewamy piec</span><span>Litery w ruchu</span></p>
+    </div>
+  </div>
+
+  <canvas class="gl" aria-hidden="true"></canvas>
+  <div class="fallback-art" aria-hidden="true"></div>
+
+  <header class="nav">
+    <a class="nav__logo" href="#top" aria-label="Kinetic — start">Kinetic<i aria-hidden="true"></i></a>
+    <p class="nav__meta">Agencja kreatywna od liter<br />Rotterdam — zdalnie</p>
+    <nav aria-label="Menu główne">
+      <ul class="nav__links">
+        <li><a href="#capabilities">Co robimy</a></li>
+        <li><a href="#work">Realizacje</a></li>
+        <li><a href="#contact" class="nav__cta">Napisz do nas</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="counter" aria-hidden="true">
+    <span class="counter__win"><span class="counter__digits"><span>01</span><span>02</span><span>03</span><span>04</span><span>05</span></span></span>
+    <span class="counter__of">/05</span>
+    <span class="counter__label">Stos</span>
+  </div>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__track">
+      <span>Identyfikacje w ruchu</span><span>Systemy marki</span><span>Typografia przestrzenna</span><span>Interaktywne instalacje</span><span>Fonty zmienne</span><span>Czołówki</span><span>3D na żywo</span><span>Dźwięk dla liter</span>
+    </div>
+  </div>
+
+  <main id="main" class="content">
+    <section class="s s--hero" id="top" data-label="Stos">
+      <h1 class="sr-only">Kinetic, agencja kreatywna od liter. Słowo KINETIC spada jako ciężkie litery 3D.</h1>
+      <div class="hero__copy">
+        <p class="eyebrow">Agencja kreatywna — od 2014</p>
+        <p class="lede" data-reveal data-delay="1.6">Budujemy marki z liter, które mają <em>wagę</em>. Spadają, zderzają się i lądują trochę krzywo.</p>
+        <p class="hint" aria-hidden="true"><span class="hint__dot"></span><span class="hint__txt">Złap literę. Rzuć nią.</span></p>
+      </div>
+    </section>
+
+    <section class="s s--manifesto" id="manifesto" data-label="Manifest">
+      <p class="eyebrow">02 — Manifest</p>
+      <h2 class="statement" data-split>Litery to przedmioty. Daj im masę, a same zaczną opowiadać historie.</h2>
+      <p class="body" data-reveal>Od dziesięciu lat traktujemy litery jak materiał, który można układać, upuszczać, giąć i się nim bawić. Tak zbudowane identyfikacje nie stoją w miejscu na ekranie. Ruszają się, jakby naprawdę chciały.</p>
+    </section>
+
+    <section class="s s--caps" id="capabilities" data-label="Co robimy">
+      <div class="caps__sticky">
+        <div class="caps__panel">
+          <p class="eyebrow">03 — Co robimy</p>
+          <h2 class="title" data-split>Cztery sposoby, by wprawić coś w ruch.</h2>
+          <ol class="caps__list">
+            <li data-word="MOTION"><span class="caps__n">01</span><span class="caps__w">Ruch</span><span class="caps__d">Systemy identyfikacji z zachowaniem: zasady, jak marka spada, odbija się i układa.</span></li>
+            <li data-word="BRAND"><span class="caps__n">02</span><span class="caps__w">Marka</span><span class="caps__d">Autorskie kroje, logotypy i zasady, które utrzymują ich ciężar.</span></li>
+            <li data-word="SPACE"><span class="caps__n">03</span><span class="caps__w">Przestrzeń</span><span class="caps__d">Litery w skali pomieszczeń: oznakowanie, wystawy, 3D na żywo.</span></li>
+            <li data-word="PLAY"><span class="caps__n">04</span><span class="caps__w">Zabawa</span><span class="caps__d">Interaktywne prace, których ludzie nie mogą przestać dotykać, na ekranach i w przestrzeni publicznej.</span></li>
+          </ol>
+        </div>
+        <p class="caps__progress" aria-hidden="true"><span class="caps__bar"><i></i></span><span class="caps__now">Ring 01 — Kinetic</span></p>
+      </div>
+    </section>
+
+    <section class="s s--work" id="work" data-label="Realizacje">
+      <div class="work__head">
+        <p class="eyebrow">04 — Wybrane realizacje</p>
+        <h2 class="title" data-split>Ostatnio rzucone.</h2>
+      </div>
+      <ul class="work__list">
+        <li class="work__item" data-glyph="O" data-tone="vermilion">
+          <a href="#contact" data-hover="View">
+            <span class="work__yr">2026</span><span class="work__name">Hollow</span><span class="work__what">Zmienna identyfikacja — Nordlys Records</span><span class="work__tag">Motion / Brand</span>
+          </a>
+        </li>
+        <li class="work__item" data-glyph="S" data-tone="ceramic">
+          <a href="#contact" data-hover="View">
+            <span class="work__yr">2025</span><span class="work__name">Stack Week</span><span class="work__what">System festiwalu — Rotterdam Design Week</span><span class="work__tag">Brand / Space</span>
+          </a>
+        </li>
+        <li class="work__item" data-glyph="K" data-tone="charcoal">
+          <a href="#contact" data-hover="View">
+            <span class="work__yr">2025</span><span class="work__name">Tumble</span><span class="work__what">Interaktywna ściana liter — Museum of Play</span><span class="work__tag">Space / Play</span>
+          </a>
+        </li>
+        <li class="work__item" data-glyph="P" data-tone="grey">
+          <a href="#contact" data-hover="View">
+            <span class="work__yr">2024</span><span class="work__name">Pressure</span><span class="work__what">System opakowań — Kaskade Coffee</span><span class="work__tag">Marka</span>
+          </a>
+        </li>
+        <li class="work__item" data-glyph="A" data-tone="vermilion">
+          <a href="#contact" data-hover="View">
+            <span class="work__yr">2024</span><span class="work__name">Afterimage</span><span class="work__what">Czołówka — Ödön Films</span><span class="work__tag">Ruch</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <section class="s s--contact" id="contact" data-label="Kontakt">
+      <h2 class="sr-only">Napisz do nas</h2>
+      <div class="contact__row">
+        <div>
+          <p class="eyebrow">05 — Kontakt</p>
+          <a class="contact__mail" href="mailto:hello@kinetic.example" data-hover="Write">hello@kinetic.example</a>
+        </div>
+        <div class="contact__meta">
+          <p>Nowe projekty — Mara Okafor<br />+31 10 000 00 00</p>
+          <p>Studio — Schiehaven 1, Rotterdam</p>
+          <p><a href="#top" class="contact__top" data-hover="Up">Upuść jeszcze raz ↑</a></p>
+        </div>
+      </div>
+      <footer class="foot">
+        <p>© 2026 Kinetic — fikcyjna marka, projekt wzorcowy SortedAI.</p>
+        <p>Krój „Kinetic Display” narysowany w kodzie · Archivo &amp; Space Mono (OFL)</p>
+      </footer>
+    </section>
+  </main>
+
+  <div class="preview" aria-hidden="true"><div class="preview__card"></div></div>
+
+  
+</body>
+</html>

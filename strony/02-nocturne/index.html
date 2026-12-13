@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>NOCTURNE — Biuro Architektury Nocy</title>
+  <meta name="claude:search" content="Nocturne to biuro architektoniczne, które projektuje budynki na drugie dwanaście godzin doby: plany, bryły i światło rysowane po zmroku. Jednostronicowa strona ze sceną 3D na żywo (WebGPU), projekt wzorcowy SortedAI dla fikcyjnej marki." />
+  <meta name="description" content="Nocturne to biuro architektoniczne, które projektuje budynki na drugie dwanaście godzin doby: plany, bryły i światło rysowane po zmroku." />
+  <meta name="theme-color" content="#05070D" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 fill=%22%2305070D%22/%3E%3Crect x=%229%22 y=%226%22 width=%2214%22 height=%2222%22 fill=%22none%22 stroke=%22%23EDEAE3%22 stroke-width=%221.5%22/%3E%3Crect x=%2213%22 y=%2211%22 width=%222.5%22 height=%222.5%22 fill=%22%23FFB347%22/%3E%3Crect x=%2217%22 y=%2216%22 width=%222.5%22 height=%222.5%22 fill=%22%23FFB347%22/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300;400;500&display=swap" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300;400;500&display=swap" /></noscript>
+  <script type="module" crossorigin src="./assets/02-nocturne-CvjfEqHc.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/02-nocturne-DR2UUrpb.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Przejdź do treści</a>
+
+  <div class="loader" role="status" aria-live="polite">
+    <div class="loader__sheet">
+      <svg class="loader__grid" viewBox="0 0 480 300" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg>
+      <div class="loader__corner loader__corner--tl">NOCTURNE / N·OA</div>
+      <div class="loader__corner loader__corner--tr">ARKUSZ 00 — TYCZENIE</div>
+      <div class="loader__corner loader__corner--bl"><span class="loader__label">Kreślimy siatkę</span></div>
+      <div class="loader__corner loader__corner--br"><span class="loader__pct">000</span><span class="loader__unit">/100</span></div>
+    </div>
+    <ol class="loader__tasks" aria-hidden="true">
+      <li data-task="fonts">Kroje pisma</li>
+      <li data-task="gpu">Grafika</li>
+      <li data-task="city">Miasto · <span class="loader__count">—</span> punktów</li>
+      <li data-task="shaders">Shadery</li>
+    </ol>
+  </div>
+
+  <canvas class="gl" aria-hidden="true"></canvas>
+  <div class="fallback-art" aria-hidden="true">
+    <div class="fb-sky"></div>
+    <div class="fb-city">
+      <i style="--h:34%;--w:7%"></i><i style="--h:52%;--w:5%"></i><i style="--h:28%;--w:9%"></i><i style="--h:71%;--w:6%"></i>
+      <i style="--h:88%;--w:7%"></i><i style="--h:63%;--w:5%"></i><i style="--h:44%;--w:8%"></i><i style="--h:96%;--w:6%"></i>
+      <i style="--h:58%;--w:7%"></i><i style="--h:37%;--w:9%"></i><i style="--h:49%;--w:5%"></i><i style="--h:30%;--w:8%"></i>
+      <i style="--h:41%;--w:7%"></i><i style="--h:24%;--w:9%"></i>
+    </div>
+    <div class="fb-street"></div>
+  </div>
+
+  <!-- title block: a fixed drawing index on the left -->
+  <aside class="tb" aria-label="Spis rysunków">
+    <a class="tb__logo" href="#top" aria-label="Nocturne — start">
+      <span class="tb__mark">NOCTURNE</span>
+      <span class="tb__sub">Biuro Architektury Nocy</span>
+    </a>
+    <div class="tb__cell tb__project"><span class="tb__k">Projekt</span><span class="tb__v">Nocne miasto — studium 07</span></div>
+    <nav class="tb__nav" aria-label="Arkusze">
+      <ol class="tb__sheets">
+        <li><a href="#top" data-sheet="0"><span class="tb__no">A-01</span><span class="tb__name">Panorama</span></a></li>
+        <li><a href="#plan" data-sheet="1"><span class="tb__no">A-02</span><span class="tb__name">Plan</span></a></li>
+        <li><a href="#mass" data-sheet="2"><span class="tb__no">A-03</span><span class="tb__name">Bryła</span></a></li>
+        <li><a href="#light" data-sheet="3"><span class="tb__no">A-04</span><span class="tb__name">Światło</span></a></li>
+        <li><a href="#works" data-sheet="4"><span class="tb__no">A-05</span><span class="tb__name">Realizacje</span></a></li>
+        <li><a href="#contact" data-sheet="5"><span class="tb__no">A-06</span><span class="tb__name">Kontakt</span></a></li>
+      </ol>
+    </nav>
+    <dl class="tb__data">
+      <div><dt class="tb__k">Skala</dt><dd class="tb__v" data-scale>1:2000</dd></div>
+      <div><dt class="tb__k">Wys.</dt><dd class="tb__v" data-elev>+38.0 m</dd></div>
+      <div class="tb__wide"><dt class="tb__k">Pozycja</dt><dd class="tb__v" data-coord>51.92250° N · 4.47920° E</dd></div>
+      <div><dt class="tb__k">Czas lokalny</dt><dd class="tb__v" data-time>23:41</dd></div>
+      <div><dt class="tb__k">Wer.</dt><dd class="tb__v">C</dd></div>
+    </dl>
+    <div class="tb__progress" aria-hidden="true"><span></span></div>
+  </aside>
+
+  <main id="main" class="content">
+    <section class="s s--hero" id="top">
+      <div class="s__text">
+        <p class="eyebrow">Nocturne · Biuro Architektury Nocy · Rotterdam</p>
+        <h1 class="display" data-split>Projektujemy na drugie dwanaście godzin.</h1>
+        <p class="lede" data-reveal data-delay="0.35">Miasta rysuje się za dnia, a żyje się w nich po zmroku. Każdy projekt zaczynamy o zmierzchu: od planu, bryły i jednego zapalonego okna.</p>
+      </div>
+      <p class="scroll-cue" aria-hidden="true"><span></span>Przewiń, by przejść plan</p>
+    </section>
+
+    <section class="s s--right" id="plan">
+      <div class="s__text">
+        <p class="num">A-02 — Plan · 1:500</p>
+        <h2 class="title" data-split>Każde miasto zaczyna się płasko.</h2>
+        <p class="body" data-reveal>Zanim budynek nabierze ciężaru, ma linie. Najpierw rysujemy grunt: progi, słupy, szerokość chodnika o drugiej w nocy.</p>
+        <dl class="spec" data-reveal>
+          <div><dt>Siatka konstrukcyjna</dt><dd>4.2 m</dd></div>
+          <div><dt>Ulice</dt><dd>10 m, latarnia co 16</dd></div>
+          <div><dt>Kwartały</dt><dd>144</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="s s--left" id="mass">
+      <div class="s__text">
+        <p class="num">A-03 — Bryła · 1:1000</p>
+        <h2 class="title" data-split>Potem nadajemy mu ciężar.</h2>
+        <p class="body" data-reveal>Bryły rosną kwartał po kwartale, sprawdzane pod kątem nocnych widoków, a nie słońca: co wieża zasłania, co kadruje, czemu pozwala świecić.</p>
+        <dl class="spec" data-reveal>
+          <div><dt>Kondygnacje</dt><dd>2 — 38</dd></div>
+          <div><dt>Wysokość kondygnacji</dt><dd>3.2 m</dd></div>
+          <div><dt>Uskoki</dt><dd>powyżej 40 m</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="s s--right" id="light">
+      <div class="s__text">
+        <p class="num">A-04 — Światło · 1:200</p>
+        <h2 class="title" data-split>Budynek jest gotowy, gdy zapala się pierwsze okno.</h2>
+        <p class="body" data-reveal>Fasady piszemy jak partytury światła: 2200 K na poziomie ulicy, ciepłe wnętrza wyżej i nic, co raziłoby sypialnię po drugiej stronie ulicy.</p>
+      </div>
+    </section>
+
+    <section class="s s--works" id="works">
+      <div class="s__text">
+        <p class="num">A-05 — Wybrane realizacje</p>
+        <h2 class="title" data-split>Pięć budynków, które ożywają nocą.</h2>
+        <ol class="works" data-reveal>
+          <li><button type="button" class="work" data-work="0" data-hover="Locate"><span class="work__no">01</span><span class="work__name">Harbour Lantern</span><span class="work__meta">Rotterdam · 2026</span><span class="work__status">Zrealizowany</span></button></li>
+          <li><button type="button" class="work" data-work="1" data-hover="Locate"><span class="work__no">02</span><span class="work__name">The Insomniac</span><span class="work__meta">Oslo · 2027</span><span class="work__status">W budowie</span></button></li>
+          <li><button type="button" class="work" data-work="2" data-hover="Locate"><span class="work__no">03</span><span class="work__name">Night Market Hall</span><span class="work__meta">Taipei · 2025</span><span class="work__status">Zrealizowany</span></button></li>
+          <li><button type="button" class="work" data-work="3" data-hover="Locate"><span class="work__no">04</span><span class="work__name">Lumen Yards</span><span class="work__meta">Montréal · 2024</span><span class="work__status">Zrealizowany</span></button></li>
+          <li><button type="button" class="work" data-work="4" data-hover="Locate"><span class="work__no">05</span><span class="work__name">The Quiet Block</span><span class="work__meta">Kraków · 2028</span><span class="work__status">I nagroda</span></button></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="s s--center" id="contact">
+      <div class="s__text">
+        <p class="num">A-06 — Kontakt</p>
+        <h2 class="title" data-split>Pokaż nam działkę po zmroku.</h2>
+        <p class="body" data-reveal>Pracownia czynna 18:00–02:00. Każdą działkę obchodzimy nocą, zanim narysujemy pierwszą linię.</p>
+        <div class="cta-row" data-reveal>
+          <a class="btn" href="mailto:studio@nocturne.example" data-hover="Write">studio@nocturne.example</a>
+          <a class="link" href="#top">Wróć do panoramy</a>
+        </div>
+      </div>
+      <footer class="foot">
+        <p>© 2026 Nocturne Biuro Architektury Nocy — fikcyjna marka, projekt wzorcowy SortedAI.</p>
+        <p>Maashaven Z.Z. 12, Rotterdam · 51.9022° N 4.4866° E</p>
+      </footer>
+    </section>
+  </main>
+
+  
+</body>
+</html>
